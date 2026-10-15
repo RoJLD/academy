@@ -4,10 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Academy</title>
+    <script>
+      // Thème posé avant le premier rendu, avec la clé et la règle de src/hooks/useTheme.ts : sans ce
+      // script, un OS sombre voit d'abord le thème clair, puis une transition de couleurs.
+      (function () {
+        var choix = null;
+        try {
+          choix = localStorage.getItem("hmm-studio-theme");
+        } catch (e) {
+          // Stockage refusé par le navigateur : on suit l'OS.
+        }
+        var systeme = !choix || choix === "system";
+        if (choix === "dark" || (systeme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <script type="module" crossorigin src="/academy/assets/index-B0GdImDC.js"></script>
     <link rel="stylesheet" crossorigin href="/academy/assets/index-D7EDxWD1.css">
   </head>
   <body class="bg-slate-50">
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
