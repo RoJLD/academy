@@ -1,0 +1,7 @@
+Required Notice: Copyright 2026 Robin Denis (https://github.com/RoJLD)
+
+The license in LICENSE.md covers the courses and the code of this site written by Robin Denis.
+
+The built files in assets/ also contain third-party libraries, which keep their own licenses and copyright notices,
+left in place in those files: React and React DOM (MIT, Meta Platforms, Inc. and affiliates), React Router (MIT,
+Remix Software Inc.), Zustand (MIT), three.js (MIT).

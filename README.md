@@ -17,3 +17,10 @@ publication suivante le remplace entièrement.
 Interactive courses (lessons, flashcards, graded quizzes): quantitative finance in French and
 English, hidden Markov models in English: <https://robin-denis.com/academy/>. This repository only
 holds the built site, published from a private source after verification; do not edit it by hand.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): you may use, change and share these courses and this code for any
+noncommercial purpose. To use them in a paid product or service, or to sell them, ask for a commercial license first:
+open an issue in this repository. The third-party libraries built into `assets/` keep their own licenses
+([NOTICE](NOTICE)).
