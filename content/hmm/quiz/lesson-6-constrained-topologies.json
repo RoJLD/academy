@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What is a left-right (Bakis) topology?",
+      "back": "States can only stay or advance; back-transitions are forbidden."
+    },
+    {
+      "level": "Apply",
+      "front": "Where are left-right HMMs natural?",
+      "back": "Speech phonemes, lifecycles, degradation — processes that never revisit a past stage."
+    },
+    {
+      "level": "Analyze",
+      "front": "How is a forbidden transition enforced during EM?",
+      "back": "Its probability is masked to exactly 0 at every M-step."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "An ergodic topology allows…",
+      "options": [
+        "only forward moves",
+        "every state to follow every state",
+        "no self-loops",
+        "only one state"
+      ],
+      "correct": 1,
+      "concept": "ergodic",
+      "explanation": "Ergodic = fully connected transitions."
+    },
+    {
+      "level": "Apply",
+      "prompt": "Modeling a machine that breaks and never self-repairs suggests…",
+      "options": [
+        "ergodic",
+        "left-right / no back-transition",
+        "a single state",
+        "multinomial emissions"
+      ],
+      "correct": 1,
+      "concept": "left-right use",
+      "explanation": "The process cannot return to a healthier state."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "A masked transition stays exactly 0 after fitting because…",
+      "options": [
+        "luck",
+        "the mask is re-applied every M-step",
+        "emissions forbid it",
+        "of the prior"
+      ],
+      "correct": 1,
+      "concept": "mask enforcement",
+      "explanation": "The constraint is enforced at each iteration, not just at init."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What does “non-homogeneous” mean in NHMM?",
+      "back": "The transition matrix changes over time, driven by external covariates."
+    },
+    {
+      "level": "Apply",
+      "front": "Give a crypto example of an NHMM covariate.",
+      "back": "Volatility driving the regime-switching probabilities A(t)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Plain HMM vs NHMM transitions?",
+      "back": "Plain HMM has a fixed A; NHMM has A(t) = f(covariates at t)."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "An NHMM makes which component time-varying?",
+      "options": [
+        "the emissions",
+        "the transition matrix",
+        "the number of states",
+        "the data"
+      ],
+      "correct": 1,
+      "concept": "A(t)",
+      "explanation": "Transitions become a function of covariates over time."
+    },
+    {
+      "level": "Apply",
+      "prompt": "An NHMM models P(X | Z). Is its log-likelihood directly BIC-comparable to a plain HMM's?",
+      "options": [
+        "yes, always",
+        "no — it is conditioned on covariates",
+        "only if K matches",
+        "BIC never applies"
+      ],
+      "correct": 1,
+      "concept": "comparability",
+      "explanation": "Conditional likelihood is not on the same scale as P(X)."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Adding a covariate to transitions is worthwhile when…",
+      "options": [
+        "always",
+        "it actually shifts switching probabilities enough to beat the parameter penalty",
+        "never",
+        "K is large"
+      ],
+      "correct": 1,
+      "concept": "covariate value",
+      "explanation": "Extra parameters must earn their keep on the criterion."
+    }
+  ]
+}

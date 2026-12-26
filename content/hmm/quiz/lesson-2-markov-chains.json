@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "State the Markov property.",
+      "back": "The next state depends only on the current state, not on the full history."
+    },
+    {
+      "level": "Recall",
+      "front": "What must each row of a transition matrix sum to?",
+      "back": "1 — each row is a probability distribution over the next state."
+    },
+    {
+      "level": "Apply",
+      "front": "For 3 states, each transition-matrix row lives on what geometric object?",
+      "back": "A 2-simplex (a triangle): three next-state probabilities summing to 1."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "A transition matrix for K states has shape…",
+      "options": [
+        "K×1",
+        "K×K",
+        "1×K",
+        "K×T"
+      ],
+      "correct": 1,
+      "concept": "transmat shape",
+      "explanation": "One row per current state, one column per next state."
+    },
+    {
+      "level": "Apply",
+      "prompt": "Row i of the transition matrix gives…",
+      "options": [
+        "P(observation | state i)",
+        "P(next state | current state i)",
+        "the stationary distribution",
+        "the emission means"
+      ],
+      "correct": 1,
+      "concept": "transmat rows",
+      "explanation": "Row i is the distribution over the next state given you are in state i."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "A row equal to [0.9, 0.1, 0.0] means that state is…",
+      "options": [
+        "equally likely to go anywhere",
+        "very persistent (likely to stay)",
+        "guaranteed to switch",
+        "invalid"
+      ],
+      "correct": 1,
+      "concept": "persistence",
+      "explanation": "A large self-transition makes the regime sticky/persistent."
+    }
+  ]
+}

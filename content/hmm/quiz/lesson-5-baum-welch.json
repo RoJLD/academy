@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Baum-Welch is an instance of which general algorithm?",
+      "back": "Expectation-Maximization (EM)."
+    },
+    {
+      "level": "Apply",
+      "front": "What does the E-step compute?",
+      "back": "Posterior state and transition responsibilities (γ, ξ) via forward-backward."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why can Baum-Welch get “stuck”?",
+      "back": "EM converges only to a local optimum of the likelihood — initialization matters."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "Baum-Welch trains an HMM using…",
+      "options": [
+        "labeled state sequences",
+        "EM on unlabeled sequences",
+        "linear regression",
+        "Viterbi alone"
+      ],
+      "correct": 1,
+      "concept": "BW = EM",
+      "explanation": "It learns parameters from observations without state labels."
+    },
+    {
+      "level": "Apply",
+      "prompt": "The M-step uses the E-step responsibilities to…",
+      "options": [
+        "do nothing",
+        "re-estimate transition & emission parameters",
+        "decode the path",
+        "compute BIC"
+      ],
+      "correct": 1,
+      "concept": "M-step",
+      "explanation": "It updates parameters to maximize the expected complete-data likelihood."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Across Baum-Welch iterations the data log-likelihood should…",
+      "options": [
+        "decrease",
+        "be non-decreasing up to convergence",
+        "oscillate randomly",
+        "stay constant"
+      ],
+      "correct": 1,
+      "concept": "monotone LL",
+      "explanation": "EM guarantees the log-likelihood never decreases between iterations."
+    }
+  ]
+}

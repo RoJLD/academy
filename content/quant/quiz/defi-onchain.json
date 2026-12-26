@@ -1,0 +1,141 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": {
+        "fr": "Que mesure la TVL (Total Value Locked) d'un protocole DeFi ?",
+        "en": "What does a DeFi protocol's TVL (Total Value Locked) measure?"
+      },
+      "back": {
+        "fr": "La valeur totale des actifs déposés dans les contrats du protocole — un proxy de son adoption et de sa liquidité.",
+        "en": "The total value of assets deposited in the protocol's contracts — a proxy for adoption and liquidity."
+      }
+    },
+    {
+      "level": "Apply",
+      "front": {
+        "fr": "Pourquoi un APY très élevé sur un protocole émergent doit-il alerter ?",
+        "en": "Why should a very high APY on an emerging protocol raise a flag?"
+      },
+      "back": {
+        "fr": "Des rendements insoutenables signalent souvent une émission de tokens inflationniste ou un risque élevé (exploit, rug).",
+        "en": "Unsustainable yields often signal inflationary token emissions or high risk (exploit, rug)."
+      }
+    },
+    {
+      "level": "Analyze",
+      "front": {
+        "fr": "Qu'est-ce qu'un « signal faible » on-chain ?",
+        "en": "What is an on-chain 'weak signal'?"
+      },
+      "back": {
+        "fr": "Un motif discret dans les données de la blockchain (flux, concentration, nouveaux contrats) précédant un mouvement, noyé dans le bruit.",
+        "en": "A faint pattern in blockchain data (flows, concentration, new contracts) preceding a move, buried in noise."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": {
+        "fr": "La donnée on-chain provient…",
+        "en": "On-chain data comes…"
+      },
+      "options": [
+        {
+          "fr": "d'un sondage",
+          "en": "from a survey"
+        },
+        {
+          "fr": "directement des transactions publiques de la blockchain",
+          "en": "directly from the blockchain's public transactions"
+        },
+        {
+          "fr": "de l'API du protocole seulement",
+          "en": "from the protocol's API only"
+        },
+        {
+          "fr": "d'estimations",
+          "en": "from estimates"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "données on-chain",
+        "en": "on-chain data"
+      },
+      "explanation": {
+        "fr": "Tout est public et vérifiable dans les blocs — pas besoin de faire confiance à un tiers.",
+        "en": "Everything is public and verifiable in the blocks — no need to trust a third party."
+      }
+    },
+    {
+      "level": "Apply",
+      "prompt": {
+        "fr": "La TVL d'un protocole grimpe mais son token s'effondre. Cela peut indiquer…",
+        "en": "A protocol's TVL climbs but its token collapses. This can indicate…"
+      },
+      "options": [
+        {
+          "fr": "rien",
+          "en": "nothing"
+        },
+        {
+          "fr": "des dépôts attirés par des récompenses en tokens qui diluent les détenteurs",
+          "en": "deposits lured by token rewards that dilute holders"
+        },
+        {
+          "fr": "une baisse du taux r",
+          "en": "a fall in rate r"
+        },
+        {
+          "fr": "un hard fork",
+          "en": "a hard fork"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "TVL vs prix du token",
+        "en": "TVL vs token price"
+      },
+      "explanation": {
+        "fr": "Une TVL dopée par des émissions inflationnistes n'implique pas de valeur pour le token.",
+        "en": "A TVL inflated by inflationary emissions does not imply value for the token."
+      }
+    },
+    {
+      "level": "Analyze",
+      "prompt": {
+        "fr": "Pour détecter des signaux faibles, on préfère l'information mutuelle à la corrélation linéaire car elle…",
+        "en": "To detect weak signals, mutual information is preferred to linear correlation because it…"
+      },
+      "options": [
+        {
+          "fr": "est plus rapide",
+          "en": "is faster"
+        },
+        {
+          "fr": "capture les dépendances non linéaires",
+          "en": "captures nonlinear dependence"
+        },
+        {
+          "fr": "ignore le bruit",
+          "en": "ignores noise"
+        },
+        {
+          "fr": "n'a pas besoin de données",
+          "en": "needs no data"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "dépendance non linéaire",
+        "en": "nonlinear dependence"
+      },
+      "explanation": {
+        "fr": "Les relations on-chain sont souvent non linéaires ; la corrélation de Pearson ne voit que le linéaire.",
+        "en": "On-chain relationships are often nonlinear; Pearson correlation only sees the linear part."
+      }
+    }
+  ]
+}

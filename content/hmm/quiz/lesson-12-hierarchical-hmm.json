@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What is a hierarchical HMM (HHMM)?",
+      "back": "An HMM whose states can themselves be sub-HMMs — multi-scale structure."
+    },
+    {
+      "level": "Apply",
+      "front": "Give a multi-scale example.",
+      "back": "A macro-regime (coarse) containing intraday sub-behaviors (fine)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why does hmm-studio keep HHMM theory-only?",
+      "back": "The code is gated on external signal; the concept is taught without a fitted implementation yet."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "A hierarchical HMM models structure that is…",
+      "options": [
+        "flat",
+        "multi-scale (states within states)",
+        "unordered",
+        "continuous"
+      ],
+      "correct": 1,
+      "concept": "multi-scale",
+      "explanation": "Nested states across scales."
+    },
+    {
+      "level": "Apply",
+      "prompt": "An HHMM suits data with…",
+      "options": [
+        "a single regime",
+        "nested regimes at different timescales",
+        "no transitions",
+        "one feature"
+      ],
+      "correct": 1,
+      "concept": "nested regimes",
+      "explanation": "Coarse regimes containing finer ones."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "A Fine-Singer-Tishby (1998) HHMM can be expressed as…",
+      "options": [
+        "a linear model",
+        "an equivalent (large) flat HMM",
+        "a transformer",
+        "a single GMM"
+      ],
+      "correct": 1,
+      "concept": "flattening",
+      "explanation": "It unrolls to a flat HMM, at the cost of many states."
+    }
+  ]
+}

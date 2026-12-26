@@ -1,0 +1,141 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": {
+        "fr": "Qu'est-ce que le delta-hedging ?",
+        "en": "What is delta-hedging?"
+      },
+      "back": {
+        "fr": "Neutraliser l'exposition d'une option au sous-jacent en détenant −delta unités du sous-jacent, rebalancé dans le temps.",
+        "en": "Neutralizing an option's exposure to the underlying by holding −delta units of it, rebalanced over time."
+      }
+    },
+    {
+      "level": "Apply",
+      "front": {
+        "fr": "Pourquoi doit-on rebalancer une couverture delta ?",
+        "en": "Why must a delta hedge be rebalanced?"
+      },
+      "back": {
+        "fr": "Le delta change quand le sous-jacent et le temps bougent (gamma) : une couverture statique dérive.",
+        "en": "Delta changes as the underlying and time move (gamma): a static hedge drifts."
+      }
+    },
+    {
+      "level": "Analyze",
+      "front": {
+        "fr": "Quel est le compromis central de la couverture dynamique en pratique ?",
+        "en": "What is the core trade-off of dynamic hedging in practice?"
+      },
+      "back": {
+        "fr": "Rebalancer souvent réduit le risque de couverture mais augmente les coûts de transaction ; il faut arbitrer les deux.",
+        "en": "Rebalancing often lowers hedging risk but raises transaction costs; the two must be traded off."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": {
+        "fr": "Le gamma d'une option mesure…",
+        "en": "An option's gamma measures…"
+      },
+      "options": [
+        {
+          "fr": "le prix",
+          "en": "the price"
+        },
+        {
+          "fr": "la sensibilité du delta au sous-jacent",
+          "en": "the delta's sensitivity to the underlying"
+        },
+        {
+          "fr": "la valeur temps",
+          "en": "the time value"
+        },
+        {
+          "fr": "le taux",
+          "en": "the rate"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "gamma",
+        "en": "gamma"
+      },
+      "explanation": {
+        "fr": "Gamma = dérivée du delta ; il dicte la fréquence de rebalancement.",
+        "en": "Gamma = derivative of delta; it drives how often you must rebalance."
+      }
+    },
+    {
+      "level": "Apply",
+      "prompt": {
+        "fr": "Un portefeuille long gamma, sur de grands mouvements du sous-jacent, tend à…",
+        "en": "A long-gamma portfolio, on large underlying moves, tends to…"
+      },
+      "options": [
+        {
+          "fr": "perdre à chaque mouvement",
+          "en": "lose on every move"
+        },
+        {
+          "fr": "gagner sur les grands mouvements, mais payer du theta",
+          "en": "gain on large moves, but pay theta"
+        },
+        {
+          "fr": "rester insensible",
+          "en": "stay insensitive"
+        },
+        {
+          "fr": "doubler le delta",
+          "en": "double the delta"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "long gamma",
+        "en": "long gamma"
+      },
+      "explanation": {
+        "fr": "Long gamma profite de la volatilité réalisée mais coûte de la valeur temps (theta) chaque jour.",
+        "en": "Long gamma profits from realized volatility but costs time value (theta) each day."
+      }
+    },
+    {
+      "level": "Analyze",
+      "prompt": {
+        "fr": "Avec des coûts de transaction, rebalancer en continu est…",
+        "en": "With transaction costs, rebalancing continuously is…"
+      },
+      "options": [
+        {
+          "fr": "optimal",
+          "en": "optimal"
+        },
+        {
+          "fr": "sous-optimal — les coûts explosent, on rebalance par bandes/seuils",
+          "en": "sub-optimal — costs blow up, so you rebalance within bands/thresholds"
+        },
+        {
+          "fr": "impossible",
+          "en": "impossible"
+        },
+        {
+          "fr": "sans effet",
+          "en": "irrelevant"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "coûts de friction",
+        "en": "friction costs"
+      },
+      "explanation": {
+        "fr": "Le rebalancement continu génère des coûts théoriquement infinis ; en pratique on tolère une bande de delta.",
+        "en": "Continuous rebalancing generates theoretically infinite costs; in practice you tolerate a delta band."
+      }
+    }
+  ]
+}

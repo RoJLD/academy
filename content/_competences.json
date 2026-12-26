@@ -1,0 +1,34 @@
+[
+  {
+    "id": "qf.options.valoriser",
+    "title": {
+      "fr": "Valoriser une option",
+      "en": "Price an option"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "qf.options.couvrir",
+    "title": {
+      "fr": "Couvrir une position",
+      "en": "Hedge a position"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "qf.risque.mesurer",
+    "title": {
+      "fr": "Mesurer un risque de marché",
+      "en": "Measure market risk"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "stat.hmm.modeliser",
+    "title": {
+      "fr": "Construire un modèle de Markov caché",
+      "en": "Build a hidden Markov model"
+    },
+    "kind": "savoir-faire"
+  }
+]

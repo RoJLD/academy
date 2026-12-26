@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What is the classic signature of a wrong emission family?",
+      "back": "Train log-likelihood looks fine but held-out log-likelihood collapses, with very high variance between cross-validation folds."
+    },
+    {
+      "level": "Apply",
+      "front": "How do you check visually that an emission family is wrong?",
+      "back": "Decode the states, then plot, for each state, the histogram of its observations against the fitted emission density."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why does a GMM only partly solve heavy tails?",
+      "back": "It is still a sum of thin-tailed Gaussians: it spends components, hence parameters, on the tails. A heavy-tailed family is more parsimonious."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "Why can one fat-tailed fold ruin the held-out log-likelihood of a Gaussian HMM?",
+      "options": [
+        "The Gaussian gives near-zero density to tail observations",
+        "Baum-Welch does not converge on small folds",
+        "The transition matrix becomes singular",
+        "The number of states changes between folds"
+      ],
+      "correct": 0,
+      "concept": "heavy tails",
+      "explanation": "Log of a near-zero density is hugely negative, so a few tail points can move the score by hundreds of nats."
+    },
+    {
+      "level": "Apply",
+      "prompt": "Transitions and features look fine, but one state's histogram has much heavier tails than its fitted Gaussian. What do you try first in hmm-studio?",
+      "options": [
+        "Non-homogeneous transitions",
+        "More EM iterations",
+        "A larger K",
+        "A GMM emission for each state"
+      ],
+      "correct": 3,
+      "concept": "remedy",
+      "explanation": "The mismatch is in the emission. A mixture of Gaussians per state is the native remedy in the app."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "In the ETH case study, a Student-T HMM is stable and a non-homogeneous Student-T HMM adds essentially nothing. What follows?",
+      "options": [
+        "The data has no regimes",
+        "The emission drives the result, not the transition structure",
+        "Skew-T should replace Student-T",
+        "The Gaussian HMM needed more states"
+      ],
+      "correct": 1,
+      "concept": "which ingredient pays",
+      "explanation": "Changing the emission changed the score; changing the transitions did not. Single Skew-T did worse than plain Student-T."
+    }
+  ]
+}

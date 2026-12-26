@@ -1,0 +1,141 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": {
+        "fr": "Que calcule la formule de Black-Scholes ?",
+        "en": "What does the Black-Scholes formula compute?"
+      },
+      "back": {
+        "fr": "Le prix théorique d'une option européenne à partir de S, K, T, r et σ (version de base sans dividende).",
+        "en": "The theoretical price of a European option from S, K, T, r and σ (basic version, no dividend)."
+      }
+    },
+    {
+      "level": "Apply",
+      "front": {
+        "fr": "Le delta d'un call vaut N(d1). Que représente-t-il ?",
+        "en": "A call's delta equals N(d1). What does it represent?"
+      },
+      "back": {
+        "fr": "La sensibilité du prix de l'option au sous-jacent, et la quantité de sous-jacent à détenir pour couvrir l'option.",
+        "en": "The option price's sensitivity to the underlying — and how much underlying to hold to hedge the option."
+      }
+    },
+    {
+      "level": "Analyze",
+      "front": {
+        "fr": "Pourquoi la volatilité implicite varie-t-elle selon le strike (le smile) ?",
+        "en": "Why does implied volatility vary across strikes (the smile)?"
+      },
+      "back": {
+        "fr": "Black-Scholes suppose σ constante ; le marché price des queues de distribution plus épaisses, d'où une σ implicite plus élevée hors de la monnaie.",
+        "en": "Black-Scholes assumes constant σ; the market prices fatter tails, so implied σ rises away from the money."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": {
+        "fr": "Dans le modèle de Black-Scholes de base, quel paramètre n'entre PAS dans le prix ?",
+        "en": "In the basic Black-Scholes model, which parameter does NOT enter the price?"
+      },
+      "options": [
+        {
+          "fr": "La volatilité σ",
+          "en": "Volatility σ"
+        },
+        {
+          "fr": "Le rendement espéré du sous-jacent μ",
+          "en": "The underlying's expected return μ"
+        },
+        {
+          "fr": "Le taux sans risque r",
+          "en": "The risk-free rate r"
+        },
+        {
+          "fr": "Le strike K",
+          "en": "The strike K"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "pricing risque-neutre",
+        "en": "risk-neutral pricing"
+      },
+      "explanation": {
+        "fr": "Le pricing est risque-neutre : le drift réel μ disparaît, remplacé par r.",
+        "en": "Pricing is risk-neutral: the real drift μ drops out, replaced by r."
+      }
+    },
+    {
+      "level": "Apply",
+      "prompt": {
+        "fr": "Un call at-the-money a un delta d'environ 0,5. Pour delta-hedger une position vendeuse de 100 calls, vous devez…",
+        "en": "An at-the-money call has a delta near 0.5. To delta-hedge a short position of 100 calls, you must…"
+      },
+      "options": [
+        {
+          "fr": "acheter ~50 unités du sous-jacent",
+          "en": "buy ~50 units of the underlying"
+        },
+        {
+          "fr": "vendre ~50 unités",
+          "en": "sell ~50 units"
+        },
+        {
+          "fr": "ne rien faire",
+          "en": "do nothing"
+        },
+        {
+          "fr": "acheter 100 unités",
+          "en": "buy 100 units"
+        }
+      ],
+      "correct": 0,
+      "concept": {
+        "fr": "delta-hedging",
+        "en": "delta-hedging"
+      },
+      "explanation": {
+        "fr": "Vendre 100 calls donne un delta d'environ −50 ; on achète ~50 sous-jacents pour le neutraliser.",
+        "en": "Shorting 100 calls gives a delta near −50; buy ~50 underlyings to neutralize it."
+      }
+    },
+    {
+      "level": "Analyze",
+      "prompt": {
+        "fr": "La parité call-put relie C et P. Une violation sur le marché crée…",
+        "en": "Put-call parity links C and P. A violation in the market creates…"
+      },
+      "options": [
+        {
+          "fr": "rien d'exploitable",
+          "en": "nothing exploitable"
+        },
+        {
+          "fr": "une opportunité d'arbitrage",
+          "en": "an arbitrage opportunity"
+        },
+        {
+          "fr": "une hausse de la volatilité",
+          "en": "a rise in volatility"
+        },
+        {
+          "fr": "un dividende",
+          "en": "a dividend"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "parité call-put",
+        "en": "put-call parity"
+      },
+      "explanation": {
+        "fr": "Une violation de C − P = S − K·e^(−rT) permet un arbitrage sans risque.",
+        "en": "Violating C − P = S − K·e^(−rT) enables a risk-free arbitrage."
+      }
+    }
+  ]
+}

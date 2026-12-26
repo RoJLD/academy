@@ -1,0 +1,105 @@
+{
+  "id": "quant",
+  "format": 2,
+  "visibility": "public",
+  "title": {
+    "fr": "Finance quantitative",
+    "en": "Quantitative finance"
+  },
+  "description": {
+    "fr": "Pricing, simulation, couverture et DeFi : les notions clés en flashcards et en quiz, reliées aux démos et articles du site.",
+    "en": "Pricing, simulation, hedging and DeFi: the key notions as flashcards and quizzes, linked to the site's demos and articles."
+  },
+  "level": "intermediaire",
+  "collection": "finance",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": []
+  },
+  "competences": {
+    "targets": [
+      "qf.options.valoriser",
+      "qf.options.couvrir"
+    ],
+    "assesses": []
+  },
+  "categories": [
+    {
+      "id": "notions",
+      "title": {
+        "fr": "Notions clés",
+        "en": "Key notions"
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "bs-pricing",
+      "category": "notions",
+      "order": 1,
+      "minutes": 10,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": {
+        "fr": "Pricing Black-Scholes",
+        "en": "Black-Scholes Pricing"
+      },
+      "summary": {
+        "fr": "Prix et sensibilités d'une option européenne",
+        "en": "Price and sensitivities of a European option"
+      },
+      "kind": "markdown"
+    },
+    {
+      "id": "monte-carlo",
+      "category": "notions",
+      "order": 2,
+      "minutes": 10,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": {
+        "fr": "Simulation Monte-Carlo (GBM)",
+        "en": "Monte-Carlo Simulation (GBM)"
+      },
+      "summary": {
+        "fr": "Pricing par simulation de trajectoires",
+        "en": "Pricing by simulating price paths"
+      },
+      "kind": "markdown"
+    },
+    {
+      "id": "hedging",
+      "category": "notions",
+      "order": 3,
+      "minutes": 10,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": {
+        "fr": "Couverture dynamique",
+        "en": "Dynamic Hedging"
+      },
+      "summary": {
+        "fr": "Delta-hedging et rebalancement (contexte PFE × EY)",
+        "en": "Delta-hedging and rebalancing (capstone with EY)"
+      },
+      "kind": "markdown"
+    },
+    {
+      "id": "defi-onchain",
+      "category": "notions",
+      "order": 4,
+      "minutes": 10,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": {
+        "fr": "Analyse on-chain DeFi",
+        "en": "DeFi On-Chain Analytics"
+      },
+      "summary": {
+        "fr": "Lire les signaux d'une blockchain (contexte ALTEN)",
+        "en": "Reading a blockchain's signals (ALTEN context)"
+      },
+      "kind": "markdown"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What is semi-supervised HMM training?",
+      "back": "Some state labels are known and others unknown; both inform the fit."
+    },
+    {
+      "level": "Apply",
+      "front": "How are known labels injected in the E-step?",
+      "back": "The posterior is clamped to the known state at the labeled timesteps."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why bother with partial labels?",
+      "back": "They anchor states to meaning and reduce label-switching / bad local optima."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "Semi-supervised training uses…",
+      "options": [
+        "all labels",
+        "no labels",
+        "partial labels (some known)",
+        "only emissions"
+      ],
+      "correct": 2,
+      "concept": "partial labels",
+      "explanation": "A mix of labeled and unlabeled timesteps."
+    },
+    {
+      "level": "Apply",
+      "prompt": "At a labeled timestep, the E-step posterior is…",
+      "options": [
+        "ignored",
+        "clamped to the known state",
+        "randomized",
+        "averaged"
+      ],
+      "correct": 1,
+      "concept": "E-step clamp",
+      "explanation": "Known labels fix the responsibility at that step."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Partial labels help mainly by…",
+      "options": [
+        "speeding up I/O",
+        "grounding states to meaning and avoiding bad local optima",
+        "removing emissions",
+        "increasing K"
+      ],
+      "correct": 1,
+      "concept": "anchoring",
+      "explanation": "They give EM a meaningful anchor."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What is the hidden state in a factorial HMM?",
+      "back": "A tuple over D parallel chains — a factored state."
+    },
+    {
+      "level": "Apply",
+      "front": "Why factor the state instead of one flat chain?",
+      "back": "The joint size K_joint = ∏K_d explodes; factoring keeps the parameter count tractable."
+    },
+    {
+      "level": "Analyze",
+      "front": "Trend(3)×Vol(2) factorial vs flat joint — the win?",
+      "back": "Two small chains instead of a 6-state flat chain with a full 6×6 transition matrix."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "A factorial HMM's hidden state is…",
+      "options": [
+        "a single integer",
+        "a tuple over D chains",
+        "an emission",
+        "a covariate"
+      ],
+      "correct": 1,
+      "concept": "factored state",
+      "explanation": "Several chains evolve in parallel."
+    },
+    {
+      "level": "Apply",
+      "prompt": "D=3 chains of K=3 — the flat joint has how many states?",
+      "options": [
+        "9",
+        "27",
+        "3",
+        "6"
+      ],
+      "correct": 1,
+      "concept": "K_joint",
+      "explanation": "3³ = 27 joint states — exactly why factoring helps."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Factoring assumes the chains are…",
+      "options": [
+        "identical",
+        "evolving in parallel with separate transitions",
+        "a single chain",
+        "directly observed"
+      ],
+      "correct": 1,
+      "concept": "parallel chains",
+      "explanation": "Each chain has its own dynamics."
+    }
+  ]
+}
