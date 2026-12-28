@@ -1,4 +1,5 @@
 import { SOURCES } from "academia:sources";
+import { versionPartagee, type Partages } from "./partage";
 import { buildCatalogue, validateCatalogue, type Catalogue, type RawEntry } from "./catalogue";
 import type { CourseManifest, CoursePack, InterviewQuestion, Lang, QuizFile, Visibility } from "./types";
 
@@ -9,12 +10,14 @@ export interface ContentSources {
   interviews: Record<string, InterviewQuestion[]>;
   catalogue: Record<string, unknown>;
   canary: string | null;
+  /** Cours partagés (`content-private/_partages.json`) ; absent du build public. */
+  partages?: Partages;
 }
 
 const ROOTS = { content: "public", "content-private": "private" } as const;
 const norm = (p: string) => p.replace(/\\/g, "/");
 const PATH = /\/(content|content-private)\/([^/]+)\/(.+)$/;
-const CHEMIN_CATALOGUE = /\/(content|content-private)\/(README\.md|_collections\.json|_competences\.json|_porte\.json|_canari\.json|_parcours\/[a-z0-9][a-z0-9-]*\.json)$/;
+const CHEMIN_CATALOGUE = /\/(content|content-private)\/(README\.md|_partages\.json|_accords\.json|_collections\.json|_competences\.json|_porte\.json|_canari\.json|_parcours\/[a-z0-9][a-z0-9-]*\.json)$/;
 
 /** Un chemin de contenu occupe-t-il un emplacement que l'app charge ? Les deux racines, les quatre
  *  emplacements d'un cours, et les fichiers de catalogue préfixés `_`. */
@@ -34,6 +37,16 @@ export function buildPacks(sources: ContentSources): {
   const stray: string[] = [];
   const errors: string[] = [];
 
+  // Un cours partagé existe deux fois : l'original (privé) et sa copie publique. Le build privé montre
+  // l'original, tel qu'il sortirait ; la copie est mise de côté.
+  const originaux = new Set(Object.keys(sources.manifests).map(norm).map((p) => PATH.exec(p))
+    .filter((m) => m?.[1] === "content-private" && m[3] === "course.json").map((m) => m![2]));
+  const partage = (dir: string) => originaux.has(dir) && Object.prototype.hasOwnProperty.call(sources.partages ?? {}, dir);
+  const copie = (path: string) => {
+    const m = PATH.exec(norm(path));
+    return m?.[1] === "content" && partage(m[2]);
+  };
+
   const parse = (path: string) => {
     const p = norm(path);
     const m = PATH.exec(p);
@@ -42,6 +55,7 @@ export function buildPacks(sources: ContentSources): {
   };
 
   for (const [path, manifest] of Object.entries(sources.manifests)) {
+    if (copie(path)) continue;
     const x = parse(path);
     if (!x || x.rest !== "course.json") { stray.push(path); continue; }
     const avant = chemins.get(x.dir);
@@ -50,9 +64,12 @@ export function buildPacks(sources: ContentSources): {
       continue;
     }
     chemins.set(x.dir, x.p);
-    packs.set(x.dir, { dir: x.dir, visibility: ROOTS[x.root] as Visibility, manifest, lessonBodies: {}, quizzes: {} });
+    packs.set(x.dir, { dir: x.dir, ...(partage(x.dir)
+      ? { visibility: "public" as Visibility, manifest: versionPartagee(manifest) }
+      : { visibility: ROOTS[x.root] as Visibility, manifest }), lessonBodies: {}, quizzes: {} });
   }
   for (const [path, text] of Object.entries(sources.bodies)) {
+    if (copie(path)) continue;
     const x = parse(path);
     const pack = x ? packs.get(x.dir) : undefined;
     const f = x ? /^lessons\/([^/]+)\.(fr|en)\.md$/.exec(x.rest) : null;
@@ -60,6 +77,7 @@ export function buildPacks(sources: ContentSources): {
     (pack.lessonBodies[f[1]] ??= {})[f[2] as Lang] = text;
   }
   for (const [path, quiz] of Object.entries(sources.quizzes)) {
+    if (copie(path)) continue;
     const x = parse(path);
     const pack = x ? packs.get(x.dir) : undefined;
     const f = x ? /^quiz\/([^/]+)\.json$/.exec(x.rest) : null;
@@ -67,6 +85,7 @@ export function buildPacks(sources: ContentSources): {
     pack.quizzes[f[1]] = quiz;
   }
   for (const [path, list] of Object.entries(sources.interviews)) {
+    if (copie(path)) continue;
     const x = parse(path);
     const pack = x ? packs.get(x.dir) : undefined;
     if (!x || !pack || x.rest !== "interview.json") { stray.push(path); continue; }
@@ -83,6 +102,14 @@ export function buildPacks(sources: ContentSources): {
     else if (m[2] === "_competences.json") entries.competences.push({ visibility, path: p, data });
     else if (m[2].startsWith("_parcours/")) entries.parcours.push({ visibility, path: p, data });
     // `_porte.json` et `_canari.json` ne sont pas du catalogue : ils ne servent qu'aux gardes.
+  }
+  // Partager un cours copie aussi sa catégorie et ses compétences : la même entrée des deux côtés n'en fait qu'une.
+  for (const liste of [entries.collections, entries.competences]) {
+    const publiques = new Set(liste.filter((e) => e.visibility === "public")
+      .flatMap((e) => (Array.isArray(e.data) ? e.data : [])).map((o) => JSON.stringify(o)));
+    for (const e of liste) {
+      if (e.visibility === "private" && Array.isArray(e.data)) e.data = e.data.filter((o) => !publiques.has(JSON.stringify(o)));
+    }
   }
   const { catalogue, errors: catErrors } = buildCatalogue(entries);
   errors.push(...catErrors);

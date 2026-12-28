@@ -47,6 +47,10 @@ function valeursPrivees(root) {
   try {
     ids = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && !/^[_.]/.test(e.name)).map((e) => e.name);
   } catch { ids = []; }
+  // Un cours partagé a le droit d'être sur le site, à condition que sa copie publique existe.
+  let partages = {};
+  try { partages = JSON.parse(readFileSync(join(dir, "_partages.json"), "utf-8")); } catch { partages = {}; }
+  ids = ids.filter((id) => !(Object.hasOwn(partages, id) && existsSync(join(root, "content", id, "course.json"))));
   for (const id of ids) {
     aiguilles.push({ quoi: `identifiant de cours privé ${id}`, texte: id });
     let man;

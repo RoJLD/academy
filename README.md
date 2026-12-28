@@ -12,7 +12,7 @@ La progression reste dans le navigateur : ni compte, ni envoi de données.
 
 ## Lancer
 
-Node 22 ou plus récent.
+Node 22.18 ou plus récent.
 
     npm ci
     npm run dev            # http://localhost:5173/academy/
@@ -39,6 +39,20 @@ Des cours peuvent rester privés : ils vivent dans un autre dépôt, cloné dans
 
     npm run build:private     # les deux racines, dans dist-private/
     npm run preview:private   # http://127.0.0.1:4174/academy/, sur cette machine seulement
+
+Le dépôt privé garde l'original de chaque cours, et un nouveau cours est privé. On choisit ensuite, cours par
+cours, ce qu'on partage. Sans `--apply`, chaque commande montre ce qu'elle ferait et n'écrit rien.
+
+    npm run cours -- liste                          # chaque cours : privé, partagé, ou modifié depuis
+    npm run cours -- nouveau mon-cours --titre "Mon cours" --collection finance --competence qf.risque.mesurer
+    npm run cours -- partager mon-cours             # contrôle le cours et montre ce qui sortirait
+    npm run cours -- retirer mon-cours              # enlève la copie publique, garde l'original
+    npm run cours -- reprendre mon-cours            # ramène dans l'original une copie publique améliorée
+
+Partager écrit seulement dans `content/` : rien ne part tant qu'on ne pousse pas et qu'on ne publie pas. Un cours
+qui contient un secret, un terme privé ou un lien vers un cours privé est refusé. Celui qui demande l'accord
+d'autres personnes (`content-private/_accords.json`) l'est tant que cet accord n'est pas noté. Retirer un cours ne
+reprend pas les copies déjà faites, ni l'historique git.
 
 Le build public ne lit jamais ce dossier. S'il est présent, `scripts/check-bundle.mjs` refuse en plus tout site
 qui en contiendrait le jeton, un identifiant ou un titre.
