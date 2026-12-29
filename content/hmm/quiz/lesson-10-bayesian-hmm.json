@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What does a Bayesian HMM give beyond point estimates?",
+      "back": "Posterior distributions (credible intervals) over the parameters."
+    },
+    {
+      "level": "Apply",
+      "front": "Which sampler does the PyMC backend use?",
+      "back": "NUTS (No-U-Turn Sampler), an HMC variant."
+    },
+    {
+      "level": "Analyze",
+      "front": "When prefer Bayesian over Baum-Welch?",
+      "back": "When you need uncertainty quantification or priors and can afford sampling time."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "A Bayesian HMM produces…",
+      "options": [
+        "a single best transmat",
+        "posterior distributions over parameters",
+        "only the Viterbi path",
+        "no parameters"
+      ],
+      "correct": 1,
+      "concept": "posterior",
+      "explanation": "You get a distribution, not just a point estimate."
+    },
+    {
+      "level": "Apply",
+      "prompt": "A credible interval on a transition probability tells you…",
+      "options": [
+        "its exact value",
+        "the plausible range given data + prior",
+        "the likelihood",
+        "the decoded path"
+      ],
+      "correct": 1,
+      "concept": "credible interval",
+      "explanation": "It quantifies parameter uncertainty."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "The main practical cost of the Bayesian approach is…",
+      "options": [
+        "none",
+        "sampling can be slow (minutes+) vs EM",
+        "it can't use priors",
+        "it lacks uncertainty"
+      ],
+      "correct": 1,
+      "concept": "sampling cost",
+      "explanation": "MCMC is heavier than EM."
+    }
+  ]
+}

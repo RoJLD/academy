@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What does a GMM-HMM change vs a Gaussian HMM?",
+      "back": "Each state emits a mixture of Gaussians instead of a single one."
+    },
+    {
+      "level": "Apply",
+      "front": "When do you need GMM emissions?",
+      "back": "When one regime has several sub-modes (a multi-modal emission distribution)."
+    },
+    {
+      "level": "Analyze",
+      "front": "What is the cost of more mixture components?",
+      "back": "More parameters — use BIC to judge whether the richer emission pays off."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "n_mix in a GMM-HMM is…",
+      "options": [
+        "the number of states",
+        "the number of Gaussians per state",
+        "the number of features",
+        "the iteration count"
+      ],
+      "correct": 1,
+      "concept": "n_mix",
+      "explanation": "Mixtures per state, not states."
+    },
+    {
+      "level": "Apply",
+      "prompt": "A state's emission histogram is clearly bimodal. A single Gaussian will…",
+      "options": [
+        "fit it perfectly",
+        "underfit (miss the two modes)",
+        "overfit",
+        "be exact"
+      ],
+      "correct": 1,
+      "concept": "multimodal",
+      "explanation": "One Gaussian cannot represent two modes."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Going 1→3 mixtures raises log-lik but worsens BIC. You should…",
+      "options": [
+        "use 3 anyway",
+        "prefer fewer — the extra mixtures don't justify their parameters",
+        "ignore BIC",
+        "add even more"
+      ],
+      "correct": 1,
+      "concept": "BIC tradeoff",
+      "explanation": "BIC penalizes the added parameters more than the fit gain."
+    }
+  ]
+}

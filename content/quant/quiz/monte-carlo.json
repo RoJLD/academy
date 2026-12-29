@@ -1,0 +1,141 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": {
+        "fr": "Qu'est-ce qu'un mouvement brownien géométrique (GBM) ?",
+        "en": "What is a geometric Brownian motion (GBM)?"
+      },
+      "back": {
+        "fr": "Un processus dS = μS dt + σS dW où le prix reste positif et le log-rendement suit une marche aléatoire avec drift.",
+        "en": "A process dS = μS dt + σS dW where the price stays positive and the log-return is a random walk with drift."
+      }
+    },
+    {
+      "level": "Apply",
+      "front": {
+        "fr": "Comment price-t-on une option par Monte-Carlo ?",
+        "en": "How do you price an option by Monte-Carlo?"
+      },
+      "back": {
+        "fr": "On simule N trajectoires, on calcule le payoff à maturité pour chacune, on moyenne, puis on actualise au taux r.",
+        "en": "Simulate N paths, compute each path's payoff at maturity, average them, then discount at rate r."
+      }
+    },
+    {
+      "level": "Analyze",
+      "front": {
+        "fr": "Comment l'erreur de Monte-Carlo décroît-elle avec N ?",
+        "en": "How does Monte-Carlo error shrink with N?"
+      },
+      "back": {
+        "fr": "En 1/√N : diviser l'erreur par 2 demande 4× plus de simulations.",
+        "en": "As 1/√N: halving the error needs 4× more simulations."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": {
+        "fr": "Dans un GBM, quelle quantité suit une loi normale ?",
+        "en": "In a GBM, which quantity is normally distributed?"
+      },
+      "options": [
+        {
+          "fr": "Le prix S",
+          "en": "The price S"
+        },
+        {
+          "fr": "Le log-rendement ln(S_t/S_0)",
+          "en": "The log-return ln(S_t/S_0)"
+        },
+        {
+          "fr": "Le payoff",
+          "en": "The payoff"
+        },
+        {
+          "fr": "Le delta",
+          "en": "The delta"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "log-normalité",
+        "en": "log-normality"
+      },
+      "explanation": {
+        "fr": "Le GBM rend le prix log-normal : c'est ln(S) qui est gaussien.",
+        "en": "GBM makes the price log-normal: it is ln(S) that is Gaussian."
+      }
+    },
+    {
+      "level": "Apply",
+      "prompt": {
+        "fr": "Vous doublez le nombre de trajectoires. L'erreur d'estimation est multipliée par environ…",
+        "en": "You double the number of paths. The estimation error is multiplied by about…"
+      },
+      "options": [
+        {
+          "fr": "1/2",
+          "en": "1/2"
+        },
+        {
+          "fr": "1/√2 ≈ 0,71",
+          "en": "1/√2 ≈ 0.71"
+        },
+        {
+          "fr": "1/4",
+          "en": "1/4"
+        },
+        {
+          "fr": "2",
+          "en": "2"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "convergence en 1/√N",
+        "en": "1/√N convergence"
+      },
+      "explanation": {
+        "fr": "L'erreur est proportionnelle à 1/√N ; doubler N la multiplie par 1/√2.",
+        "en": "Error scales as 1/√N; doubling N multiplies it by 1/√2."
+      }
+    },
+    {
+      "level": "Analyze",
+      "prompt": {
+        "fr": "Pour une option européenne vanille, pourquoi préférer Black-Scholes à Monte-Carlo quand c'est possible ?",
+        "en": "For a vanilla European option, why prefer Black-Scholes to Monte-Carlo when possible?"
+      },
+      "options": [
+        {
+          "fr": "Monte-Carlo est faux",
+          "en": "Monte-Carlo is wrong"
+        },
+        {
+          "fr": "La formule fermée est exacte et instantanée, sans bruit de simulation",
+          "en": "The closed form is exact and instant, with no simulation noise"
+        },
+        {
+          "fr": "Black-Scholes gère mieux les exotiques",
+          "en": "Black-Scholes handles exotics better"
+        },
+        {
+          "fr": "Monte-Carlo ignore la volatilité",
+          "en": "Monte-Carlo ignores volatility"
+        }
+      ],
+      "correct": 1,
+      "concept": {
+        "fr": "fermé vs simulation",
+        "en": "closed-form vs simulation"
+      },
+      "explanation": {
+        "fr": "La solution fermée évite le bruit et le coût ; Monte-Carlo brille surtout sur les payoffs sans formule (exotiques, path-dependent).",
+        "en": "The closed form avoids noise and cost; Monte-Carlo shines mainly on payoffs with no formula (exotic, path-dependent)."
+      }
+    }
+  ]
+}

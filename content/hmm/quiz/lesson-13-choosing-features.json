@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What problem does unsupervised feature selection solve?",
+      "back": "Too many correlated candidate indicators — pick a decorrelated representative set."
+    },
+    {
+      "level": "Apply",
+      "front": "How are features grouped here?",
+      "back": "By mutual information (NMI), then hierarchical clustering; keep one medoid per cluster."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why mutual information rather than linear correlation?",
+      "back": "MI captures nonlinear dependence, not just linear association."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "Unsupervised feature selection here clusters features by…",
+      "options": [
+        "price",
+        "mutual information",
+        "alphabetical order",
+        "BIC"
+      ],
+      "correct": 1,
+      "concept": "MI clustering",
+      "explanation": "Normalized mutual information measures dependence."
+    },
+    {
+      "level": "Apply",
+      "prompt": "From a cluster of 5 redundant indicators you keep…",
+      "options": [
+        "all 5",
+        "one representative (the medoid)",
+        "none",
+        "the noisiest one"
+      ],
+      "correct": 1,
+      "concept": "medoid",
+      "explanation": "One per cluster decorrelates the set."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "MI is preferred over Pearson correlation because it…",
+      "options": [
+        "is faster",
+        "captures nonlinear dependence",
+        "needs no data",
+        "ignores noise"
+      ],
+      "correct": 1,
+      "concept": "nonlinear dependence",
+      "explanation": "Pearson only sees linear relationships."
+    }
+  ]
+}

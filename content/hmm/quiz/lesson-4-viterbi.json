@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What does Viterbi return?",
+      "back": "The single most likely hidden state sequence given the observations."
+    },
+    {
+      "level": "Apply",
+      "front": "Viterbi replaces the forward algorithm's sum with what?",
+      "back": "A maximum (and stores argmax back-pointers)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Why is backtracking needed in Viterbi?",
+      "back": "You store argmax pointers forward, then trace back from the best final state to recover the path."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "Viterbi decoding finds…",
+      "options": [
+        "the likelihood",
+        "the most probable state path",
+        "the emission means",
+        "the prior"
+      ],
+      "correct": 1,
+      "concept": "viterbi output",
+      "explanation": "It is the MAP path over the whole sequence."
+    },
+    {
+      "level": "Apply",
+      "prompt": "Viterbi differs from forward by replacing the sum with…",
+      "options": [
+        "a product",
+        "a maximum",
+        "a logarithm",
+        "a derivative"
+      ],
+      "correct": 1,
+      "concept": "max vs sum",
+      "explanation": "Max over predecessors instead of summation."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Per-timestep posterior decoding can differ from Viterbi because it…",
+      "options": [
+        "is simply wrong",
+        "maximizes each marginal, not the joint path",
+        "ignores the data",
+        "is identical"
+      ],
+      "correct": 1,
+      "concept": "viterbi vs posterior",
+      "explanation": "Greedy per-state maxima need not form the globally optimal path."
+    }
+  ]
+}

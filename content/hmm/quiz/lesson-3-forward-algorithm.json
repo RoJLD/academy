@@ -1,0 +1,60 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "What does the forward algorithm compute?",
+      "back": "The likelihood P(observations | model), via summed partial probabilities α."
+    },
+    {
+      "level": "Analyze",
+      "front": "What does αₜ(i) represent?",
+      "back": "P(observations up to time t AND being in state i at t)."
+    },
+    {
+      "level": "Apply",
+      "front": "Why not just enumerate every state path?",
+      "back": "There are K^T paths (exponential); the forward recursion is only O(T·K²)."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Recall",
+      "prompt": "The forward algorithm gives…",
+      "options": [
+        "the single best path",
+        "the data likelihood under the model",
+        "the parameters",
+        "the number of states"
+      ],
+      "correct": 1,
+      "concept": "forward = likelihood",
+      "explanation": "Forward sums over all paths to score the sequence."
+    },
+    {
+      "level": "Apply",
+      "prompt": "Forward-algorithm complexity for T steps and K states?",
+      "options": [
+        "O(T)",
+        "O(K^T)",
+        "O(T·K²)",
+        "O(T²)"
+      ],
+      "correct": 2,
+      "concept": "complexity",
+      "explanation": "Dynamic programming over the trellis: O(T·K²)."
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Forward sums over paths; Viterbi instead…",
+      "options": [
+        "also sums",
+        "takes the max (one best path)",
+        "ignores transitions",
+        "is random"
+      ],
+      "correct": 1,
+      "concept": "sum vs max",
+      "explanation": "Same recursion shape, but Viterbi maximizes rather than sums."
+    }
+  ]
+}

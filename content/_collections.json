@@ -1,0 +1,24 @@
+[
+  {
+    "id": "finance",
+    "title": {
+      "fr": "Finance",
+      "en": "Finance"
+    },
+    "description": {
+      "fr": "Pricing, couverture, risque et marchés.",
+      "en": "Pricing, hedging, risk and markets."
+    }
+  },
+  {
+    "id": "modeles",
+    "title": {
+      "fr": "Modèles statistiques",
+      "en": "Statistical models"
+    },
+    "description": {
+      "fr": "Modéliser des données qui changent de régime.",
+      "en": "Modelling data that switches regimes."
+    }
+  }
+]
