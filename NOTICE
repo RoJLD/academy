@@ -8,3 +8,6 @@ same author, also available there under the MIT license.
 The built site also contains third-party libraries, which keep their own licenses and copyright notices: React and
 React DOM (MIT, Meta Platforms, Inc. and affiliates), React Router (MIT, Remix Software Inc.), Zustand (MIT),
 react-markdown and the unified packages it uses (MIT), D3 (ISC, Mike Bostock).
+
+The code exercises run on Pyodide (MPL 2.0, Pyodide contributors and Mozilla; source at
+https://github.com/pyodide/pyodide), which contains Python (PSF License). Its files are copied unchanged.
