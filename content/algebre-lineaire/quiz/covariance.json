@@ -3,7 +3,7 @@
     {
       "level": "Recall",
       "front": "Variance d'un portefeuille de poids w ?",
-      "back": "wᵀΣw."
+      "back": "wᵀCw."
     },
     {
       "level": "Recall",

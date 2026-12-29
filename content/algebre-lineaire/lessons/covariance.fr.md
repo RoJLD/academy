@@ -1,8 +1,8 @@
-La variance d'un portefeuille de poids w est **wᵀΣw**, où Σ est la matrice de covariance. Une variance ne peut pas être négative : tout part de là.
+La variance d'un portefeuille de poids w est **wᵀCw**, où C est la matrice de covariance. Une variance ne peut pas être négative : tout part de là.
 
 ## Semi-définie positive
 
-Σ est symétrique et wᵀΣw ≥ 0 pour tout w. On dit qu'elle est **semi-définie positive**. C'est équivalent à : toutes ses valeurs propres sont positives ou nulles.
+C est symétrique et wᵀCw ≥ 0 pour tout w. On dit qu'elle est **semi-définie positive**. C'est équivalent à : toutes ses valeurs propres sont positives ou nulles.
 
 **Exemple.** [[1, 2], [2, 1]] peut-elle être une covariance ? Trace 2, déterminant −3 : les valeurs propres sont 3 et −1. **Non.** Le portefeuille (1, −1) aurait une variance de 1 + 1 − 4 = −2.
 
@@ -20,13 +20,13 @@ Une valeur propre nulle signale un portefeuille sans risque : des actifs redonda
 
 ## L'analyse en composantes principales
 
-Les vecteurs propres de Σ sont des portefeuilles non corrélés entre eux. Chaque valeur propre est la variance du sien. La première composante est la direction, de norme 1, qui varie le plus.
+Les vecteurs propres de C sont des portefeuilles non corrélés entre eux. Chaque valeur propre est la variance du sien. La première composante est la direction, de norme 1, qui varie le plus.
 
 La part expliquée est λ / somme des λ. Sur une courbe de taux, les trois premières composantes se lisent d'ordinaire comme niveau, pente et courbure.
 
 ## Simuler des variables corrélées
 
-On écrit Σ = LLᵀ, avec L triangulaire inférieure : c'est la **factorisation de Cholesky**. Si Z est un vecteur de normales indépendantes de variance 1, alors LZ a pour covariance Σ.
+On écrit C = LLᵀ, avec L triangulaire inférieure : c'est la **factorisation de Cholesky**. Si Z est un vecteur de normales indépendantes de variance 1, alors LZ a pour covariance C.
 
 **Exemple.** Pour deux variables de variance 1 et de corrélation ρ :
 
