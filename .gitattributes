@@ -1,1 +1,2 @@
+# Files are LF on every system: on Windows, a CRLF checkout makes four test files fail to load.
 * text=auto eol=lf

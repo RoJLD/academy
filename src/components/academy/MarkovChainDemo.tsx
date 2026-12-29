@@ -113,7 +113,8 @@ export function MarkovChainDemo() {
 
   return (
     <div className="border border-slate-200 rounded-md p-4 bg-white">
-      <svg ref={svgRef} width={360} height={220} className="block mx-auto" />
+      {/* Le dessin occupe les 240 px du milieu : les marges vides sortaient de l'écran d'un téléphone. */}
+      <svg ref={svgRef} width={240} height={230} viewBox="60 -10 240 230" className="block mx-auto" />
       <div className="flex gap-2 justify-center mt-3">
         <button
           type="button"

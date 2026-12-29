@@ -9,6 +9,25 @@ body {
   color: rgb(15 23 42); /* slate-900 */
 }
 
+/* Au doigt, une commande fait au moins 44 px de côté, comme dans le kit des apps. Un lien au fil d'une
+   phrase garde sa taille ; un lien seul sur sa ligne prend la classe `tap`. */
+@layer base {
+  /* Un nom de code plus long que l'écran passe à la ligne au lieu d'en sortir. */
+  main {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) {
+    button,
+    aside a,
+    .tap,
+    input[type="range"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+}
+
 html.dark body {
   background-color: rgb(15 23 42); /* slate-900 */
   color: rgb(226 232 240); /* slate-200 */

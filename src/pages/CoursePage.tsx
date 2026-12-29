@@ -17,7 +17,7 @@ export default function CoursePage() {
     return (
       <div className="max-w-2xl">
         <h2 className="text-2xl font-semibold text-slate-900 mb-2">{UI.notFound[lang]}</h2>
-        <Link to="/" className="text-brand-700 hover:underline">{UI.allCourses[lang]}</Link>
+        <Link to="/" className="tap inline-flex items-center text-brand-700 hover:underline">{UI.allCourses[lang]}</Link>
       </div>
     );
   }

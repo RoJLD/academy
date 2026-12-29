@@ -27,6 +27,11 @@ Node 22.18 ou plus récent.
     npm run check:public   # ni secret, ni adresse personnelle dans le dépôt
     npm ci --prefix e2e && npm run e2e    # tests dans un navigateur (Playwright)
 
+Ces tests ouvrent aussi chaque page à 360 et 390 px de large, la taille d'un téléphone
+(`e2e/tests/telephone.spec.ts`). Ils refusent un texte trop étroit, un bloc qui sort de l'écran ou un bouton de
+moins de 44 px. Un nouveau cours y passe sans rien ajouter. Un dessin plus large que l'écran se met dans un cadre
+qui défile (`overflow-x-auto`).
+
 ## Ajouter un cours
 
 Un cours est un dossier de `content/` ; le moteur (`src/`) ne change pas.
