@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Crack spread ?",
+      "back": "La marge de raffinage : prix des produits moins prix du brut."
+    },
+    {
+      "level": "Recall",
+      "front": "Spark spread ?",
+      "back": "La marge d'une centrale à gaz : électricité − gaz / rendement. « Clean » quand on retire aussi le CO₂."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi l'électricité a-t-elle des pics et des prix négatifs ?",
+      "back": "Elle se stocke très peu : l'offre doit égaler la demande à chaque instant."
+    },
+    {
+      "level": "Recall",
+      "front": "Degrés-jours de chauffe ?",
+      "back": "La somme, jour par jour, de max(0 ; 18 °C − température moyenne)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Que montre le WTI négatif du 20 avril 2020 ?",
+      "back": "Sans stockage disponible, la livraison devient une charge. Un modèle lognormal ne peut pas le représenter."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Électricité à 90 €/MWh, gaz à 40 €/MWh, rendement de 50 %. Marge hors carbone ?",
+      "options": [
+        "50 €",
+        "70 €",
+        "10 €",
+        "−10 €"
+      ],
+      "correct": 2,
+      "concept": "spark spread",
+      "explanation": "90 − 40/0,5 = 10.",
+      "competence": "qf.cmdty.energie-meteo"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Températures moyennes de quatre jours : 0, 12, 18 et 25 °C. Degrés-jours de chauffe, base 18 ?",
+      "options": [
+        "24",
+        "17",
+        "31",
+        "18"
+      ],
+      "correct": 0,
+      "concept": "degrés-jours",
+      "explanation": "18 + 6 + 0 + 0 = 24 : un jour chaud compte 0, jamais un nombre négatif.",
+      "competence": "qf.cmdty.energie-meteo"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "La courbe du gaz monte de l'été à l'hiver, puis redescend. Quelle est la meilleure lecture ?",
+      "options": [
+        "Un arbitrage évident",
+        "Un contango classique",
+        "Une erreur de données",
+        "Un profil saisonnier, limité par la capacité de stockage"
+      ],
+      "correct": 3,
+      "concept": "saisonnalité",
+      "explanation": "Stocker l'été pour vendre l'hiver est possible, mais les places sont rares et chères.",
+      "competence": "qf.cmdty.energie-meteo"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Une centrale à gaz peut être vue comme…",
+      "options": [
+        "une obligation",
+        "une série d'options d'achat sur la marge électricité contre gaz",
+        "un future sur le gaz",
+        "une action"
+      ],
+      "correct": 1,
+      "concept": "option réelle",
+      "explanation": "On ne produit que si la marge est positive : le gain est max(marge ; 0), aux contraintes de démarrage près.",
+      "competence": "qf.cmdty.energie-meteo"
+    }
+  ]
+}

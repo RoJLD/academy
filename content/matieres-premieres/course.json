@@ -1,0 +1,72 @@
+{
+  "id": "matieres-premieres",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Matières premières : le vocabulaire du desk",
+  "description": "Lire une courbe de futures, comprendre les spreads de l'énergie et parler stratégie : pétrole, gaz et électricité, sans prérequis.",
+  "level": "fondamental",
+  "collection": "finance",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": [
+      "calcul-mental"
+    ]
+  },
+  "competences": {
+    "targets": [
+      "qf.cmdty.courbes-carry",
+      "qf.cmdty.energie-meteo"
+    ],
+    "assesses": [
+      "qf.cmdty.courbes-carry",
+      "qf.cmdty.energie-meteo"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "courbe",
+      "title": "La courbe"
+    },
+    {
+      "id": "energie",
+      "title": "Énergie et stratégies"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "courbe-des-futures",
+      "category": "courbe",
+      "order": 1,
+      "minutes": 20,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "La courbe des futures",
+      "summary": "Contango, backwardation et rendement de roulement",
+      "kind": "markdown"
+    },
+    {
+      "id": "petrole-gaz-electricite",
+      "category": "energie",
+      "order": 2,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Pétrole, gaz, électricité",
+      "summary": "Stockage, saisons et marges de transformation",
+      "kind": "markdown"
+    },
+    {
+      "id": "couverture-et-strategies",
+      "category": "energie",
+      "order": 3,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Couverture et stratégies",
+      "summary": "Ratio de couverture, portage, tendance et risques",
+      "kind": "markdown"
+    }
+  ]
+}

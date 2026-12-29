@@ -6,9 +6,9 @@
   { "id": "probabilites", "titre": "Probabilités", "mots": ["probabilite*", "bayes", "esperance", "denombrement", "combinatoire"], "competences": ["qf.proba.conditionnelle", "qf.proba.lois-esperance", "qf.proba.etats-markov"] },
   { "id": "statistiques", "titre": "Statistiques", "mots": ["statistique*", "regression", "inference", "intervalle de confiance", "p-valeur", "stationnarite", "cointegration"], "competences": ["qf.stats.inference", "qf.stats.regression", "qf.stats.series-temporelles"] },
   { "id": "algebre-lineaire", "titre": "Algèbre linéaire", "mots": ["algebre lineaire", "valeurs propres", "matrice*", "acp"], "competences": ["qf.math.algebre-lineaire"] },
-  { "id": "processus-stochastiques", "titre": "Processus stochastiques", "mots": ["processus stochastique*", "brownien", "lemme d'ito", "martingale*", "chaine* de markov"], "competences": [] },
+  { "id": "processus-stochastiques", "titre": "Processus stochastiques", "mots": ["processus stochastique*", "brownien", "lemme d'ito", "martingale*", "chaine* de markov"], "competences": ["qf.stoch.brownien-ito", "qf.stoch.martingales-mesures"] },
   { "id": "calcul-mental", "titre": "Calcul mental", "mots": ["calcul mental", "mental arithmetic", "ordres de grandeur"], "competences": ["qf.calc.mental"] },
-  { "id": "commodities", "titre": "Matières premières", "mots": ["commodit*", "matieres premieres", "petrole", "contango", "backwardation"], "competences": [] },
+  { "id": "commodities", "titre": "Matières premières", "mots": ["commodit*", "matieres premieres", "petrole", "contango", "backwardation"], "competences": ["qf.cmdty.courbes-carry", "qf.cmdty.energie-meteo"] },
   { "id": "microstructure", "titre": "Microstructure", "mots": ["microstructure", "carnet d'ordres", "order book", "market making", "hft"], "competences": [] },
   { "id": "programmation", "titre": "Programmation", "mots": ["c++", "python", "sql", "algorithmique", "live coding"], "competences": [] }
 ]

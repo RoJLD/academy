@@ -94,5 +94,37 @@
       "en": "Read a covariance matrix"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "qf.stoch.brownien-ito",
+    "title": {
+      "fr": "Manier le brownien et la formule d'Itô",
+      "en": "Use Brownian motion and Itô's formula"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.stoch.martingales-mesures",
+    "title": {
+      "fr": "Raisonner par martingales",
+      "en": "Reason with martingales"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.cmdty.courbes-carry",
+    "title": {
+      "fr": "Lire une courbe de futures",
+      "en": "Read a futures curve"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.cmdty.energie-meteo",
+    "title": {
+      "fr": "Comprendre les marchés de l'énergie",
+      "en": "Understand energy markets"
+    },
+    "kind": "savoir"
   }
 ]

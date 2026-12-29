@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Solution de dS = μS dt + σS dW ?",
+      "back": "S(t) = S(0) exp((μ − σ²/2)t + σW(t))."
+    },
+    {
+      "level": "Recall",
+      "front": "Moyenne et médiane du brownien géométrique ?",
+      "back": "S(0) exp(μt) et S(0) exp((μ − σ²/2)t)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi −σ²/2 ?",
+      "back": "C'est le terme d'Itô du logarithme : la concavité abaisse la croissance typique."
+    },
+    {
+      "level": "Recall",
+      "front": "Demi-vie et variance à long terme d'un Ornstein-Uhlenbeck ?",
+      "back": "ln 2 / κ et σ²/(2κ)."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "μ = 5 %, σ = 20 %. Quelle est la dérive de ln S ?",
+      "options": [
+        "5 %",
+        "1 %",
+        "3 %",
+        "7 %"
+      ],
+      "correct": 2,
+      "concept": "brownien géométrique",
+      "explanation": "5 % − 0,04/2 = 3 %.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Un écart revient vers 0 avec κ = 6,93 par an. Sa demi-vie ?",
+      "options": [
+        "0,1 an",
+        "1 an",
+        "0,5 an",
+        "6,93 ans"
+      ],
+      "correct": 0,
+      "concept": "retour à la moyenne",
+      "explanation": "ln 2 / 6,93 ≈ 0,693/6,93 = 0,1 an, soit un peu plus d'un mois.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Apply",
+      "prompt": "κ = 0,5 et σ = 0,1. Écart-type à long terme du processus ?",
+      "options": [
+        "0,01",
+        "0,2",
+        "0,05",
+        "0,1"
+      ],
+      "correct": 3,
+      "concept": "variance stationnaire",
+      "explanation": "σ²/(2κ) = 0,01/1 = 0,01, donc un écart-type de 0,1.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Un titre suit un brownien géométrique avec μ = 4 % et σ = 40 %. Que fait sa médiane ?",
+      "options": [
+        "Elle monte de 4 % par an",
+        "Elle baisse d'environ 4 % par an",
+        "Elle ne bouge pas",
+        "Elle suit la moyenne"
+      ],
+      "correct": 1,
+      "concept": "moyenne et médiane",
+      "explanation": "4 % − 8 % = −4 %, alors que la moyenne monte.",
+      "competence": "qf.stoch.brownien-ito"
+    }
+  ]
+}

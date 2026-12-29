@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Ratio de couverture de variance minimale ?",
+      "back": "h = ρ × σ(comptant)/σ(future)."
+    },
+    {
+      "level": "Recall",
+      "front": "Risque de base ?",
+      "back": "L'écart entre le prix de ce qu'on détient et celui du future utilisé."
+    },
+    {
+      "level": "Recall",
+      "front": "Stratégie de portage sur matières premières ?",
+      "back": "Acheter la backwardation, vendre le contango, pour le rendement de roulement."
+    },
+    {
+      "level": "Analyze",
+      "front": "Leçon de Metallgesellschaft ?",
+      "back": "Une couverture peut être juste en valeur et intenable en trésorerie."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "σ(comptant) = 20 %, σ(future) = 25 %, corrélation 0,8. Ratio de couverture ?",
+      "options": [
+        "1,00",
+        "0,80",
+        "0,51",
+        "0,64"
+      ],
+      "correct": 3,
+      "concept": "ratio de couverture",
+      "explanation": "0,8 × 20/25 = 0,64.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Avec une corrélation de 0,8, quelle part de la variance une couverture optimale supprime-t-elle ?",
+      "options": [
+        "80 %",
+        "64 %",
+        "36 %",
+        "20 %"
+      ],
+      "correct": 1,
+      "concept": "efficacité",
+      "explanation": "ρ² = 0,64.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Une compagnie aérienne craint une hausse du kérosène et se couvre avec des futures sur le brut. Quel risque lui reste-t-il ?",
+      "options": [
+        "L'écart entre le kérosène et le brut",
+        "Aucun",
+        "Le niveau du brut seulement",
+        "Le risque de change seulement"
+      ],
+      "correct": 0,
+      "concept": "risque de base",
+      "explanation": "Si la marge de raffinage du kérosène monte, la couverture ne suit pas.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Tu achètes l'échéance proche et tu vends la lointaine. Sur quoi paries-tu ?",
+      "options": [
+        "Une hausse du niveau général des prix",
+        "Une baisse de la volatilité",
+        "Un resserrement du marché : la courbe va vers plus de backwardation",
+        "Une hausse des taux"
+      ],
+      "correct": 2,
+      "concept": "écart de calendrier",
+      "explanation": "La position gagne quand le proche monte plus que le lointain.",
+      "competence": "qf.cmdty.courbes-carry"
+    }
+  ]
+}
