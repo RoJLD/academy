@@ -57,6 +57,14 @@ reprend pas les copies déjà faites, ni l'historique git.
 Le build public ne lit jamais ce dossier. S'il est présent, `scripts/check-bundle.mjs` refuse en plus tout site
 qui en contiendrait le jeton, un identifiant ou un titre.
 
+## Des lacunes aux cours
+
+    npm run lacunes -- chemin/vers/gaps.json    # les cours à suivre, et ceux qui manquent
+
+Lit les lacunes notées en entretien (`{date, kind, text, status, theme}`, le fichier que tient career-ops) et les
+rapproche des cours par leurs compétences, avec la table `scripts/lacunes.json`. N'écrit rien et n'envoie rien ;
+le fichier de lacunes est personnel et reste hors de ce dépôt.
+
 ## Publier
 
     npm run publish:site               # construit et contrôle, ne pousse rien

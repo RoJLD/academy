@@ -16,6 +16,7 @@
     "check:public": "node scripts/check-public.mjs",
     "e2e": "npm --prefix e2e test",
     "cours": "node scripts/cours.mjs",
+    "lacunes": "node scripts/lacunes.mjs",
     "publish:site": "node scripts/publish-site.mjs"
   },
   "dependencies": {
