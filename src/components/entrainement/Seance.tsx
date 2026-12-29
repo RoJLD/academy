@@ -18,9 +18,9 @@ export const Code = ({ texte }: { texte: string }) => (
 );
 
 /** Le test : une question à la fois jusqu'à l'heure `fin`. Rien n'est corrigé avant la fin.
- *  Avec `surprises`, la séance s'arrête après ce nombre de questions, sans montrer de temps. */
-export function Seance({ fin, suivante, lang, finir, surprises }: {
-  fin: number; suivante: () => Question; lang: Lang; finir: (f: Faite[]) => void; surprises?: number;
+ *  Avec `total`, la séance s'arrête après ce nombre de questions. Une `fin` infinie ne montre pas de temps. */
+export function Seance({ fin, suivante, lang, finir, total, surprise }: {
+  fin: number; suivante: () => Question; lang: Lang; finir: (f: Faite[]) => void; total?: number; surprise?: true;
 }) {
   const [question, setQuestion] = useState(suivante);
   const [saisie, setSaisie] = useState("");
@@ -47,11 +47,11 @@ export function Seance({ fin, suivante, lang, finir, surprises }: {
     const { serie, type, competence, cible } = question;
     const reponse: Reponse = {
       at: new Date(maintenant).toISOString(), serie, type, competence, issue, ms: maintenant - debut.current, cible: cible * 1000,
-      ...(surprises ? { surprise: true as const } : {}),
+      ...(surprise ? { surprise } : {}),
     };
     noter(reponse);
     faites.current = [...faites.current, { question, donnee, issue, reponse }];
-    if (faites.current.length === surprises) return finir(faites.current);
+    if (faites.current.length === total) return finir(faites.current);
     debut.current = maintenant;
     setSaisie("");
     setIllisible(false);
@@ -68,8 +68,8 @@ export function Seance({ fin, suivante, lang, finir, surprises }: {
   return (
     <div>
       <div className="flex justify-between text-sm text-slate-600 my-4">
-        <span>{TEXTE.question[lang]} {faites.current.length + 1}{surprises && ` / ${surprises}`}</span>
-        {!surprises && <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>}
+        <span>{TEXTE.question[lang]} {faites.current.length + 1}{total && ` / ${total}`}</span>
+        {Number.isFinite(fin) && <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>}
       </div>
       <div className="border border-slate-200 rounded-md p-4 bg-white">
         <p className="text-lg mb-3" aria-live="polite">{question.enonce}</p>

@@ -1,39 +1,59 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Correction, Historique } from "../components/entrainement/Bilan";
+import { Grades, Verdict } from "../components/entrainement/Grades";
 import { Seance, type Faite } from "../components/entrainement/Seance";
 import { bouton, NOMS, TEXTE } from "../components/entrainement/textes";
 import { CATALOGUE, COURSES } from "../content/load";
+import { preparer, QUESTIONS } from "../entrainement/grades";
 import { graine } from "../entrainement/hasard";
 import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
-import type { Question, SerieId } from "../entrainement/types";
+import type { Epreuve, ExpertiseId, Palier, Question, SerieId } from "../entrainement/types";
+import { useEntrainement } from "../store/entrainementStore";
 import { useLang } from "../store/langStore";
 
 const DUREES = [2, 5, 10];
 
 const auHasard = () => graine(Math.floor(Math.random() * 2 ** 32));
 
-type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[] }
-  | { nom: "test"; fin: number; suivante: () => Question; surprises?: number };
+type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[]; epreuve?: Epreuve }
+  | { nom: "test"; fin: number; suivante: () => Question; total?: number; surprise?: true; epreuve?: { expertise: ExpertiseId; palier: Palier } };
 
 export default function TrainingPage() {
   const lang = useLang((s) => s.lang);
+  const noterEpreuve = useEntrainement((s) => s.noterEpreuve);
   const [series, setSeries] = useState<SerieId[]>(["calcul", "probabilites", "cours"]);
   const [duree, setDuree] = useState(5);
   const [etape, setEtape] = useState<Etape>({ nom: "choix" });
   const cours = useMemo(() => questionsDeCours(COURSES, CATALOGUE.competences), []);
-  const finir = useCallback((faites: Faite[]) => setEtape({ nom: "bilan", faites }), []);
+  const enCours = etape.nom === "test" ? etape.epreuve : undefined;
+  const finir = useCallback((faites: Faite[]) => {
+    if (!enCours || !faites.length) return setEtape({ nom: "bilan", faites });
+    const epreuve: Epreuve = {
+      at: new Date().toISOString(), ...enCours, justes: faites.filter((f) => f.issue === "juste").length, total: QUESTIONS,
+    };
+    noterEpreuve(epreuve);
+    setEtape({ nom: "bilan", faites, epreuve });
+  }, [enCours, noterEpreuve]);
 
   // Une question ou un bilan se lisent depuis le haut, même si on avait défilé.
   useEffect(() => { window.scrollTo(0, 0); }, [etape.nom]);
 
-  const basculer =(s: SerieId) => setSeries((l) => (l.includes(s) ? l.filter((x) => x !== s) : [...l, s]));
+  const basculer = (s: SerieId) => setSeries((l) => (l.includes(s) ? l.filter((x) => x !== s) : [...l, s]));
   const commencer = () => setEtape({
     nom: "test", fin: Date.now() + duree * 60_000, suivante: suite(series, auHasard(), cours),
   });
   const surprendre = () => setEtape({
-    nom: "test", fin: Infinity, surprises: SURPRISES,
+    nom: "test", fin: Infinity, total: SURPRISES, surprise: true,
     suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true)),
   });
+  const passer = (expertise: ExpertiseId, palier: Palier) => {
+    const p = preparer(expertise, palier, auHasard());
+    let i = 0;
+    setEtape({
+      nom: "test", fin: Date.now() + p.duree, total: QUESTIONS, epreuve: { expertise, palier },
+      suivante: () => p.questions[i++ % QUESTIONS],
+    });
+  };
 
   return (
     <div className="max-w-3xl text-slate-800">
@@ -65,11 +85,19 @@ export default function TrainingPage() {
             <p className="text-slate-600 mb-4">{TEXTE.surpriseIntro[lang]}</p>
             <button type="button" className={bouton} onClick={surprendre}>{TEXTE.surprendre[lang]}</button>
           </section>
+          <Grades lang={lang} passer={passer} />
           <Historique lang={lang} />
         </>
       )}
-      {etape.nom === "test" && <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} surprises={etape.surprises} />}
-      {etape.nom === "bilan" && <Correction faites={etape.faites} lang={lang} encore={() => setEtape({ nom: "choix" })} />}
+      {etape.nom === "test" && (
+        <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} total={etape.total} surprise={etape.surprise} />
+      )}
+      {etape.nom === "bilan" && (
+        <>
+          {etape.epreuve && <Verdict epreuve={etape.epreuve} lang={lang} />}
+          <Correction faites={etape.faites} lang={lang} encore={() => setEtape({ nom: "choix" })} />
+        </>
+      )}
     </div>
   );
 }

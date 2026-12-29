@@ -3,6 +3,7 @@ import type { CoursePack, Txt } from "../content/types";
 import python from "./banque/python.json";
 import sql from "./banque/sql.json";
 import { MODELES as CALCUL, tirerCalcul } from "./calcul";
+import { CALCUL_CONFIRME, CALCUL_SENIOR, PROBA_CONFIRME, PROBA_SENIOR } from "./difficiles";
 import { melanger, parmi, type Hasard } from "./hasard";
 import { MODELES as PROBABILITES, tirerProbabilite } from "./probabilites";
 import type { Question, SerieId } from "./types";
@@ -48,7 +49,7 @@ export function questionsDeCours(packs: CoursePack[], competences: Competences, 
 export function titres(competences: Competences, packs: CoursePack[]): Record<string, string> {
   return Object.fromEntries([
     ...packs.map(({ manifest: m }) => [typeDeCours(m.id), tx(m.title, "fr")]),
-    ...[...CALCUL, ...PROBABILITES, ...python, ...sql.questions].map((x) => [x.type, x.titre]),
+    ...[...CALCUL, ...CALCUL_CONFIRME, ...CALCUL_SENIOR, ...PROBABILITES, ...PROBA_CONFIRME, ...PROBA_SENIOR, ...python, ...sql.questions].map((x) => [x.type, x.titre]),
     ...competences.map((c) => [typeDeCours("", c.id), tx(c.title, "fr")]),
   ]);
 }

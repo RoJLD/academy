@@ -28,6 +28,8 @@ export interface Nombre {
   ecart: number;
   /** La réponse écrite comme on la donnerait : « 1/6 », « 2 496 ». */
   texte: string;
+  /** La réponse est demandée en % : « 1,3 » et « 1,3 % » disent la même chose. */
+  pourcent?: true;
 }
 
 export interface Choix {
@@ -36,7 +38,14 @@ export interface Choix {
   correct: number;
 }
 
-export type Issue = "juste" | "faux" | "passee";
+/** 1 apprenti, 2 junior, 3 confirmé, 4 senior. */
+export type Palier = 1 | 2 | 3 | 4;
+export type ExpertiseId = "calcul" | "probabilites";
+
+/** Une épreuve passée, réussie ou non. Gardée à part des réponses : un grade acquis ne s'efface pas avec les anciennes. */
+export interface Epreuve { at: string; expertise: ExpertiseId; palier: Palier; justes: number; total: number }
+
+export type Issue ="juste" | "faux" | "passee";
 
 /** Une réponse donnée, telle qu'elle est gardée dans le navigateur. Le format est public : voir le README. */
 export interface Reponse {
