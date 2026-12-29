@@ -1,4 +1,4 @@
-import { widgetNames } from "./markdown";
+import { exerciseErrors, widgetNames } from "./markdown";
 import { hasText } from "./text";
 import type {
   CourseManifest, CoursePack, InterviewQuestion, Lab, LessonEntry, Level, QuizFile, Visibility,
@@ -115,6 +115,7 @@ function validateLesson(p: string, l: LessonEntry, i: number, catIds: Set<string
       for (const name of widgetNames(t)) {
         if (!known.widgets.includes(name)) e.push(`${where} : widget inconnu ${name} (registre WIDGETS)`);
       }
+      for (const x of exerciseErrors(t)) e.push(`${where} : ${x}`);
     }
   }
   return e;

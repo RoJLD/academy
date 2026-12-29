@@ -88,6 +88,62 @@ test("passer à la leçon suivante repart d'un bloc d'évaluation vierge", async
   await expect(page.getByRole("button", { name: "Valider le quiz" })).toHaveCount(0);
 });
 
+test.describe("leçon Monte-Carlo", () => {
+  test("la démo répond aux réglages", async ({ page }) => {
+    await page.goto("/academy/quant/monte-carlo");
+    const demo = page.locator('[data-scene="monte-carlo"]');
+    const exact = demo.locator("dd").nth(1);
+    await expect(exact).toHaveText("9,41");
+    await demo.getByLabel(/Volatilité/).fill("40");
+    await expect(exact).toHaveText("17,14");
+    await demo.getByRole("slider", { name: /Trajectoires/ }).fill("0");
+    await expect(demo.locator("svg path")).toHaveCount(10);
+    const avant = await demo.locator("dd").first().textContent();
+    await demo.getByRole("button", { name: "Nouveau tirage" }).click();
+    await expect(demo.locator("dd").first()).not.toHaveText(avant!);
+  });
+
+  test("l'exercice s'exécute dans la page, sans contacter un autre serveur", async ({ page }) => {
+    test.setTimeout(120_000);
+    const ailleurs: string[] = [];
+    page.on("request", (r) => { if (!/^(http:\/\/localhost:4173|data:|blob:)/.test(r.url())) ailleurs.push(r.url()); });
+    await page.goto("/academy/quant/monte-carlo");
+    const zone = page.getByRole("textbox", { name: "Ton code Python" });
+
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.getByText("0 / 4 tests réussis")).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByText("Ta fonction ne rend rien").first()).toBeVisible();
+
+    const lecon = readFileSync(fileURLToPath(new URL("../../content/quant/lessons/monte-carlo.fr.md", import.meta.url)), "utf-8");
+    await zone.fill(/```python solution\r?\n([\s\S]*?)\r?\n```/.exec(lecon)![1]);
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.getByText("4 / 4 tests réussis")).toBeVisible({ timeout: 60_000 });
+
+    // Une boucle sans fin ne bloque ni la page ni la suite.
+    await zone.fill("while True:\n    pass");
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.getByText("Exécution…")).toBeVisible();
+    await page.getByRole("button", { name: "Arrêter" }).click();
+    await expect(page.getByText("Arrêté.")).toBeVisible();
+    await zone.fill("print(1 / 0)");
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.getByText("ZeroDivisionError")).toBeVisible({ timeout: 60_000 });
+    expect(ailleurs).toEqual([]);
+  });
+
+  test("Entrée garde l'indentation, Échap puis Tab sort de la zone", async ({ page }) => {
+    await page.goto("/academy/quant/monte-carlo");
+    const zone = page.getByRole("textbox", { name: "Ton code Python" });
+    await zone.fill("");
+    await zone.pressSequentially("for i in x:\nprint(i)");
+    await expect(zone).toHaveValue("for i in x:\n    print(i)");
+    await zone.press("Escape");
+    await zone.press("Tab");
+    await expect(zone).not.toBeFocused();
+    await expect(zone).toHaveValue("for i in x:\n    print(i)");
+  });
+});
+
 test("un lien profond se recharge", async ({ page }) => {
   await page.goto("/academy/quant/monte-carlo");
   await page.reload();

@@ -35,6 +35,18 @@ Un cours est un dossier de `content/` ; le moteur (`src/`) ne change pas.
 - `lessons/<id>.<fr|en>.md` : le corps d'une leçon. Une seule langue suffit, l'autre page le signale.
 - `quiz/<id>.json` : ses cartes et ses questions.
 
+Dans une leçon en markdown, une ligne `::widget[Nom]` insère une démo ou un schéma (`WIDGETS`, dans
+`src/content/registry.ts`). Un exercice de code s'écrit en trois blocs qui se suivent :
+
+| Bloc | Contenu |
+|---|---|
+| ` ```python exercice ` | le code de départ, que l'élève complète |
+| ` ```python tests ` | des fonctions `test_…` : leur docstring est la phrase affichée, le message de l'`assert` est l'aide |
+| ` ```python solution ` | une solution, montrée à la demande |
+
+Il tourne dans la page avec [Pyodide](https://pyodide.org), sans serveur, et seule la bibliothèque standard de Python
+est là. `npm test` joue chaque exercice : la solution doit passer tous les tests, le code de départ en rater au moins un.
+
 Les catégories sont dans `content/_collections.json`, les compétences dans `content/_competences.json`.
 Une leçon peut aussi être un composant (`kind: "component"`, déclaré dans `src/content/registry.ts`), comme
 celles du cours HMM. Un cours mal formé fait échouer les tests et le build.
