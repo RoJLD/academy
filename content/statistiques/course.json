@@ -1,0 +1,85 @@
+{
+  "id": "statistiques",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Statistiques pour les entretiens",
+  "description": "Ce qu'on te demande d'expliquer sans notes : la précision d'une moyenne, le sens d'une p-valeur, la lecture d'une régression et le piège des séries de prix.",
+  "level": "fondamental",
+  "collection": "mathematiques",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": [
+      "probabilites"
+    ]
+  },
+  "competences": {
+    "targets": [
+      "qf.stats.inference",
+      "qf.stats.regression",
+      "qf.stats.series-temporelles"
+    ],
+    "assesses": [
+      "qf.stats.inference",
+      "qf.stats.regression",
+      "qf.stats.series-temporelles"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "inference",
+      "title": "Estimer et tester"
+    },
+    {
+      "id": "modeles",
+      "title": "Relier des variables"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "estimer",
+      "category": "inference",
+      "order": 1,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Estimer et encadrer",
+      "summary": "Erreur-type, intervalle de confiance, biais",
+      "kind": "markdown"
+    },
+    {
+      "id": "tester",
+      "category": "inference",
+      "order": 2,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Tester une hypothèse",
+      "summary": "p-valeur, puissance et tests multiples",
+      "kind": "markdown"
+    },
+    {
+      "id": "regression",
+      "category": "modeles",
+      "order": 3,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Corrélation et régression",
+      "summary": "Pente, R² et hypothèses des moindres carrés",
+      "kind": "markdown"
+    },
+    {
+      "id": "series-de-prix",
+      "category": "modeles",
+      "order": 4,
+      "minutes": 15,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Le piège des séries de prix",
+      "summary": "Stationnarité, régression fallacieuse, cointégration",
+      "kind": "markdown"
+    }
+  ]
+}

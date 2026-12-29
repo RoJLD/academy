@@ -62,5 +62,37 @@
       "en": "Compute quickly in your head"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "qf.stats.inference",
+    "title": {
+      "fr": "Estimer, encadrer et tester",
+      "en": "Estimate, bound and test"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.stats.regression",
+    "title": {
+      "fr": "Lire une régression",
+      "en": "Read a regression"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.stats.series-temporelles",
+    "title": {
+      "fr": "Traiter une série temporelle",
+      "en": "Handle a time series"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.math.algebre-lineaire",
+    "title": {
+      "fr": "Lire une matrice de covariance",
+      "en": "Read a covariance matrix"
+    },
+    "kind": "savoir"
   }
 ]

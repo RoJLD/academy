@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Pente de la régression de Y sur X ?",
+      "back": "Cov(X, Y) / Var(X), soit ρ × σ(Y)/σ(X)."
+    },
+    {
+      "level": "Recall",
+      "front": "Lien entre R² et corrélation, avec une seule variable ?",
+      "back": "R² = ρ²."
+    },
+    {
+      "level": "Apply",
+      "front": "σ(titre) = 30 %, σ(indice) = 15 %, ρ = 0,6. Bêta ?",
+      "back": "0,6 × 2 = 1,2."
+    },
+    {
+      "level": "Analyze",
+      "front": "Produit des pentes de Y sur X et de X sur Y ?",
+      "back": "ρ², et non 1."
+    },
+    {
+      "level": "Analyze",
+      "front": "Un lien parfait avec une corrélation nulle ?",
+      "back": "Y = X², avec X symétrique autour de 0."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Y = −3X + 5, sans erreur. Corrélation entre X et Y ?",
+      "options": [
+        "−3",
+        "−1",
+        "−0,33",
+        "1"
+      ],
+      "correct": 1,
+      "concept": "corrélation",
+      "explanation": "Le lien est affine et décroissant : la corrélation vaut −1, quelle que soit la pente.",
+      "competence": "qf.stats.regression"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Cov(X, Y) = 6, Var(X) = 4, Var(Y) = 25. Que vaut le R² ?",
+      "options": [
+        "0,60",
+        "1,50",
+        "0,24",
+        "0,36"
+      ],
+      "correct": 3,
+      "concept": "R²",
+      "explanation": "ρ = 6 / (2 × 5) = 0,6, donc R² = 0,36. La pente, elle, vaut 1,5.",
+      "competence": "qf.stats.regression"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "On ajoute une variable sans aucun rapport à une régression. Que fait le R² sur l'échantillon ?",
+      "options": [
+        "Il ne baisse pas",
+        "Il baisse",
+        "Il devient négatif",
+        "Il ne change jamais"
+      ],
+      "correct": 0,
+      "concept": "surajustement",
+      "explanation": "Les moindres carrés peuvent toujours mettre un coefficient nul : l'erreur ne peut pas augmenter.",
+      "competence": "qf.stats.regression"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Les erreurs ont une variance inégale, sans lien avec X en moyenne. Quelle est la conséquence ?",
+      "options": [
+        "La pente est biaisée",
+        "On ne peut plus calculer la pente",
+        "Les erreurs-types habituelles sont fausses, la pente reste sans biais",
+        "Aucune"
+      ],
+      "correct": 2,
+      "concept": "hétéroscédasticité",
+      "explanation": "Il faut des erreurs-types robustes. La pente reste sans biais, mais elle n'est plus la plus précise.",
+      "competence": "qf.stats.regression"
+    }
+  ]
+}

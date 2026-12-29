@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Écart-type de la moyenne de n observations indépendantes ?",
+      "back": "σ/√n."
+    },
+    {
+      "level": "Apply",
+      "front": "Pour diviser une erreur-type par 3, combien de données en plus ?",
+      "back": "9 fois plus."
+    },
+    {
+      "level": "Recall",
+      "front": "Décomposition de l'erreur quadratique moyenne ?",
+      "back": "Biais² + variance."
+    },
+    {
+      "level": "Analyze",
+      "front": "Que garantit un intervalle de confiance à 95 % ?",
+      "back": "La méthode : environ 95 % des intervalles ainsi construits contiennent la vraie valeur."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi diviser par n − 1 ?",
+      "back": "Les écarts sont pris autour de la moyenne de l'échantillon, trop proche des données. Diviser par n sous-estime la variance."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "n = 400 observations indépendantes, σ = 10. Demi-largeur de l'intervalle à 95 % ?",
+      "options": [
+        "0,05",
+        "0,5",
+        "0,98",
+        "1,96"
+      ],
+      "correct": 2,
+      "concept": "intervalle de confiance",
+      "explanation": "Erreur-type : 10/20 = 0,5. Puis 1,96 × 0,5 = 0,98.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Un sondage de 1 000 personnes donne 50 %. Marge d'erreur à 95 %, environ ?",
+      "options": [
+        "± 3 points",
+        "± 1 point",
+        "± 5 points",
+        "± 0,1 point"
+      ],
+      "correct": 0,
+      "concept": "proportion",
+      "explanation": "√(0,5 × 0,5 / 1 000) ≈ 1,58 point, fois 1,96 ≈ 3,1 points.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Un estimateur A a un biais de 0 et une variance de 9. B a un biais de 1 et une variance de 4. Lequel a la plus petite erreur quadratique moyenne ?",
+      "options": [
+        "A, car il est sans biais",
+        "Ils sont à égalité",
+        "On ne peut pas comparer",
+        "B, avec 5 contre 9"
+      ],
+      "correct": 3,
+      "concept": "biais et variance",
+      "explanation": "B : 1² + 4 = 5. A : 0 + 9 = 9.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Sur 9 ans, une stratégie affiche un Sharpe annuel de 0,5. Son erreur-type est d'environ…",
+      "options": [
+        "0,06",
+        "0,33",
+        "0,5",
+        "0,17"
+      ],
+      "correct": 1,
+      "concept": "erreur du Sharpe",
+      "explanation": "1/√9 ≈ 0,33. Le ratio 0,5/0,33 vaut 1,5 : pas significatif à 95 %.",
+      "competence": "qf.stats.inference"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Définition d'une p-valeur ?",
+      "back": "La probabilité d'un résultat au moins aussi extrême, si l'hypothèse nulle est vraie."
+    },
+    {
+      "level": "Recall",
+      "front": "Qu'est-ce que la puissance d'un test ?",
+      "back": "La probabilité de détecter un effet qui existe : 1 − risque de seconde espèce."
+    },
+    {
+      "level": "Apply",
+      "front": "20 tests sans effet au seuil de 5 % : chance d'au moins un faux positif ?",
+      "back": "Environ 64 %, si les tests sont indépendants."
+    },
+    {
+      "level": "Recall",
+      "front": "Correction de Bonferroni ?",
+      "back": "Diviser le seuil par le nombre de tests."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi « non significatif » ne veut pas dire « pas d'effet » ?",
+      "back": "Avec peu de données, la puissance est faible : on peut manquer un effet réel."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Analyze",
+      "prompt": "Une p-valeur de 3 % veut dire…",
+      "options": [
+        "L'hypothèse nulle a 3 % de chances d'être vraie",
+        "L'effet a 97 % de chances d'être réel",
+        "Si l'hypothèse nulle est vraie, un résultat au moins aussi extrême arrive 3 % du temps",
+        "On se trompe 3 % du temps en rejetant"
+      ],
+      "correct": 2,
+      "concept": "p-valeur",
+      "explanation": "C'est une probabilité sur les données, sachant l'hypothèse nulle. Les autres phrases inversent le conditionnement.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Apply",
+      "prompt": "400 lancers, 220 piles. À combien d'écarts-types de l'hypothèse d'une pièce équilibrée ?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0,5"
+      ],
+      "correct": 0,
+      "concept": "statistique de test",
+      "explanation": "Écart-type : √(400 × 0,25) = 10. Écart : 220 − 200 = 20, soit 2.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Apply",
+      "prompt": "On teste 50 signaux et on veut un risque global d'au plus 5 % avec Bonferroni. Seuil par test ?",
+      "options": [
+        "5 %",
+        "1 %",
+        "2,5 %",
+        "0,1 %"
+      ],
+      "correct": 3,
+      "concept": "Bonferroni",
+      "explanation": "5 % / 50 = 0,1 %.",
+      "competence": "qf.stats.inference"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Avec un million d'observations, un effet est significatif mais dix fois plus petit que les coûts. Que conclure ?",
+      "options": [
+        "L'effet est faux",
+        "L'effet existe sans doute, mais il est inutilisable",
+        "Il faut encore plus de données",
+        "Le test est mal fait"
+      ],
+      "correct": 1,
+      "concept": "taille de l'effet",
+      "explanation": "Significatif ne veut pas dire important. La taille se juge face aux coûts.",
+      "competence": "qf.stats.inference"
+    }
+  ]
+}
