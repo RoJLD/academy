@@ -4,7 +4,7 @@ import type { Question } from "./types";
 
 /** `num/den` est exact ; `approche` : une fraction lourde, demandée à 0,01 près. */
 type Corps = Pick<Question, "enonce" | "explication"> & { num: number; den: number; approche?: boolean };
-interface Modele { type: string; titre: string; competence: string; cible: number; lecon: string; tirer: (h: Hasard) => Corps }
+export interface ModeleProba { type: string; titre: string; competence: string; cible: number; lecon: string; tirer: (h: Hasard) => Corps }
 
 const LOIS = "qf.proba.lois-esperance", COND = "qf.proba.conditionnelle", ETATS = "qf.proba.etats-markov";
 
@@ -14,7 +14,7 @@ export function combinaisons(n: number, k: number): number {
   return Math.round(c);
 }
 
-export const MODELES: Modele[] = [
+export const MODELES: ModeleProba[] = [
   { type: "proba.des", titre: "Somme de deux dés", competence: COND, cible: 30, lecon: "compter-et-conditionner", tirer: (h) => {
     const s = entier(h, 3, 11), cas = 6 - Math.abs(s - 7);
     return { enonce: `On lance deux dés équilibrés. Probabilité que la somme fasse ${s} ?`, num: cas, den: 36,
@@ -64,8 +64,9 @@ export const MODELES: Modele[] = [
   } },
 ];
 
-export function tirerProbabilite(h: Hasard): Question {
-  const m = parmi(h, MODELES);
+export const tirerProbabilite = (h: Hasard): Question => questionProba(parmi(h, MODELES), h);
+
+export function questionProba(m: ModeleProba, h: Hasard): Question {
   const { enonce, explication, num, den, approche } = m.tirer(h);
   const valeur = num / den, entiere = Number.isInteger(valeur);
   const texte = entiere ? ecrire(valeur) : `${fraction(num, den)} ≈ ${ecrire(valeur, 3)}`;

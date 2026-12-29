@@ -2,11 +2,11 @@ import { entier, parmi, type Hasard } from "./hasard";
 import { ecrire as n, fraction } from "./nombres";
 import type { Question } from "./types";
 
-type Corps = Pick<Question, "enonce" | "explication"> & { valeur: number; ecart?: number; texte?: string };
-interface Modele { type: string; titre: string; cible: number; lecon: string; tirer: (h: Hasard) => Corps }
+type Corps = Pick<Question, "enonce" | "explication"> & { valeur: number; ecart?: number; texte?: string; pourcent?: true };
+export interface ModeleCalcul { type: string; titre: string; cible: number; lecon: string; tirer: (h: Hasard) => Corps }
 
 /** Les temps visés sont un réglage de départ, à revoir avec l'usage. */
-export const MODELES: Modele[] = [
+export const MODELES: ModeleCalcul[] = [
   { type: "calcul.addition", titre: "Additions et soustractions", cible: 8, lecon: "approximations", tirer: (h) => {
     const a = entier(h, 120, 980), b = entier(h, 120, 980);
     if (h() < 0.5) return { enonce: `${a} + ${b} = ?`, valeur: a + b, explication: `Centaines, puis dizaines, puis unités : ${n(a + b)}.` };
@@ -53,9 +53,10 @@ export const MODELES: Modele[] = [
   } },
 ];
 
-export function tirerCalcul(h: Hasard): Question {
-  const m = parmi(h, MODELES);
-  const { enonce, explication, valeur, ecart = 0, texte = n(valeur) } = m.tirer(h);
+export function questionCalcul(m: ModeleCalcul, h: Hasard): Question {
+  const { enonce, explication, valeur, ecart = 0, texte = n(valeur), pourcent } = m.tirer(h);
   return { serie: "calcul", type: m.type, titre: m.titre, competence: "qf.calc.mental", enonce, explication, cible: m.cible,
-           lecon: `calcul-mental/${m.lecon}`, reponse: { genre: "nombre", valeur, ecart, texte } };
+           lecon: `calcul-mental/${m.lecon}`, reponse: { genre: "nombre", valeur, ecart, texte, pourcent } };
 }
+
+export const tirerCalcul = (h: Hasard): Question => questionCalcul(parmi(h, MODELES), h);

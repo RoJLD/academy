@@ -73,11 +73,12 @@ export function Correction({ faites, lang, encore }: { faites: Faite[]; lang: La
 /** Toutes les séances de ce navigateur, à emporter ou à effacer. */
 export function Historique({ lang }: { lang: Lang }) {
   const reponses = useEntrainement((s) => s.reponses);
+  const epreuves = useEntrainement((s) => s.epreuves);
   const effacer = useEntrainement((s) => s.effacer);
   if (!reponses.length) return null;
   const oublies = oublis(reponses);
   const exporter = () => {
-    const texte = JSON.stringify({ format: "academy.reponses/v1", reponses }, null, 1);
+    const texte = JSON.stringify({ format: "academy.reponses/v1", reponses, epreuves }, null, 1);
     const url = URL.createObjectURL(new Blob([texte], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;

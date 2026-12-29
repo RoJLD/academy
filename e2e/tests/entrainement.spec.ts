@@ -85,6 +85,29 @@ test("cinq questions surprises, sans chrono, et un oubli montré après quelques
   expect(gardees.slice(2).map((r: { surprise?: boolean }) => r.surprise)).toEqual([true, true, true, true, true]);
 });
 
+test("un grade acquis reste après une épreuve manquée", async ({ page }) => {
+  await page.evaluate(() => {
+    const e = { expertise: "calcul", palier: 2, justes: 17, total: 20 };
+    const epreuves = [{ ...e, at: "2026-12-01T10:00:00.000Z" }, { ...e, at: "2026-12-03T10:00:00.000Z" }];
+    localStorage.setItem("academia-entrainement", JSON.stringify({ state: { reponses: [], epreuves }, version: 1 }));
+  });
+  await page.reload();
+  await expect(page.getByText("Calcul mental · Junior")).toBeVisible();
+  await expect(page.getByText("Probabilités · pas encore de grade")).toBeVisible();
+  await expect(page.getByText(/Pas encore d'épreuve pour : C\+\+/)).toBeVisible();
+  // Le palier suivant est proposé.
+  await expect(page.getByLabel("Grade visé, Calcul mental")).toHaveValue("3");
+  await page.getByRole("button", { name: "Passer l'épreuve, Calcul mental" }).click();
+  await expect(page.getByRole("timer")).toBeVisible();
+  for (let i = 1; i <= 20; i++) {
+    await expect(page.getByText(`Question ${i} / 20`)).toBeVisible();
+    await page.getByRole("button", { name: "Passer", exact: true }).click();
+  }
+  await expect(page.getByRole("status")).toContainText("Calcul mental, Confirmé : épreuve manquée. 0/20.");
+  await page.getByRole("button", { name: "Nouvelle séance" }).click();
+  await expect(page.getByText("Calcul mental · Junior")).toBeVisible();
+});
+
 test.describe("sur un téléphone de 360 px", () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 

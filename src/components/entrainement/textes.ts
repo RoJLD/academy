@@ -1,5 +1,5 @@
 import type { Lang } from "../../content/types";
-import type { SerieId } from "../../entrainement/types";
+import type { Palier, SerieId } from "../../entrainement/types";
 
 /** Libellés de l'entraîneur. Les questions, elles, sont en français. */
 export const TEXTE = {
@@ -49,8 +49,32 @@ export const TEXTE = {
   },
   exporter: { fr: "Enregistrer mes réponses", en: "Save my answers" },
   effacer: { fr: "Effacer mes réponses", en: "Erase my answers" },
-  confirmer: { fr: "Effacer toutes tes réponses ? C'est définitif.", en: "Erase all your answers? This cannot be undone." },
+  confirmer: { fr: "Effacer toutes tes réponses et tes grades ? C'est définitif.", en: "Erase all your answers and your grades? This cannot be undone." },
+  grades: { fr: "Tes grades", en: "Your grades" },
+  gradesIntro: {
+    fr: "Une épreuve : vingt questions, seize justes, dans le temps donné. Réussis-la deux jours différents, et le grade est acquis pour de bon.",
+    en: "A test: twenty questions, sixteen right, within the time given. Pass it on two different days and the grade is yours for good.",
+  },
+  sansGrade: { fr: "pas encore de grade", en: "no grade yet" },
+  palier: { fr: "Grade visé", en: "Grade aimed at" },
+  passerEpreuve: { fr: "Passer l'épreuve", en: "Take the test" },
+  auPlus: { fr: "au plus", en: "at most" },
+  encoreUnJour: { fr: "réussi une fois. Repasse l'épreuve un autre jour.", en: "passed once. Take the test again on another day." },
+  metier: { fr: "Ce grade suit ta compétence indispensable la plus faible.", en: "This grade follows your weakest essential skill." },
+  sansEpreuve: { fr: "Pas encore d'épreuve pour : ", en: "No test yet for: " },
+  reussie: { fr: "épreuve réussie.", en: "test passed." },
+  manquee: { fr: "épreuve manquée.", en: "test failed." },
+  ilFaut: { fr: "Il en faut 16. Rien n'est perdu : tu peux recommencer quand tu veux.", en: "You need 16. Nothing is lost: try again whenever you like." },
+  acquis: { fr: "Ce grade est acquis pour de bon.", en: "This grade is yours for good." },
+  revenir: { fr: "Réussis-la encore un autre jour, et le grade est acquis.", en: "Pass it again on another day and the grade is yours." },
 } satisfies Record<string, Record<Lang, string>>;
+
+export const GRADES: Record<Palier, Record<Lang, string>> = {
+  1: { fr: "Apprenti", en: "Apprentice" },
+  2: { fr: "Junior", en: "Junior" },
+  3: { fr: "Confirmé", en: "Experienced" },
+  4: { fr: "Senior", en: "Senior" },
+};
 
 export const NOMS: Record<SerieId, Record<Lang, string>> = {
   calcul: { fr: "Calcul mental", en: "Mental arithmetic" },
