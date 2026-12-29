@@ -10,9 +10,9 @@ const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced", "Expert"];
 const STATUSES = ["published", "planned"];
 const KINDS = ["markdown", "component"];
 const TYPES = ["rh", "technique", "cas"];
-/** Segments d'URL réservés aux pages de l'Academy, présentes (entraînement) ou futures (parcours, compétences,
- *  tags) : la route `/academy/<cours>` les capturerait si un cours portait ce nom. */
-const RESERVED_COURSE_IDS = ["entrainement", "parcours", "competences", "tags"];
+/** Segments d'URL réservés aux pages de l'Academy, présentes (entraînement, studios) ou futures (parcours,
+ *  compétences, tags) : la route `/academy/<cours>` les capturerait si un cours portait ce nom. */
+const RESERVED_COURSE_IDS = ["entrainement", "studio", "parcours", "competences", "tags"];
 
 const LEVELS = ["fondamental", "intermediaire", "avance", "expert"] as const;
 const TAG_RE = /^[a-z0-9][a-z0-9:._-]*$/;

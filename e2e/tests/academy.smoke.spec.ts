@@ -144,6 +144,33 @@ test.describe("leçon Monte-Carlo", () => {
   });
 });
 
+test.describe("studio Monte-Carlo", () => {
+  test("s'ouvre depuis la leçon avec ses réglages, qui restent dans l'adresse", async ({ page }) => {
+    await page.goto("/academy/quant/monte-carlo");
+    await page.getByRole("slider", { name: /Volatilité/ }).fill("40");
+    await page.getByRole("link", { name: "Ouvrir en grand, avec le code" }).click();
+    await expect(page).toHaveURL(/\/academy\/studio\/monte-carlo\?volatilite=40$/);
+    await expect(page.locator('[data-scene="monte-carlo"] dd').nth(1)).toHaveText("17,14");
+    await page.getByRole("slider", { name: /Prix d'exercice/ }).fill("120");
+    await page.reload();
+    await expect(page.getByRole("slider", { name: /Prix d'exercice/ })).toHaveValue("120");
+    await expect(page.getByRole("textbox", { name: "Ton code Python" })).toHaveValue(/K = 120 [\s\S]*sigma = 0\.40 /);
+  });
+
+  test("le code suit les réglages, s'exécute, puis se détache quand on le change", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto("/academy/studio/monte-carlo?trajectoires=100000");
+    const zone = page.getByRole("textbox", { name: "Ton code Python" });
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.locator("pre").filter({ hasText: /Prix simulé : 9\.[234]\d ± 0\.09/ })).toBeVisible({ timeout: 90_000 });
+    await zone.fill("print('à moi')");
+    await page.getByRole("slider", { name: /Volatilité/ }).fill("50");
+    await expect(zone).toHaveValue("print('à moi')");
+    await page.getByRole("button", { name: "Reprendre les réglages de la démo" }).click();
+    await expect(zone).toHaveValue(/sigma = 0\.50 /);
+  });
+});
+
 test("un lien profond se recharge", async ({ page }) => {
   await page.goto("/academy/quant/monte-carlo");
   await page.reload();

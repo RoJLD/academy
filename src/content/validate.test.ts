@@ -59,7 +59,7 @@ describe("validatePack", () => {
     expect(has(errs((p) => { p.dir = "autre"; }), "dossier")).toBe(true);
   });
   it("les ids réservés aux futures routes de l'Academy sont refusés", () => {
-    for (const id of ["parcours", "competences", "tags"]) {
+    for (const id of ["parcours", "competences", "tags", "studio"]) {
       expect(has(errs((p) => { p.dir = id; p.manifest.id = id; }), `id réservé "${id}"`)).toBe(true);
     }
     expect(errs((p) => { p.dir = "parcours-quant"; p.manifest.id = "parcours-quant"; })).toEqual([]);
