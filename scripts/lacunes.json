@@ -10,5 +10,5 @@
   { "id": "calcul-mental", "titre": "Calcul mental", "mots": ["calcul mental", "mental arithmetic", "ordres de grandeur"], "competences": ["qf.calc.mental"] },
   { "id": "commodities", "titre": "Matières premières", "mots": ["commodit*", "matieres premieres", "petrole", "contango", "backwardation"], "competences": ["qf.cmdty.courbes-carry", "qf.cmdty.energie-meteo"] },
   { "id": "microstructure", "titre": "Microstructure", "mots": ["microstructure", "carnet d'ordres", "order book", "market making", "hft"], "competences": [] },
-  { "id": "programmation", "titre": "Programmation", "mots": ["c++", "python", "sql", "algorithmique", "live coding"], "competences": [] }
+  { "id": "programmation", "titre": "Programmation", "mots": ["c++", "python", "sql", "algorithmique", "live coding"], "competences": ["qf.prog.python-langage", "qf.prog.sql"] }
 ]

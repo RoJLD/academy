@@ -126,5 +126,21 @@
       "en": "Understand energy markets"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "qf.prog.python-langage",
+    "title": {
+      "fr": "Lire un programme Python",
+      "en": "Read a Python program"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.prog.sql",
+    "title": {
+      "fr": "Lire une requête SQL",
+      "en": "Read an SQL query"
+    },
+    "kind": "savoir"
   }
 ]
