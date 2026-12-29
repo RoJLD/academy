@@ -64,6 +64,12 @@ for (const viewport of TAILLES) {
       expect(await defauts(page)).toEqual([]);
     });
 
+    test("le studio Monte-Carlo tient dans l'écran", async ({ page }) => {
+      await page.goto("/academy/studio/monte-carlo");
+      await expect(page.locator("main h1")).toBeVisible();
+      expect(await defauts(page)).toEqual([]);
+    });
+
     for (const c of COURS) {
       test(`${c.id} : le cours et ses leçons tiennent dans l'écran`, async ({ page }) => {
         test.setTimeout(90_000);

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { blackScholesCall, simulate, STEPS } from "../../scenes/monteCarlo";
+import { COUNTS, DEFAULTS, RANGES, writeSettings, type Settings } from "../../scenes/monteCarloSettings";
 import { useLang } from "../../store/langStore";
 
-const S0 = 100, K = 100, R = 0.03;
-const COUNTS = [10, 100, 1_000, 10_000, 100_000];
+const S0 = 100;
 /** Échelles fixes : l'éventail s'élargit à l'écran quand la volatilité ou la durée monte. */
 const MAX_T = 2, MAX_S = 250;
 const W = 1000, H = 400;
@@ -19,26 +20,36 @@ const TEXT = {
   estimate: { fr: "Prix simulé", en: "Simulated price" },
   exact: { fr: "Formule de Black-Scholes", en: "Black-Scholes formula" },
   paying: { fr: "Trajectoires qui paient", en: "Paths that pay" },
-  strike: { fr: "exercice 100", en: "strike 100" },
+  strike: { fr: "exercice", en: "strike" },
+  k: { fr: "Prix d'exercice", en: "Strike" },
+  r: { fr: "Taux sans risque", en: "Risk-free rate" },
+  open: { fr: "Ouvrir en grand, avec le code", en: "Open full size, with the code" },
   note: {
-    fr: "Action à 100, prix d'exercice 100, taux 3 %. On dessine au plus 100 trajectoires ; le prix les compte toutes.",
-    en: "Stock at 100, strike 100, rate 3%. At most 100 paths are drawn; the price counts them all.",
+    fr: "Action à 100 aujourd'hui. On dessine au plus 100 trajectoires ; le prix les compte toutes.",
+    en: "Stock at 100 today. At most 100 paths are drawn; the price counts them all.",
   },
 } as const;
 
-/** Scène réglable de la leçon Monte-Carlo. */
+/** La scène dans sa leçon : trois réglages, et un lien vers le studio dans le même état. */
 export function MonteCarloScene() {
-  const lang = useLang((s) => s.lang);
-  const [sigma, setSigma] = useState(20);
-  const [months, setMonths] = useState(12);
-  const [count, setCount] = useState(2);
-  const [seed, setSeed] = useState(1);
+  const [settings, setSettings] = useState<Settings>(DEFAULTS);
+  return <MonteCarloPanel settings={settings} set={setSettings} />;
+}
 
-  const params = { s0: S0, k: K, r: R, sigma: sigma / 100, t: months / 12 };
+/** La scène, seule. Le studio (`studio`) l'agrandit et ajoute le prix d'exercice et le taux. */
+export function MonteCarloPanel({ settings, set, studio = false }: {
+  settings: Settings; set: (s: Settings) => void; studio?: boolean;
+}) {
+  const lang = useLang((s) => s.lang);
+  const [seed, setSeed] = useState(1);
+  const { sigma, months, n, k: K, r } = settings;
+
+  const params = { s0: S0, k: K, r: r / 100, sigma: sigma / 100, t: months / 12 };
   const sim = useMemo(
-    () => simulate({ s0: S0, k: K, r: R, sigma: sigma / 100, t: months / 12, n: COUNTS[count], seed }),
-    [sigma, months, count, seed],
+    () => simulate({ s0: S0, k: K, r: r / 100, sigma: sigma / 100, t: months / 12, n, seed }),
+    [sigma, months, n, K, r, seed],
   );
+  const percent = (v: number) => (lang === "fr" ? `${v} %` : `${v}%`);
   const locale = lang === "fr" ? "fr-FR" : "en-GB";
   const num = (x: number, d = 2) => x.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
   const years = (m: number) => (m % 12 === 0
@@ -56,7 +67,7 @@ export function MonteCarloScene() {
       <figcaption className="mb-3 font-semibold text-slate-900">{TEXT.title[lang]}</figcaption>
 
       <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-56 w-full overflow-hidden sm:h-72" role="img"
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={"block w-full overflow-hidden " + (studio ? "h-64 sm:h-96" : "h-56 sm:h-72")} role="img"
              aria-label={`${TEXT.title[lang]}. ${TEXT.estimate[lang]} : ${num(sim.price)} ± ${num(sim.margin)}`}>
           {ordered.map((path, i) => (
             <path key={i} d={line(path)} fill="none" vectorEffect="non-scaling-stroke" strokeWidth={path[STEPS] > K ? 1.25 : 1}
@@ -67,7 +78,7 @@ export function MonteCarloScene() {
                 className="stroke-slate-700 dark:stroke-slate-200" />
         </svg>
         <span className="absolute right-0 rounded bg-white px-1 text-xs text-slate-700" style={{ top: `calc(${(y(K) / H) * 100}% + 4px)` }}>
-          {TEXT.strike[lang]}
+          {TEXT.strike[lang]} {K}
         </span>
         <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 text-xs text-slate-600">
           <span>0</span><span>{years(12)}</span><span>{years(24)}</span>
@@ -80,33 +91,47 @@ export function MonteCarloScene() {
       </ul>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <Slider label={TEXT.sigma[lang]} value={lang === "fr" ? `${sigma} %` : `${sigma}%`} min={5} max={60} step={5} at={sigma} set={setSigma} />
-        <Slider label={TEXT.t[lang]} value={years(months)} min={3} max={24} step={3} at={months} set={setMonths} />
-        <Slider label={TEXT.n[lang]} value={COUNTS[count].toLocaleString(locale)} min={0} max={COUNTS.length - 1} step={1} at={count} set={setCount} />
+        <Slider label={TEXT.sigma[lang]} value={percent(sigma)} range={RANGES.sigma} at={sigma} set={(v) => set({ ...settings, sigma: v })} />
+        <Slider label={TEXT.t[lang]} value={years(months)} range={RANGES.months} at={months} set={(v) => set({ ...settings, months: v })} />
+        <Slider label={TEXT.n[lang]} value={n.toLocaleString(locale)} range={{ name: "trajectoires", min: 0, max: COUNTS.length - 1, step: 1 }}
+                at={COUNTS.indexOf(n)} set={(v) => set({ ...settings, n: COUNTS[v] })} />
+        {studio && (
+          <>
+            <Slider label={TEXT.k[lang]} value={String(K)} range={RANGES.k} at={K} set={(v) => set({ ...settings, k: v })} />
+            <Slider label={TEXT.r[lang]} value={percent(r)} range={RANGES.r} at={r} set={(v) => set({ ...settings, r: v })} />
+          </>
+        )}
       </div>
 
       <dl className="mt-4 grid gap-3 sm:grid-cols-3" aria-live="polite">
         <Figure label={TEXT.estimate[lang]} value={`${num(sim.price)} ± ${num(sim.margin)}`} />
         <Figure label={TEXT.exact[lang]} value={num(blackScholesCall(params))} />
-        <Figure label={TEXT.paying[lang]} value={lang === "fr" ? `${num(sim.above * 100, 0)} %` : `${num(sim.above * 100, 0)}%`} />
+        <Figure label={TEXT.paying[lang]} value={percent(Math.round(sim.above * 100))} />
       </dl>
 
-      <button type="button" onClick={() => setSeed((s) => s + 1)}
-              className="mt-4 min-h-[44px] rounded bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">
-        {TEXT.redraw[lang]}
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" onClick={() => setSeed((s) => s + 1)}
+                className="min-h-[44px] rounded bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">
+          {TEXT.redraw[lang]}
+        </button>
+        {!studio && (
+          <Link to={{ pathname: "/studio/monte-carlo", search: writeSettings(settings) }} className="tap inline-flex items-center text-sm text-brand-700 hover:underline">
+            {TEXT.open[lang]}
+          </Link>
+        )}
+      </div>
       <p className="!mb-0 mt-3 text-xs text-slate-600">{TEXT.note[lang]}</p>
     </figure>
   );
 }
 
-function Slider({ label, value, at, set, ...range }: {
-  label: string; value: string; min: number; max: number; step: number; at: number; set: (v: number) => void;
+function Slider({ label, value, range: { name, min, max, step }, at, set }: {
+  label: string; value: string; range: { name: string; min: number; max: number; step: number }; at: number; set: (v: number) => void;
 }) {
   return (
     <label className="block text-sm text-slate-700">
       <span className="flex justify-between gap-2"><span>{label}</span><span className="font-medium tabular-nums">{value}</span></span>
-      <input type="range" {...range} value={at} aria-valuetext={value} onChange={(e) => set(Number(e.target.value))}
+      <input type="range" name={name} min={min} max={max} step={step} value={at} aria-valuetext={value} onChange={(e) => set(Number(e.target.value))}
              className="mt-1 h-8 w-full accent-brand-600" />
     </label>
   );
