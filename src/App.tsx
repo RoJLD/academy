@@ -4,6 +4,7 @@ import CoursePage from "./pages/CoursePage";
 import CoursesPage from "./pages/CoursesPage";
 import LessonPage from "./pages/LessonPage";
 import MonteCarloStudioPage from "./pages/MonteCarloStudioPage";
+import TrainingPage from "./pages/TrainingPage";
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<CoursesPage />} />
         <Route path="studio/monte-carlo" element={<MonteCarloStudioPage />} />
+        <Route path="entrainement" element={<TrainingPage />} />
         <Route path=":courseId" element={<CoursePage />} />
         <Route path=":courseId/:lessonId" element={<LessonPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

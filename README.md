@@ -32,6 +32,19 @@ Ces tests ouvrent aussi chaque page à 360 et 390 px de large, la taille d'un t�
 moins de 44 px. Un nouveau cours y passe sans rien ajouter. Un dessin plus large que l'écran se met dans un cadre
 qui défile (`overflow-x-auto`).
 
+## S'entraîner contre la montre
+
+La page `/academy/entrainement` pose des questions courtes pendant 2, 5 ou 10 minutes : calcul mental et probabilités
+tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python et de requêtes SQL. La correction vient
+à la fin, avec les types de questions les plus fragiles.
+
+Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer mes réponses » donne un fichier au format
+`academy.reponses/v1` : `{format, reponses: [{at, serie, type, competence, issue, ms, cible}]}`, où `issue` vaut
+`juste`, `faux` ou `passee`, et où `ms` et `cible` sont le temps passé et le temps visé, en millisecondes.
+
+Le code est dans `src/entrainement/`, les questions Python et SQL dans `src/entrainement/banque/`. Après y avoir
+touché, `python scripts/verifier-banque.py` exécute chaque question et compare avec la réponse annoncée.
+
 ## Ajouter un cours
 
 Un cours est un dossier de `content/` ; le moteur (`src/`) ne change pas.

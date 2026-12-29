@@ -1,0 +1,85 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const SERIES = ["Calcul mental", "Probabilités", "Maths d'entretien (quiz des cours)", "Python", "SQL"];
+
+/** Ne garde que la série nommée, puis commence. */
+async function commencer(page: Page, serie: string) {
+  for (const s of SERIES) await page.getByLabel(s, { exact: true }).setChecked(s === serie);
+  await page.getByRole("button", { name: "Commencer" }).click();
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/academy/");
+  await page.getByRole("link", { name: /Entraînement chronométré/ }).click();
+  await expect(page).toHaveURL(/\/academy\/entrainement$/);
+});
+
+test("une séance de calcul se corrige, et l'historique reste après un rechargement", async ({ page }) => {
+  await commencer(page, "Calcul mental");
+  const champ = page.getByLabel("Ta réponse");
+  await expect(champ).toBeFocused();
+  await champ.fill("abc");
+  await champ.press("Enter");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await champ.fill("-1");
+  await champ.press("Enter");
+  await expect(page.getByText("Question 2")).toBeVisible();
+  await expect(champ).toHaveValue("");
+  await expect(champ).toBeFocused();
+  await page.getByRole("button", { name: "Passer" }).click();
+  await page.getByRole("button", { name: "Terminer maintenant" }).click();
+  await expect(page.getByText("0 / 2 justes")).toBeVisible();
+  await expect(page.getByText("Ta réponse : -1")).toBeVisible();
+  await expect(page.getByText("Ta réponse : passée")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Toutes tes séances" })).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+test("le temps écoulé termine la séance", async ({ page }) => {
+  await page.clock.install();
+  await commencer(page, "SQL");
+  await expect(page.getByRole("timer")).toHaveText(/^(5:00|4:5\d)$/);
+  await expect(page.getByText("Que renvoie cette requête ?")).toBeVisible();
+  await page.clock.fastForward(5 * 60_000 + 500);
+  await expect(page.getByText("Aucune réponse donnée.")).toBeVisible();
+});
+
+test("les réponses s'enregistrent dans un fichier", async ({ page }) => {
+  await commencer(page, "Python");
+  await page.getByRole("button", { name: "Passer" }).click();
+  await page.getByRole("button", { name: "Terminer maintenant" }).click();
+  await page.getByRole("button", { name: "Nouvelle séance" }).click();
+  const attente = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Enregistrer mes réponses" }).click();
+  let texte = "";
+  for await (const bout of await (await attente).createReadStream()) texte += bout;
+  const fichier = JSON.parse(texte);
+  expect(fichier.format).toBe("academy.reponses/v1");
+  expect(fichier.reponses).toHaveLength(1);
+  expect(fichier.reponses[0]).toMatchObject({ serie: "python", issue: "passee" });
+});
+
+test.describe("sur un téléphone de 360 px", () => {
+  test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+
+  test("chaque écran tient en largeur et ses boutons font au moins 44 px", async ({ page }) => {
+    const controler = async (ecran: string) => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), ecran).toBeLessThanOrEqual(360);
+      for (const b of await page.locator("main button, main label, main form input").all()) {
+        expect((await b.boundingBox())!.height, `${ecran} : ${await b.textContent()}`).toBeGreaterThanOrEqual(43.5);
+      }
+    };
+    await controler("choix");
+    for (const s of SERIES) {
+      await commencer(page, s);
+      await controler(s);
+      await page.getByRole("button", { name: "Passer" }).click();
+      await page.getByRole("button", { name: "Terminer maintenant" }).click();
+      await controler(`bilan ${s}`);
+      await page.getByRole("button", { name: "Nouvelle séance" }).click();
+    }
+    await controler("historique");
+  });
+});
