@@ -17,3 +17,9 @@ it("une vidéo ne sort que de videos/", () => {
   expect(etrangers(["videos/monte-carlo.mp4", "videos/monte-carlo.jpg"])).toEqual([]);
   expect(etrangers(["assets/a.mp4", "videos/brouillons/a.mp4", "a.mp4"])).toEqual(["assets/a.mp4", "videos/brouillons/a.mp4", "a.mp4"]);
 });
+
+it("un fichier C++ ne sort que du dossier de son exercice", () => {
+  expect(etrangers(["exercices/pricer-swap/pricer.hpp", "exercices/pricer-swap/tests.cpp"])).toEqual([]);
+  const refuses = ["tests.cpp", "exercices/tests.cpp", "exercices/a/b/tests.cpp", "exercices/a/notes.json", "assets/a.hpp"];
+  expect(etrangers(refuses)).toEqual(refuses);
+});

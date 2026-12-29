@@ -24,7 +24,7 @@ export default function TrainingPage() {
   const finir = useCallback((faites: Faite[]) => setEtape({ nom: "bilan", faites }), []);
 
   // Une question ou un bilan se lisent depuis le haut, même si on avait défilé.
-  useEffect(() => window.scrollTo(0, 0), [etape.nom]);
+  useEffect(() => { window.scrollTo(0, 0); }, [etape.nom]);
 
   const basculer =(s: SerieId) => setSeries((l) => (l.includes(s) ? l.filter((x) => x !== s) : [...l, s]));
   const commencer = () => setEtape({

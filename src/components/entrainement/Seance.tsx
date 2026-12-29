@@ -39,7 +39,7 @@ export function Seance({ fin, suivante, lang, finir, surprises }: {
     }, 200);
     return () => window.clearInterval(t);
   }, [fin, finir]);
-  useEffect(() => champ.current?.focus(), [question]);
+  useEffect(() => { champ.current?.focus(); }, [question]);
 
   const repondre = (donnee: string, issue: Issue) => {
     const maintenant = Date.now();
