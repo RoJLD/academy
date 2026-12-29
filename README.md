@@ -38,6 +38,9 @@ La page `/academy/entrainement` pose des questions courtes pendant 2, 5 ou 10 mi
 tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python et de requêtes SQL. La correction vient
 à la fin, avec les types de questions les plus fragiles.
 
+« Surprends-moi » pose cinq questions sans chrono, tirées dans tous les domaines de tous les cours. La page montre
+ensuite ce qui était su un jour et raté la dernière fois. Une réponse de cette séance porte `surprise: true`.
+
 Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer mes réponses » donne un fichier au format
 `academy.reponses/v1` : `{format, reponses: [{at, serie, type, competence, issue, ms, cible}]}`, où `issue` vaut
 `juste`, `faux` ou `passee`, et où `ms` et `cible` sont le temps passé et le temps visé, en millisecondes.

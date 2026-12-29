@@ -4,13 +4,16 @@ import { Seance, type Faite } from "../components/entrainement/Seance";
 import { bouton, NOMS, TEXTE } from "../components/entrainement/textes";
 import { CATALOGUE, COURSES } from "../content/load";
 import { graine } from "../entrainement/hasard";
-import { questionsDeCours, SERIES, suite } from "../entrainement/series";
+import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
 import type { Question, SerieId } from "../entrainement/types";
 import { useLang } from "../store/langStore";
 
 const DUREES = [2, 5, 10];
 
-type Etape = { nom: "choix" } | { nom: "test"; fin: number; suivante: () => Question } | { nom: "bilan"; faites: Faite[] };
+const auHasard = () => graine(Math.floor(Math.random() * 2 ** 32));
+
+type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[] }
+  | { nom: "test"; fin: number; suivante: () => Question; surprises?: number };
 
 export default function TrainingPage() {
   const lang = useLang((s) => s.lang);
@@ -25,7 +28,11 @@ export default function TrainingPage() {
 
   const basculer =(s: SerieId) => setSeries((l) => (l.includes(s) ? l.filter((x) => x !== s) : [...l, s]));
   const commencer = () => setEtape({
-    nom: "test", fin: Date.now() + duree * 60_000, suivante: suite(series, graine(Math.floor(Math.random() * 2 ** 32)), cours),
+    nom: "test", fin: Date.now() + duree * 60_000, suivante: suite(series, auHasard(), cours),
+  });
+  const surprendre = () => setEtape({
+    nom: "test", fin: Infinity, surprises: SURPRISES,
+    suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true)),
   });
 
   return (
@@ -53,10 +60,15 @@ export default function TrainingPage() {
             </div>
           </fieldset>
           <button type="button" className={bouton} disabled={!series.length} onClick={commencer}>{TEXTE.commencer[lang]}</button>
+          <section className="mt-10 pt-6 border-t border-slate-200">
+            <h3 className="text-lg font-semibold mb-1">{TEXTE.surprise[lang]}</h3>
+            <p className="text-slate-600 mb-4">{TEXTE.surpriseIntro[lang]}</p>
+            <button type="button" className={bouton} onClick={surprendre}>{TEXTE.surprendre[lang]}</button>
+          </section>
           <Historique lang={lang} />
         </>
       )}
-      {etape.nom === "test" && <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} />}
+      {etape.nom === "test" && <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} surprises={etape.surprises} />}
       {etape.nom === "bilan" && <Correction faites={etape.faites} lang={lang} encore={() => setEtape({ nom: "choix" })} />}
     </div>
   );
