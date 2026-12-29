@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Somme et produit des valeurs propres ?",
+      "back": "La trace et le déterminant."
+    },
+    {
+      "level": "Apply",
+      "front": "Valeurs propres de [[2, 1], [1, 2]] ?",
+      "back": "3 et 1, avec les vecteurs (1, 1) et (1, −1)."
+    },
+    {
+      "level": "Recall",
+      "front": "Que dit le théorème spectral ?",
+      "back": "Une matrice symétrique réelle s'écrit QDQᵀ : valeurs propres réelles, vecteurs propres orthogonaux."
+    },
+    {
+      "level": "Analyze",
+      "front": "n actifs de même corrélation ρ : borne inférieure de ρ ?",
+      "back": "−1/(n − 1)."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Valeurs propres de [[4, 1], [2, 3]] ?",
+      "options": [
+        "4 et 3",
+        "6 et 1",
+        "5 et 2",
+        "7 et 0"
+      ],
+      "correct": 2,
+      "concept": "trace et déterminant",
+      "explanation": "Trace 7, déterminant 12 − 2 = 10 : ce sont 5 et 2.",
+      "competence": "qf.math.algebre-lineaire"
+    },
+    {
+      "level": "Apply",
+      "prompt": "A a pour valeurs propres 2 et 5. Celles de A⁻¹ ?",
+      "options": [
+        "1/2 et 1/5",
+        "−2 et −5",
+        "2 et 5",
+        "1/7 et 1/10"
+      ],
+      "correct": 0,
+      "concept": "inverse",
+      "explanation": "Si Av = λv, alors A⁻¹v = v/λ.",
+      "competence": "qf.math.algebre-lineaire"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Cinq actifs ont tous deux à deux la même corrélation. Quelle est sa plus petite valeur possible ?",
+      "options": [
+        "−1",
+        "−0,20",
+        "−0,50",
+        "−0,25"
+      ],
+      "correct": 3,
+      "concept": "corrélation constante",
+      "explanation": "−1/(n − 1) = −1/4.",
+      "competence": "qf.math.algebre-lineaire"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "x(t + 1) = Ax(t), et A a pour valeurs propres 0,9 et −1,1. Que se passe-t-il pour un départ quelconque ?",
+      "options": [
+        "Le système revient vers 0",
+        "Le système diverge en oscillant",
+        "Il reste constant",
+        "Il converge vers 0,9"
+      ],
+      "correct": 1,
+      "concept": "stabilité",
+      "explanation": "La valeur −1,1 a un module supérieur à 1 : sa composante grandit et change de signe à chaque pas.",
+      "competence": "qf.math.algebre-lineaire"
+    }
+  ]
+}

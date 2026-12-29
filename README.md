@@ -8,6 +8,8 @@ Le site : <https://robin-denis.com/academy/>
 | Finance | Finance quantitative, 4 leçons | français, anglais |
 | Mathématiques | Probabilités pour les entretiens, 4 leçons | français |
 | Mathématiques | Calcul mental rapide, 3 leçons | français |
+| Mathématiques | Statistiques pour les entretiens, 4 leçons | français |
+| Mathématiques | Algèbre linéaire pour les entretiens, 3 leçons | français |
 | Modèles statistiques | Modèles de Markov cachés, 16 leçons | anglais |
 
 La progression reste dans le navigateur : ni compte, ni envoi de données.
@@ -74,8 +76,8 @@ le fichier de lacunes est personnel et reste hors de ce dépôt.
 
 ## English
 
-Interactive courses (lessons, flashcards, graded quizzes): quantitative finance in French and English, probability and
-mental arithmetic in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
+Interactive courses (lessons, flashcards, graded quizzes): quantitative finance in French and English, probability,
+mental arithmetic, statistics and linear algebra in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
 
 ## Licence
 

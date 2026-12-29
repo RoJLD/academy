@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Hypothèse nulle du test ADF ?",
+      "back": "La racine unitaire, donc une série non stationnaire."
+    },
+    {
+      "level": "Recall",
+      "front": "Hypothèse nulle du test KPSS ?",
+      "back": "La stationnarité."
+    },
+    {
+      "level": "Recall",
+      "front": "Qu'est-ce que la cointégration ?",
+      "back": "Des séries non stationnaires dont une combinaison est stationnaire."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi régresser sur les rendements et non sur les prix ?",
+      "back": "Deux marches aléatoires indépendantes donnent souvent une régression significative à tort."
+    },
+    {
+      "level": "Apply",
+      "front": "Demi-vie d'un écart quand φ = 0,9 ?",
+      "back": "ln(0,5)/ln(0,9) ≈ 6,6 périodes."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Une marche aléatoire a des chocs indépendants d'écart-type 2. Écart-type de sa variation sur 25 pas ?",
+      "options": [
+        "50",
+        "10",
+        "2",
+        "100"
+      ],
+      "correct": 1,
+      "concept": "marche aléatoire",
+      "explanation": "La variance s'additionne : 25 × 4 = 100, donc un écart-type de 10.",
+      "competence": "qf.stats.series-temporelles"
+    },
+    {
+      "level": "Apply",
+      "prompt": "L'ADF ne rejette pas, et le KPSS rejette. Que conclure ?",
+      "options": [
+        "La série est stationnaire",
+        "Les tests se contredisent",
+        "On ne sait rien",
+        "La série est sans doute non stationnaire"
+      ],
+      "correct": 3,
+      "concept": "ADF et KPSS",
+      "explanation": "L'ADF ne rejette pas la racine unitaire, et le KPSS rejette la stationnarité : les deux vont dans le même sens.",
+      "competence": "qf.stats.series-temporelles"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Deux titres ont des rendements corrélés à 0,95. Peut-on en déduire que leurs prix sont cointégrés ?",
+      "options": [
+        "Non : l'écart de prix peut dériver sans fin",
+        "Oui, toujours",
+        "Oui, si la corrélation dépasse 0,9",
+        "Seulement si leurs volatilités sont égales"
+      ],
+      "correct": 0,
+      "concept": "cointégration",
+      "explanation": "La corrélation porte sur les variations à court terme, la cointégration sur l'écart des niveaux à long terme.",
+      "competence": "qf.stats.series-temporelles"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Un écart suit X(t) = 0,5 X(t − 1) + choc. Quelle est sa demi-vie ?",
+      "options": [
+        "0,5 période",
+        "2 périodes",
+        "1 période",
+        "5 périodes"
+      ],
+      "correct": 2,
+      "concept": "retour à la moyenne",
+      "explanation": "ln(0,5)/ln(0,5) = 1 : l'écart est divisé par deux à chaque pas, en moyenne.",
+      "competence": "qf.stats.series-temporelles"
+    }
+  ]
+}

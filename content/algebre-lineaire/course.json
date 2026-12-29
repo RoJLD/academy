@@ -1,0 +1,68 @@
+{
+  "id": "algebre-lineaire",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Algèbre linéaire pour les entretiens",
+  "description": "L'essentiel pour lire une matrice de covariance : calcul en dimension 2, valeurs propres, positivité, et leur usage en portefeuille et en simulation.",
+  "level": "fondamental",
+  "collection": "mathematiques",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": []
+  },
+  "competences": {
+    "targets": [
+      "qf.math.algebre-lineaire"
+    ],
+    "assesses": [
+      "qf.math.algebre-lineaire"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "outils",
+      "title": "Outils"
+    },
+    {
+      "id": "usages",
+      "title": "Usages"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "matrices",
+      "category": "outils",
+      "order": 1,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Matrices, déterminant, inverse",
+      "summary": "Le cas 2 × 2, et ce que dit le déterminant",
+      "kind": "markdown"
+    },
+    {
+      "id": "valeurs-propres",
+      "category": "outils",
+      "order": 2,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Valeurs propres",
+      "summary": "Trace, déterminant et matrices symétriques",
+      "kind": "markdown"
+    },
+    {
+      "id": "covariance",
+      "category": "usages",
+      "order": 3,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Matrices de covariance",
+      "summary": "Positivité, ACP et Cholesky",
+      "kind": "markdown"
+    }
+  ]
+}
