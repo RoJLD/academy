@@ -9,6 +9,11 @@ async function commencer(page: Page, serie: string) {
 }
 
 test.beforeEach(async ({ page }) => {
+  // Les Chrome récents rendent une promesse ; celui des tests, plus ancien, non. Un effet qui la rendait à React vidait la page.
+  await page.addInitScript(() => {
+    const defiler = window.scrollTo.bind(window) as (...a: unknown[]) => void;
+    window.scrollTo = ((...a: unknown[]) => { defiler(...a); return Promise.resolve(); }) as typeof window.scrollTo;
+  });
   await page.goto("/academy/");
   await page.getByRole("link", { name: /Entraînement chronométré/ }).click();
   await expect(page).toHaveURL(/\/academy\/entrainement$/);

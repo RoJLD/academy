@@ -21,6 +21,9 @@ const PYTHON = /^pyodide-\d+\.\d+\.\d+\/(pyodide\.mjs|pyodide\.asm\.mjs|pyodide\
 /** Les vidéos des leçons : à la racine de videos/, et nulle part ailleurs. */
 const VIDEO = /^videos\/[a-z0-9][a-z0-9-]*\.mp4$/;
 
+/** Les exercices de C++ à télécharger : exercices/<nom>/, et nulle part ailleurs. */
+const CPP = /^exercices\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.(hpp|cpp)$/;
+
 const git = (args, cwd = ROOT) => execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const lancer = (args) => execFileSync(process.execPath, args, { cwd: ROOT, stdio: "inherit" });
 class Refus extends Error {}
@@ -29,7 +32,7 @@ class Refus extends Error {}
 export function etrangers(fichiers) {
   return fichiers.filter((f) => {
     const p = f.replace(/\\/g, "/");
-    if ((!p.includes("/") && RACINE.has(p)) || PYTHON.test(p) || VIDEO.test(p)) return false;
+    if ((!p.includes("/") && RACINE.has(p)) || PYTHON.test(p) || VIDEO.test(p) || CPP.test(p)) return false;
     return !SITE.has(extname(p).toLowerCase()) || p.split("/").some((x) => x.startsWith("."));
   });
 }
