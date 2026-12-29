@@ -30,5 +30,37 @@
       "en": "Build a hidden Markov model"
     },
     "kind": "savoir-faire"
+  },
+  {
+    "id": "qf.proba.conditionnelle",
+    "title": {
+      "fr": "Conditionner et utiliser Bayes",
+      "en": "Condition and use Bayes"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.proba.lois-esperance",
+    "title": {
+      "fr": "Calculer une espérance et une variance",
+      "en": "Compute an expectation and a variance"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.proba.etats-markov",
+    "title": {
+      "fr": "Raisonner par états",
+      "en": "Reason by states"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "qf.calc.mental",
+    "title": {
+      "fr": "Calculer vite de tête",
+      "en": "Compute quickly in your head"
+    },
+    "kind": "savoir"
   }
 ]

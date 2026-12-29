@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Formule de Bayes ?",
+      "back": "P(C | S) = P(S | C) × P(C) / P(S)."
+    },
+    {
+      "level": "Recall",
+      "front": "Bayes en cotes ?",
+      "back": "Cote après = cote avant × P(S | C) / P(S | non C)."
+    },
+    {
+      "level": "Apply",
+      "front": "Sensibilité 99 %, faux positifs 1 %, prévalence 1 % : P(malade | positif) ?",
+      "back": "1/2 : 99 vrais positifs et 99 faux sur 10 000 personnes."
+    },
+    {
+      "level": "Analyze",
+      "front": "Monty Hall : pourquoi changer gagne 2 fois sur 3 ?",
+      "back": "Le premier choix est faux 2 fois sur 3, et l'animateur, qui sait, laisse alors la bonne porte fermée."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Un test a 90 % de sensibilité et 10 % de faux positifs. La prévalence est de 10 %. P(malade | positif) ?",
+      "options": [
+        "90 %",
+        "81 %",
+        "50 %",
+        "10 %"
+      ],
+      "correct": 2,
+      "concept": "taux de base",
+      "explanation": "Sur 1 000 personnes : 90 vrais positifs et 90 faux positifs, donc 1/2.",
+      "competence": "qf.proba.conditionnelle"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Une pièce sur deux est truquée et tombe toujours sur pile, l'autre est équilibrée. Tu en prends une au hasard et obtiens deux fois pile. Probabilité qu'elle soit truquée ?",
+      "options": [
+        "4/5",
+        "2/3",
+        "3/4",
+        "1/2"
+      ],
+      "correct": 0,
+      "concept": "mise à jour bayésienne",
+      "explanation": "Cote avant : 1 contre 1. Rapport de vraisemblance : 1 / (1/4) = 4. Cote après : 4 contre 1, soit 4/5.",
+      "competence": "qf.proba.conditionnelle"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Un test garde la même sensibilité et le même taux de faux positifs, mais la prévalence est divisée par dix. Que devient P(malade | positif) ?",
+      "options": [
+        "Elle ne change pas",
+        "Elle baisse",
+        "Elle monte",
+        "On ne peut pas savoir"
+      ],
+      "correct": 1,
+      "concept": "taux de base",
+      "explanation": "La cote avant baisse et le rapport de vraisemblance ne change pas : la cote après baisse.",
+      "competence": "qf.proba.conditionnelle"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Monty Hall à 100 portes : l'animateur ouvre 98 portes perdantes, en connaissance de cause. Probabilité de gagner en changeant ?",
+      "options": [
+        "1/2",
+        "1/100",
+        "98/100",
+        "99/100"
+      ],
+      "correct": 3,
+      "concept": "information",
+      "explanation": "Le premier choix est bon 1 fois sur 100. Dans les 99 autres cas, la porte restante est la bonne.",
+      "competence": "qf.proba.conditionnelle"
+    }
+  ]
+}

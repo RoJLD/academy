@@ -1,0 +1,64 @@
+{
+  "id": "calcul-mental",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Calcul mental rapide",
+  "description": "Calculer juste, vite et sans calculatrice : produits, fractions, pourcentages et approximations utiles en finance.",
+  "level": "fondamental",
+  "collection": "mathematiques",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": []
+  },
+  "competences": {
+    "targets": [
+      "qf.calc.mental"
+    ],
+    "assesses": [
+      "qf.calc.mental"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "techniques",
+      "title": "Techniques"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "produits-et-carres",
+      "category": "techniques",
+      "order": 1,
+      "minutes": 10,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Produits et carrés",
+      "summary": "Décomposer, compenser, reconnaître une identité",
+      "kind": "markdown"
+    },
+    {
+      "id": "fractions-et-pourcentages",
+      "category": "techniques",
+      "order": 2,
+      "minutes": 10,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Fractions et pourcentages",
+      "summary": "Les décimales à connaître et les hausses successives",
+      "kind": "markdown"
+    },
+    {
+      "id": "approximations",
+      "category": "techniques",
+      "order": 3,
+      "minutes": 15,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Racines, exponentielles, volatilité",
+      "summary": "Approcher vite, et savoir de combien on se trompe",
+      "kind": "markdown"
+    }
+  ]
+}

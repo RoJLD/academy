@@ -20,5 +20,16 @@
       "fr": "Modéliser des données qui changent de régime.",
       "en": "Modelling data that switches regimes."
     }
+  },
+  {
+    "id": "mathematiques",
+    "title": {
+      "fr": "Mathématiques",
+      "en": "Mathematics"
+    },
+    "description": {
+      "fr": "Probabilités et calcul, pour les tests et les entretiens.",
+      "en": "Probability and mental arithmetic, for tests and interviews."
+    }
   }
 ]

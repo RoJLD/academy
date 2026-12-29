@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "1/7 en décimal ?",
+      "back": "≈ 0,1429, de période 142857."
+    },
+    {
+      "level": "Recall",
+      "front": "1/16 en décimal ?",
+      "back": "0,0625."
+    },
+    {
+      "level": "Apply",
+      "front": "16 % de 25 ?",
+      "back": "25 % de 16 = 4."
+    },
+    {
+      "level": "Apply",
+      "front": "Hausse nécessaire après −20 % ?",
+      "back": "+25 %, car 1/0,8 = 1,25."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "15 % de 360 = ?",
+      "options": [
+        "45",
+        "54",
+        "56",
+        "48"
+      ],
+      "correct": 1,
+      "concept": "pourcentages",
+      "explanation": "36 + 18 = 54.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Un titre perd 10 %, puis gagne 10 %. Variation totale ?",
+      "options": [
+        "0 %",
+        "+1 %",
+        "−1 %",
+        "−2 %"
+      ],
+      "correct": 2,
+      "concept": "variations successives",
+      "explanation": "0,9 × 1,1 = 0,99, soit −1 %.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "5/16 = ?",
+      "options": [
+        "0,3125",
+        "0,3525",
+        "0,3333",
+        "0,2875"
+      ],
+      "correct": 0,
+      "concept": "fractions usuelles",
+      "explanation": "5 × 0,0625 = 0,3125.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Un taux passe de 4,00 % à 4,50 %. Quelle phrase est juste ?",
+      "options": [
+        "Il monte de 0,5 %",
+        "Il monte de 5 points de base",
+        "Il monte de 50 % en relatif",
+        "Il monte de 50 points de base, soit 12,5 % en relatif"
+      ],
+      "correct": 3,
+      "concept": "points de base",
+      "explanation": "0,50 point vaut 50 points de base, et 0,5 / 4 = 12,5 %.",
+      "competence": "qf.calc.mental"
+    }
+  ]
+}

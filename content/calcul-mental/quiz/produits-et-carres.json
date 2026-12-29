@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Apply",
+      "front": "48 × 52 ?",
+      "back": "50² − 2² = 2 496."
+    },
+    {
+      "level": "Apply",
+      "front": "17 × 23 ?",
+      "back": "340 + 51 = 391."
+    },
+    {
+      "level": "Apply",
+      "front": "65² ?",
+      "back": "6 × 7 suivi de 25 : 4 225."
+    },
+    {
+      "level": "Recall",
+      "front": "Comment multiplier par 25 ?",
+      "back": "Par 100, puis prendre le quart."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "29 × 31 = ?",
+      "options": [
+        "901",
+        "889",
+        "909",
+        "899"
+      ],
+      "correct": 3,
+      "concept": "différence de carrés",
+      "explanation": "30² − 1² = 899.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "53² = ?",
+      "options": [
+        "2 709",
+        "2 809",
+        "2 909",
+        "2 819"
+      ],
+      "correct": 1,
+      "concept": "carrés",
+      "explanation": "50 × 56 + 9 = 2 809.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "48 × 25 = ?",
+      "options": [
+        "1 200",
+        "1 250",
+        "1 150",
+        "1 225"
+      ],
+      "correct": 0,
+      "concept": "compensation",
+      "explanation": "4 800 / 4 = 1 200.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Sans calculer en entier : lequel peut être égal à 67 × 43 ?",
+      "options": [
+        "2 883",
+        "3 881",
+        "2 881",
+        "2 081"
+      ],
+      "correct": 2,
+      "concept": "contrôle",
+      "explanation": "Le dernier chiffre est 1 (7 × 3 = 21), et 70 × 40 = 2 800 donne l'ordre de grandeur : 2 881.",
+      "competence": "qf.calc.mental"
+    }
+  ]
+}
