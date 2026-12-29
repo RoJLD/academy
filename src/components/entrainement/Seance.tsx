@@ -17,9 +17,10 @@ export const Code = ({ texte }: { texte: string }) => (
   <pre className="text-sm bg-slate-100 text-slate-800 rounded p-3 mb-3 overflow-x-auto"><code>{texte}</code></pre>
 );
 
-/** Le test : une question à la fois jusqu'à l'heure `fin`. Rien n'est corrigé avant la fin. */
-export function Seance({ fin, suivante, lang, finir }: {
-  fin: number; suivante: () => Question; lang: Lang; finir: (f: Faite[]) => void;
+/** Le test : une question à la fois jusqu'à l'heure `fin`. Rien n'est corrigé avant la fin.
+ *  Avec `surprises`, la séance s'arrête après ce nombre de questions, sans montrer de temps. */
+export function Seance({ fin, suivante, lang, finir, surprises }: {
+  fin: number; suivante: () => Question; lang: Lang; finir: (f: Faite[]) => void; surprises?: number;
 }) {
   const [question, setQuestion] = useState(suivante);
   const [saisie, setSaisie] = useState("");
@@ -46,9 +47,11 @@ export function Seance({ fin, suivante, lang, finir }: {
     const { serie, type, competence, cible } = question;
     const reponse: Reponse = {
       at: new Date(maintenant).toISOString(), serie, type, competence, issue, ms: maintenant - debut.current, cible: cible * 1000,
+      ...(surprises ? { surprise: true as const } : {}),
     };
     noter(reponse);
     faites.current = [...faites.current, { question, donnee, issue, reponse }];
+    if (faites.current.length === surprises) return finir(faites.current);
     debut.current = maintenant;
     setSaisie("");
     setIllisible(false);
@@ -65,8 +68,8 @@ export function Seance({ fin, suivante, lang, finir }: {
   return (
     <div>
       <div className="flex justify-between text-sm text-slate-600 my-4">
-        <span>{TEXTE.question[lang]} {faites.current.length + 1}</span>
-        <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>
+        <span>{TEXTE.question[lang]} {faites.current.length + 1}{surprises && ` / ${surprises}`}</span>
+        {!surprises && <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>}
       </div>
       <div className="border border-slate-200 rounded-md p-4 bg-white">
         <p className="text-lg mb-3" aria-live="polite">{question.enonce}</p>

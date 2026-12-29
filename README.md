@@ -39,6 +39,9 @@ La page `/academy/entrainement` pose des questions courtes pendant 2, 5 ou 10 mi
 tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python et de requêtes SQL. La correction vient
 à la fin, avec les types de questions les plus fragiles.
 
+« Surprends-moi » pose cinq questions sans chrono, tirées dans tous les domaines de tous les cours. La page montre
+ensuite ce qui était su un jour et raté la dernière fois. Une réponse de cette séance porte `surprise: true`.
+
 Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer mes réponses » donne un fichier au format
 `academy.reponses/v1` : `{format, reponses: [{at, serie, type, competence, issue, ms, cible}]}`, où `issue` vaut
 `juste`, `faux` ou `passee`, et où `ms` et `cible` sont le temps passé et le temps visé, en millisecondes.
@@ -69,6 +72,10 @@ est là. `npm test` joue chaque exercice : la solution doit passer tous les test
 Un exercice de C++ se fait hors de la page, avec un vrai compilateur. Le code de départ et ses tests sont dans
 `public/exercices/<nom>/`, que le site sert tels quels ; une solution est dans `exercices/<nom>/`, et la leçon n'y mène
 pas. `npm test` compile les deux avec `g++` (ou `CXX`) quand il est là, et toujours sur la CI.
+
+Une vidéo s'écrit en un bloc ` ```video nom ` : son titre sur la première ligne, puis le texte dit. Ses fichiers sont
+`public/videos/<nom>.mp4` et `<nom>.jpg`, l'image d'attente. `npm run videos` dit lesquelles sont à refaire parce que la
+démo filmée a changé (`scripts/videos.json`).
 
 Une démo peut aussi s'ouvrir en grand, avec son code : c'est un studio, une page sous `/studio/` dont les réglages
 sont dans l'adresse (`src/pages/MonteCarloStudioPage.tsx`).

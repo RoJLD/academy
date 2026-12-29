@@ -6,8 +6,8 @@ import { tirerCalcul } from "./calcul";
 import { graine } from "./hasard";
 import { ecrire, fraction, lire } from "./nombres";
 import { combinaisons, tirerProbabilite } from "./probabilites";
-import { ajouter, bilan, corriger, GARDEES } from "./seance";
-import { questionsDeCours, SERIES, suite, titres } from "./series";
+import { ajouter, bilan, corriger, GARDEES, oublis } from "./seance";
+import { questionsDeCours, SERIES, suite, surprise, titres } from "./series";
 import type { Question, Reponse } from "./types";
 
 const tirer = (f: (h: () => number) => Question, combien = 3000) => {
@@ -97,7 +97,7 @@ describe("les questions tirées", () => {
 
 describe("les séries", () => {
   const cours = questionsDeCours(COURSES, CATALOGUE.competences);
-  const noms = titres(CATALOGUE.competences);
+  const noms = titres(CATALOGUE.competences, COURSES);
 
   it("chaque fiche a quatre options différentes et une bonne réponse", () => {
     for (const f of [...python, ...sql.questions]) {
@@ -127,6 +127,19 @@ describe("les séries", () => {
     const suivante = suite(["python"], graine(1), cours);
     expect(new Set(python.map(() => suivante().code)).size).toBe(python.length);
   });
+
+  it("les surprises passent par chaque domaine de chaque cours, sans en répéter un avant la fin du tour", () => {
+    const tous = questionsDeCours(COURSES, CATALOGUE.competences, true);
+    const deCours = new Set(tous.map((t) => t(() => 0).type));
+    expect(deCours.size).toBeGreaterThan(new Set(cours.map((t) => t(() => 0).type)).size);
+    const suivante = surprise(graine(5), tous);
+    for (let tour = 0; tour < 3; tour++) {
+      const qs = Array.from({ length: deCours.size + 4 }, suivante);
+      expect(new Set(qs.filter((q) => q.serie === "cours").map((q) => q.type))).toEqual(deCours);
+      expect(qs.filter((q) => q.serie !== "cours").map((q) => q.serie).sort()).toEqual(["calcul", "probabilites", "python", "sql"]);
+      for (const q of qs) expect(noms[q.type], q.type).toBe(q.titre);
+    }
+  });
 });
 
 describe("la séance", () => {
@@ -139,6 +152,18 @@ describe("la séance", () => {
     expect(b.map((l) => l.type)).toEqual(["rate", "lent", "sur"]);
     expect(b[0]).toEqual({ type: "rate", total: 2, justes: 0, lentes: 0, mediane: 2000 });
     expect(b[1].lentes).toBe(1);
+  });
+
+  it("un oubli : juste un jour, raté la dernière fois un autre jour", () => {
+    const le = (jour: number, type: string, issue: Reponse["issue"]) => ({ ...reponse(type, issue), at: `2027-01-${jour}T10:00:00.000Z` });
+    expect(oublis([
+      le(11, "perdu", "juste"), le(10, "vieux", "juste"), le(12, "retrouve", "juste"), le(13, "jamais", "faux"),
+      le(14, "retrouve", "faux"), le(15, "retrouve", "juste"), le(16, "meme-jour", "juste"), le(16, "meme-jour", "faux"),
+      le(20, "perdu", "faux"), le(21, "vieux", "passee"),
+    ])).toEqual([
+      { type: "vieux", juste: "2027-01-10T10:00:00.000Z", rate: "2027-01-21T10:00:00.000Z" },
+      { type: "perdu", juste: "2027-01-11T10:00:00.000Z", rate: "2027-01-20T10:00:00.000Z" },
+    ]);
   });
 
   it("l'historique reste borné et garde les plus récentes", () => {

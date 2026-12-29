@@ -5,6 +5,7 @@ import { blockingCycles, validatePack, type Known } from "./validate";
 const KNOWN: Known = {
   components: ["demo/intro"],
   widgets: ["Trellis"],
+  videos: [],
   courses: { demo: "public", "demo-prive": "private", socle: "public" },
   collections: ["base-col"],
   humanTests: { "ht-ok": { skeleton: false }, "ht-squelette": { skeleton: true } },
@@ -89,6 +90,7 @@ describe("validatePack", () => {
     expect(has(errs((p) => { p.lessonBodies = {}; }), "aucun corps")).toBe(true);
     expect(has(errs((p) => { p.lessonBodies.notes = { en: "::widget[Absent]" }; }), "widget inconnu")).toBe(true);
     expect(has(errs((p) => { p.lessonBodies.notes = { en: "```python tests\nx\n```" }; }), "hors d'un exercice")).toBe(true);
+    expect(has(errs((p) => { p.lessonBodies.notes = { en: "```video absente\nT\nTexte\n```" }; }), "vidéo introuvable")).toBe(true);
   });
   it("fichiers orphelins de quiz ou de leçon", () => {
     expect(has(errs((p) => { p.quizzes.zzz = p.quizzes.notes; }), "quiz/zzz.json")).toBe(true);

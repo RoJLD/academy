@@ -11,3 +11,5 @@ react-markdown and the unified packages it uses (MIT), D3 (ISC, Mike Bostock).
 
 The code exercises run on Pyodide (MPL 2.0, Pyodide contributors and Mozilla; source at
 https://github.com/pyodide/pyodide), which contains Python (PSF License). Its files are copied unchanged.
+
+The voice in the videos is computer-generated, with the Supertonic 3 model (OpenRAIL-M) and one of the voices it ships with.

@@ -32,6 +32,22 @@ export function bilan(reponses: Reponse[]): Ligne[] {
   })).sort((a, b) => solidite(a) - solidite(b) || b.total - a.total || a.type.localeCompare(b.type));
 }
 
+export interface Oubli { type: string; juste: string; rate: string }
+
+/** Les types réussis un jour, puis ratés ou passés la dernière fois, un autre jour. Le plus ancien succès d'abord. */
+export function oublis(reponses: Reponse[]): Oubli[] {
+  const derniere = new Map<string, Reponse>(), reussite = new Map<string, string>();
+  for (const r of reponses) {
+    derniere.set(r.type, r);
+    if (r.issue === "juste") reussite.set(r.type, r.at);
+  }
+  return [...derniere.values()].flatMap((r) => {
+    const juste = reussite.get(r.type);
+    if (r.issue === "juste" || !juste || juste.slice(0, 10) === r.at.slice(0, 10)) return [];
+    return [{ type: r.type, juste, rate: r.at }];
+  }).sort((a, b) => a.juste.localeCompare(b.juste));
+}
+
 /** Au-delà, les plus anciennes réponses s'effacent : le stockage du navigateur est petit. */
 export const GARDEES = 5000;
 

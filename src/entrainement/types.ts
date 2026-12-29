@@ -49,4 +49,6 @@ export interface Reponse {
   /** Temps passé et temps visé, en millisecondes. */
   ms: number;
   cible: number;
+  /** Question tirée au hasard dans tous les domaines, sans l'avoir choisie : elle dit ce qui reste. */
+  surprise?: true;
 }

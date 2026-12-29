@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exerciseErrors, exercises, splitWidgets, widgetNames } from "./markdown";
+import { blockErrors, exercises, splitWidgets, videoNames, widgetNames } from "./markdown";
 
 describe("splitWidgets", () => {
   it("découpe le markdown autour des lignes ::widget[Nom]", () => {
@@ -30,7 +30,7 @@ describe("exercices", () => {
       { kind: "exercise", starter: "a = 1", tests: "::widget[X]", solution: "a = 2" },
       { kind: "md", text: "Après" },
     ]);
-    expect(exerciseErrors(complet + complet)).toEqual([]);
+    expect(blockErrors(complet + complet)).toEqual([]);
     expect(exercises(complet + complet)).toHaveLength(2);
   });
   it("un bloc python ordinaire reste du texte", () => {
@@ -38,11 +38,24 @@ describe("exercices", () => {
     expect(splitWidgets(md)).toEqual([{ kind: "md", text: md }]);
   });
   it("dit ce qui manque, est mal placé, vide ou jamais fermé", () => {
-    expect(exerciseErrors(bloc("exercice", "a"))[0]).toContain("sans bloc « python tests »");
-    expect(exerciseErrors(bloc("exercice", "a") + "texte\n" + bloc("tests", "t") + bloc("solution", "s"))[0]).toContain("sans bloc « python tests »");
-    expect(exerciseErrors(bloc("exercice", "a") + bloc("tests", "t"))[0]).toContain("sans bloc « python solution »");
-    expect(exerciseErrors(bloc("solution", "s"))[0]).toContain("hors d'un exercice");
-    expect(exerciseErrors(bloc("exercice", " ") + bloc("tests", "t") + bloc("solution", "s"))[0]).toContain("vide");
-    expect(exerciseErrors("```python exercice\na")[0]).toContain("jamais fermé");
+    expect(blockErrors(bloc("exercice", "a"))[0]).toContain("sans bloc « python tests »");
+    expect(blockErrors(bloc("exercice", "a") + "texte\n" + bloc("tests", "t") + bloc("solution", "s"))[0]).toContain("sans bloc « python tests »");
+    expect(blockErrors(bloc("exercice", "a") + bloc("tests", "t"))[0]).toContain("sans bloc « python solution »");
+    expect(blockErrors(bloc("solution", "s"))[0]).toContain("hors d'un exercice");
+    expect(blockErrors(bloc("exercice", " ") + bloc("tests", "t") + bloc("solution", "s"))[0]).toContain("vide");
+    expect(blockErrors("```python exercice\na")[0]).toContain("jamais fermé");
+  });
+});
+
+describe("vidéos", () => {
+  it("un bloc video donne le nom, le titre et le texte dit", () => {
+    const md = "Avant\n```video monte-carlo\nLe titre\nUne phrase.\nUne autre.\n```\nAprès";
+    expect(splitWidgets(md)[1]).toEqual({ kind: "video", name: "monte-carlo", title: "Le titre", transcript: "Une phrase.\nUne autre." });
+    expect(videoNames(md)).toEqual(["monte-carlo"]);
+    expect(blockErrors(md)).toEqual([]);
+  });
+  it("dit ce qui manque", () => {
+    expect(blockErrors("```video a\nTitre seul\n```")[0]).toContain("un titre, puis le texte dit");
+    expect(blockErrors("```video a\nTitre\nTexte")[0]).toContain("jamais fermé");
   });
 });

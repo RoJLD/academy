@@ -6,13 +6,16 @@ import { COMPONENT_LESSONS, WIDGETS } from "./registry";
 import { validateCatalogue } from "./catalogue";
 import { validatePack, type Known } from "./validate";
 
+/** Une vidéo compte si son fichier et son image d'attente sont là. */
+const FICHIERS = Object.keys(import.meta.glob("../../public/videos/*")).map((p) => p.split("/").pop()!);
+const VIDEOS = FICHIERS.filter((f) => f.endsWith(".mp4")).map((f) => f.slice(0, -4)).filter((n) => FICHIERS.includes(`${n}.jpg`));
 const AVEC_PRIVE = PRIVATE_SOURCES.canary !== null;   // absent d'une copie publique du dépôt
 
 for (const [nom, sources] of [["publique", PUBLIC_SOURCES], ["privée", PRIVATE_SOURCES]] as const) {
   describe(`contenu réel — racine ${nom}`, () => {
     const { packs, catalogue, stray, errors } = buildPacks(sources);
     const known: Known = {
-      components: Object.keys(COMPONENT_LESSONS), widgets: Object.keys(WIDGETS),
+      components: Object.keys(COMPONENT_LESSONS), widgets: Object.keys(WIDGETS), videos: VIDEOS,
       courses: Object.fromEntries(packs.map((p) => [p.manifest.id, p.visibility])),
       collections: catalogue.collections.map((c) => c.id),
       competences: Object.fromEntries(catalogue.competences.map((c) => [c.id, { deprecated: c.deprecated }])),
