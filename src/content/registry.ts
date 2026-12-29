@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import { MonteCarloScene } from "../components/scenes/MonteCarloScene";
+import { MonteCarloSteps } from "../components/scenes/MonteCarloSteps";
 import { Lesson1WhatIsAnHmm } from "../lessons/hmm/lesson-1-what-is-an-hmm";
 import { Lesson2MarkovChains } from "../lessons/hmm/lesson-2-markov-chains";
 import { Lesson3ForwardAlgorithm } from "../lessons/hmm/lesson-3-forward-algorithm";
@@ -37,5 +39,8 @@ export const COMPONENT_LESSONS: Record<string, ComponentType> = {
 };
 
 /** Visualisations insérables dans une leçon markdown par `::widget[Nom]`. Un widget se rend sans
- *  prop requise. Vide : aucune leçon markdown n'en utilise encore. */
-export const WIDGETS: Record<string, ComponentType> = {};
+ *  prop requise, et suit la langue de la page. */
+export const WIDGETS: Record<string, ComponentType> = {
+  MonteCarloScene,
+  MonteCarloSteps,
+};

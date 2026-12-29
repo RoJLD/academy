@@ -88,6 +88,7 @@ describe("validatePack", () => {
   it("leçon markdown publiée sans corps, widget inconnu", () => {
     expect(has(errs((p) => { p.lessonBodies = {}; }), "aucun corps")).toBe(true);
     expect(has(errs((p) => { p.lessonBodies.notes = { en: "::widget[Absent]" }; }), "widget inconnu")).toBe(true);
+    expect(has(errs((p) => { p.lessonBodies.notes = { en: "```python tests\nx\n```" }; }), "hors d'un exercice")).toBe(true);
   });
   it("fichiers orphelins de quiz ou de leçon", () => {
     expect(has(errs((p) => { p.quizzes.zzz = p.quizzes.notes; }), "quiz/zzz.json")).toBe(true);

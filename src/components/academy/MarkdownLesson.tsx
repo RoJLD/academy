@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import ReactMarkdown from "react-markdown";
 import { splitWidgets } from "../../content/markdown";
 import { WIDGETS } from "../../content/registry";
+import { PythonExercise } from "./PythonExercise";
 
 // Mise en forme par sélecteurs descendants (variantes arbitraires de Tailwind) : pas de surcharge
 // des composants de react-markdown, qui transmettraient leur prop `node` au DOM.
@@ -11,7 +12,8 @@ const PROSE =
   "[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_code]:font-mono [&_code]:text-sm";
 
 /** Corps d'une leçon markdown. Sans HTML brut (pas de rehype-raw) ; react-markdown neutralise les
- *  liens javascript:. Les widgets du registre s'insèrent à leur ligne `::widget[Nom]`. */
+ *  liens javascript:. Les widgets du registre s'insèrent à leur ligne `::widget[Nom]`, les exercices
+ *  de code à leurs trois blocs ```python exercice, tests et solution. */
 export function MarkdownLesson({ source, widgets = WIDGETS }: { source: string; widgets?: Record<string, ComponentType> }) {
   return (
     <div className={PROSE}>
@@ -19,6 +21,9 @@ export function MarkdownLesson({ source, widgets = WIDGETS }: { source: string; 
         if (s.kind === "widget") {
           const Widget = widgets[s.name];
           return Widget ? <Widget key={i} /> : null;
+        }
+        if (s.kind === "exercise") {
+          return <PythonExercise key={s.starter} starter={s.starter} tests={s.tests} solution={s.solution} />;
         }
         return <ReactMarkdown key={i}>{s.text}</ReactMarkdown>;
       })}
