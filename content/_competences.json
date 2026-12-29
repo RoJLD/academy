@@ -142,5 +142,13 @@
       "en": "Read an SQL query"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "qf.prog.cpp",
+    "title": {
+      "fr": "Écrire un pricer en C++",
+      "en": "Write a pricer in C++"
+    },
+    "kind": "savoir"
   }
 ]

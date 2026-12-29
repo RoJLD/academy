@@ -1,0 +1,112 @@
+{
+  "id": "cpp",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "C++ pour quant développeur",
+  "description": "Le C++ qu'on demande dans une équipe de pricing : objets, mémoire, architecture d'un pricer, et un pricer de swap à écrire soi-même.",
+  "level": "intermediaire",
+  "collection": "programmation",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": []
+  },
+  "competences": {
+    "targets": [
+      "qf.prog.cpp"
+    ],
+    "assesses": [
+      "qf.prog.cpp"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "pricer",
+      "title": "Écrire un pricer"
+    },
+    {
+      "id": "langage",
+      "title": "Le langage, pour l'entretien"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "premier-programme",
+      "category": "pricer",
+      "order": 1,
+      "minutes": 25,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Un premier programme",
+      "summary": "Compiler, passer par référence, et lire les alertes",
+      "kind": "markdown"
+    },
+    {
+      "id": "classes",
+      "category": "pricer",
+      "order": 2,
+      "minutes": 30,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Classes et interfaces",
+      "summary": "Invariants, fonctions virtuelles et destructeur virtuel",
+      "kind": "markdown"
+    },
+    {
+      "id": "architecture",
+      "category": "pricer",
+      "order": 3,
+      "minutes": 25,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "L'architecture d'un pricer",
+      "summary": "Séparer l'instrument, le marché, le modèle et le moteur",
+      "kind": "markdown"
+    },
+    {
+      "id": "pricer-swap",
+      "category": "pricer",
+      "order": 4,
+      "minutes": 120,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "À toi : un pricer de swap",
+      "summary": "Cinq étapes à coder sur ta machine, avec leurs tests",
+      "kind": "markdown"
+    },
+    {
+      "id": "memoire",
+      "category": "langage",
+      "order": 5,
+      "minutes": 35,
+      "difficulty": "Advanced",
+      "status": "published",
+      "title": "Qui possède la mémoire",
+      "summary": "RAII, pointeurs intelligents et déplacement",
+      "kind": "markdown"
+    },
+    {
+      "id": "templates-stl",
+      "category": "langage",
+      "order": 6,
+      "minutes": 30,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Templates et bibliothèque standard",
+      "summary": "Conteneurs, algorithmes et code générique",
+      "kind": "markdown"
+    },
+    {
+      "id": "pieges",
+      "category": "langage",
+      "order": 7,
+      "minutes": 30,
+      "difficulty": "Advanced",
+      "status": "published",
+      "title": "Pièges et performance",
+      "summary": "Comportement indéfini, cache et courses de données",
+      "kind": "markdown"
+    }
+  ]
+}

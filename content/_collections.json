@@ -31,5 +31,16 @@
       "fr": "Probabilités et calcul, pour les tests et les entretiens.",
       "en": "Probability and mental arithmetic, for tests and interviews."
     }
+  },
+  {
+    "id": "programmation",
+    "title": {
+      "fr": "Programmation",
+      "en": "Programming"
+    },
+    "description": {
+      "fr": "Le code qu'on écrit dans une équipe quant.",
+      "en": "The code a quant team writes."
+    }
   }
 ]

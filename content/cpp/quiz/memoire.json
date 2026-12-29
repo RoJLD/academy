@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Que veut dire RAII, en une phrase ?",
+      "back": "Un objet prend une ressource dans son constructeur et la rend dans son destructeur."
+    },
+    {
+      "level": "Apply",
+      "front": "Que fait std::move ?",
+      "back": "Rien par lui-même : il autorise à vider la variable, au lieu de la copier."
+    },
+    {
+      "level": "Recall",
+      "front": "Quel pointeur choisir par défaut ?",
+      "back": "unique_ptr : un seul propriétaire."
+    },
+    {
+      "level": "Analyze",
+      "front": "Comment deux shared_ptr peuvent-ils fuir ?",
+      "back": "S'ils se tiennent l'un l'autre. On casse le cercle avec weak_ptr."
+    },
+    {
+      "level": "Recall",
+      "front": "Règle de zéro ?",
+      "back": "Si les membres savent se gérer, n'écris ni destructeur, ni copie, ni déplacement."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "auto b = a; où a est un unique_ptr. Que se passe-t-il ?",
+      "options": [
+        "Les deux partagent l'objet",
+        "a devient vide",
+        "La compilation échoue",
+        "L'objet est copié"
+      ],
+      "correct": 2,
+      "concept": "unique_ptr",
+      "explanation": "Un unique_ptr ne se copie pas. Il faut écrire std::move(a).",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Une exception passe dans une fonction qui tient un std::lock_guard. Le verrou…",
+      "options": [
+        "Est rendu",
+        "Reste pris",
+        "Est rendu si on l'attrape sur place",
+        "Est détruit avec le mutex"
+      ],
+      "correct": 0,
+      "concept": "RAII",
+      "explanation": "En quittant le bloc, l'objet est détruit, et son destructeur rend le verrou.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Après auto b = std::move(v), où v est un vector, que peut-on faire de v ?",
+      "options": [
+        "Lire ses anciens éléments",
+        "Plus rien, même pas le détruire",
+        "Le copier pour retrouver son contenu",
+        "Lui redonner une valeur"
+      ],
+      "correct": 3,
+      "concept": "déplacement",
+      "explanation": "Il reste valide, mais son contenu n'est plus garanti.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Ta classe contient un vector et un unique_ptr. Quel destructeur écrire ?",
+      "options": [
+        "Un qui appelle delete",
+        "Aucun",
+        "Un destructeur vide",
+        "Un qui vide le vector"
+      ],
+      "correct": 1,
+      "concept": "règle de zéro",
+      "explanation": "Chaque membre se nettoie seul. Un destructeur écrit à la main ferait même perdre le déplacement automatique.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}

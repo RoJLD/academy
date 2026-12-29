@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Apply",
+      "front": "Interpoler le logarithme du facteur, cela revient à quoi ?",
+      "back": "À garder un taux à terme constant entre deux dates."
+    },
+    {
+      "level": "Apply",
+      "front": "Comment mesurer la sensibilité à un point de base ?",
+      "back": "Décaler la courbe de 0,0001, recalculer la valeur, et prendre la différence."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi sensibilite reçoit-elle un const Instrument& ?",
+      "back": "Elle marche ainsi pour tout instrument, portefeuille compris, sans rien copier."
+    },
+    {
+      "level": "Recall",
+      "front": "Que faire au-delà de la dernière date de la courbe ?",
+      "back": "Décider et le dire. Ici, lancer std::out_of_range plutôt qu'inventer un taux."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "DF(1) = 0,98 et DF(3) = 0,90. Interpolation du logarithme : DF(2) ?",
+      "options": [
+        "0,9400",
+        "0,9391",
+        "0,9604",
+        "0,8820"
+      ],
+      "correct": 1,
+      "concept": "interpolation",
+      "explanation": "√(0,98 × 0,90) = 0,9391 : à mi-chemin, c'est la moyenne géométrique.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Tous les taux montent d'un point de base. Le swap payeur du fixe…",
+      "options": [
+        "Perd de la valeur",
+        "Ne change pas",
+        "Double",
+        "Gagne de la valeur"
+      ],
+      "correct": 3,
+      "concept": "sensibilité",
+      "explanation": "La jambe variable reçue vaut plus, et la jambe fixe payée vaut moins.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi tester qu'un swap au taux juste vaut zéro ?",
+      "options": [
+        "C'est le cas le plus fréquent",
+        "Pour gagner du temps",
+        "Cela relie deux fonctions sans chiffre recopié d'ailleurs",
+        "Le compilateur l'exige"
+      ],
+      "correct": 2,
+      "concept": "tests",
+      "explanation": "C'est une propriété : si l'une des deux fonctions est fausse, elle casse, quelle que soit la courbe.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi le portefeuille garde-t-il des unique_ptr<Instrument> et non des Instrument ?",
+      "options": [
+        "Instrument est abstraite, et une copie perdrait la partie dérivée",
+        "C'est plus rapide à parcourir",
+        "Pour partager les swaps entre portefeuilles",
+        "vector l'impose toujours"
+      ],
+      "correct": 0,
+      "concept": "polymorphisme",
+      "explanation": "On ne crée pas d'Instrument tout seul. Le pointeur garde l'objet entier et dit qui le possède.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}
