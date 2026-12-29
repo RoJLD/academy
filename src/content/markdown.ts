@@ -6,12 +6,18 @@ export const WIDGET_LINE = /^::widget\[([A-Za-z][A-Za-z0-9]*)\]\s*$/;
 const EXERCISE_FENCE = /^```python (exercice|tests|solution)\s*$/;
 const EXERCISE_ORDER = ["exercice", "tests", "solution"] as const;
 
+/** Une vidéo : ```video nom, puis son titre sur une ligne, puis le texte dit, à lire. Les fichiers sont
+ *  public/videos/<nom>.mp4 et <nom>.jpg, l'image d'attente. */
+const VIDEO_FENCE = /^```video ([a-z0-9][a-z0-9-]*)\s*$/;
+
+export interface Video { name: string; title: string; transcript: string }
 export interface Exercise { starter: string; tests: string; solution: string }
 
 export type Segment =
   | { kind: "md"; text: string }
   | { kind: "widget"; name: string }
-  | ({ kind: "exercise" } & Exercise);
+  | ({ kind: "exercise" } & Exercise)
+  | ({ kind: "video" } & Video);
 
 function parse(md: string): { segments: Segment[]; errors: string[] } {
   const segments: Segment[] = [];
@@ -34,10 +40,21 @@ function parse(md: string): { segments: Segment[]; errors: string[] } {
   for (let i = 0; i < lines.length; i++) {
     const widget = WIDGET_LINE.exec(lines[i]);
     const fence = EXERCISE_FENCE.exec(lines[i]);
+    const video = VIDEO_FENCE.exec(lines[i]);
     if (widget) {
       flush();
       incomplete();
       segments.push({ kind: "widget", name: widget[1] });
+    } else if (video) {
+      flush();
+      incomplete();
+      const text: string[] = [];
+      for (i++; i < lines.length && !/^```\s*$/.test(lines[i]); i++) text.push(lines[i]);
+      if (i >= lines.length) errors.push(`vidéo ${video[1]} : bloc jamais fermé`);
+      const [title = "", ...said] = text.join("\n").trim().split("\n");
+      const transcript = said.join("\n").trim();
+      if (!title || !transcript) errors.push(`vidéo ${video[1]} : un titre, puis le texte dit`);
+      segments.push({ kind: "video", name: video[1], title: title.trim(), transcript });
     } else if (fence) {
       flush();
       const code: string[] = [];
@@ -77,7 +94,11 @@ export function exercises(md: string): Exercise[] {
   return splitWidgets(md).flatMap((s) => (s.kind === "exercise" ? [s] : []));
 }
 
-/** Erreurs d'écriture des exercices d'une leçon ; [] s'il n'y en a pas. */
-export function exerciseErrors(md: string): string[] {
+export function videoNames(md: string): string[] {
+  return splitWidgets(md).flatMap((s) => (s.kind === "video" ? [s.name] : []));
+}
+
+/** Erreurs d'écriture des exercices et des vidéos d'une leçon ; [] s'il n'y en a pas. */
+export function blockErrors(md: string): string[] {
   return parse(md).errors;
 }

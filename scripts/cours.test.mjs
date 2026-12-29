@@ -148,7 +148,7 @@ it("un nouveau cours est privé", () => {
   expect(etat("compost")).toBe("privé");
   expect(lire("content-private/compost/course.json").visibility).toBe("private");
   expect(la("content/compost")).toBe(false);
-  const known = { components: [], widgets: [], courses: { compost: "private" }, collections: ["jardin"], competences: { "jar.sol.lire": { deprecated: false } }, humanTests: {} };
+  const known = { components: [], widgets: [], videos: [], courses: { compost: "private" }, collections: ["jardin"], competences: { "jar.sol.lire": { deprecated: false } }, humanTests: {} };
   expect(validatePack({ dir: "compost", visibility: "private", manifest: lire("content-private/compost/course.json"), lessonBodies: {}, quizzes: {}, interview: [] }, known)).toEqual([]);
 });
 

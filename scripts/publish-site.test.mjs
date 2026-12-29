@@ -12,3 +12,8 @@ it("le Python des exercices sort, et lui seul parmi les .mjs, .wasm, .zip et .js
   const refuses = ["pyodide-314.0.8/notes.json", "pyodide-314.0.8/x/pyodide.mjs", "a/pyodide-314.0.8/pyodide.mjs", "pyodide.mjs", "assets/python_stdlib.zip"];
   expect(etrangers(refuses)).toEqual(refuses);
 });
+
+it("une vidéo ne sort que de videos/", () => {
+  expect(etrangers(["videos/monte-carlo.mp4", "videos/monte-carlo.jpg"])).toEqual([]);
+  expect(etrangers(["assets/a.mp4", "videos/brouillons/a.mp4", "a.mp4"])).toEqual(["assets/a.mp4", "videos/brouillons/a.mp4", "a.mp4"]);
+});

@@ -1,4 +1,4 @@
-import { exerciseErrors, widgetNames } from "./markdown";
+import { blockErrors, videoNames, widgetNames } from "./markdown";
 import { hasText } from "./text";
 import type {
   CourseManifest, CoursePack, InterviewQuestion, Lab, LessonEntry, Level, QuizFile, Visibility,
@@ -27,6 +27,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export interface Known {
   components: string[];
   widgets: string[];
+  /** Vidéos présentes dans public/videos/, sans extension. */
+  videos: string[];
   /** Tous les cours chargés, par id, avec leur visibilité. */
   courses: Record<string, Visibility>;
   /** Ids de collection visibles depuis le cours validé. */
@@ -115,7 +117,10 @@ function validateLesson(p: string, l: LessonEntry, i: number, catIds: Set<string
       for (const name of widgetNames(t)) {
         if (!known.widgets.includes(name)) e.push(`${where} : widget inconnu ${name} (registre WIDGETS)`);
       }
-      for (const x of exerciseErrors(t)) e.push(`${where} : ${x}`);
+      for (const x of blockErrors(t)) e.push(`${where} : ${x}`);
+      for (const name of videoNames(t)) {
+        if (!known.videos.includes(name)) e.push(`${where} : vidéo introuvable, public/videos/${name}.mp4 et .jpg`);
+      }
     }
   }
   return e;
