@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Quand E[X + Y] = E[X] + E[Y] est-il vrai ?",
+      "back": "Toujours, dès que les espérances existent. L'indépendance n'est pas nécessaire."
+    },
+    {
+      "level": "Recall",
+      "front": "Espérance et variance d'une binomiale (n, p) ?",
+      "back": "np et np(1 − p)."
+    },
+    {
+      "level": "Recall",
+      "front": "Nombre moyen d'essais jusqu'au premier succès de probabilité p ?",
+      "back": "1/p."
+    },
+    {
+      "level": "Apply",
+      "front": "Lancers moyens pour voir les six faces d'un dé ?",
+      "back": "6 × (1 + 1/2 + … + 1/6) = 14,7."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi le nombre moyen de chapeaux bien rendus vaut-il 1 ?",
+      "back": "n indicatrices de probabilité 1/n : la somme fait 1, malgré la dépendance."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "On lance 10 pièces équilibrées. Quelle est la variance du nombre de piles ?",
+      "options": [
+        "5",
+        "2,5",
+        "10",
+        "1,58"
+      ],
+      "correct": 1,
+      "concept": "loi binomiale",
+      "explanation": "10 × 1/2 × 1/2 = 2,5. La valeur 1,58 est l'écart-type.",
+      "competence": "qf.proba.lois-esperance"
+    },
+    {
+      "level": "Apply",
+      "prompt": "X et Y ont chacune un écart-type de 1 et une corrélation de −1/2. Variance de X + Y ?",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "correct": 3,
+      "concept": "variance d'une somme",
+      "explanation": "1 + 1 + 2 × (−1/2) = 1.",
+      "competence": "qf.proba.lois-esperance"
+    },
+    {
+      "level": "Apply",
+      "prompt": "On lance 10 fois une pièce équilibrée. Combien de fois, en moyenne, un pile est-il suivi immédiatement d'un pile ?",
+      "options": [
+        "2,25",
+        "2,5",
+        "4,5",
+        "5"
+      ],
+      "correct": 0,
+      "concept": "indicatrices",
+      "explanation": "Il y a 9 positions possibles, chacune de probabilité 1/4 : 9/4 = 2,25. Les événements sont dépendants, la somme reste juste.",
+      "competence": "qf.proba.lois-esperance"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Le jeu du dé, avec deux relances possibles au lieu d'une. Quelle est la bonne règle au premier lancer ?",
+      "options": [
+        "Garder 4, 5 ou 6",
+        "Garder seulement 6",
+        "Garder 5 ou 6",
+        "Toujours relancer"
+      ],
+      "correct": 2,
+      "concept": "raisonner depuis la fin",
+      "explanation": "Relancer donne accès au jeu à une relance, qui vaut 4,25. On garde donc ce qui le dépasse : 5 ou 6.",
+      "competence": "qf.proba.lois-esperance"
+    }
+  ]
+}

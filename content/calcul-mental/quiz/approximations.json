@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Approximation de √(a² + d) ?",
+      "back": "a + d/(2a), un peu trop grande."
+    },
+    {
+      "level": "Recall",
+      "front": "Règle de 72 ?",
+      "back": "Un capital à r % double en environ 72/r années."
+    },
+    {
+      "level": "Apply",
+      "front": "24 % de volatilité annuelle, par jour ?",
+      "back": "24/16 = 1,5 % environ."
+    },
+    {
+      "level": "Recall",
+      "front": "Call à la monnaie, sans taux ?",
+      "back": "Environ 0,4 × S × σ × √T."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "√83 vaut environ…",
+      "options": [
+        "9,11",
+        "9,22",
+        "9,01",
+        "9,41"
+      ],
+      "correct": 0,
+      "concept": "racines",
+      "explanation": "9 + 2/18 ≈ 9,11.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "À 8 % par an, en combien d'années un capital double-t-il ?",
+      "options": [
+        "12,5",
+        "7",
+        "9",
+        "8"
+      ],
+      "correct": 2,
+      "concept": "règle de 72",
+      "explanation": "72/8 = 9 (valeur exacte 9,006).",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Un titre bouge d'environ 3 % par jour (écart-type). Volatilité annuelle ?",
+      "options": [
+        "36 %",
+        "48 %",
+        "60 %",
+        "756 %"
+      ],
+      "correct": 1,
+      "concept": "volatilité",
+      "explanation": "3 × 16 = 48 %. Multiplier par 252 oublierait la racine du temps.",
+      "competence": "qf.calc.mental"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Call à la monnaie, S = 100, σ = 30 %, T = 3 mois, sans taux ni dividende. Prix approché ?",
+      "options": [
+        "3",
+        "12",
+        "9",
+        "6"
+      ],
+      "correct": 3,
+      "concept": "option à la monnaie",
+      "explanation": "√0,25 = 0,5, donc 0,4 × 100 × 0,3 × 0,5 = 6.",
+      "competence": "qf.calc.mental"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "probabilites",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Probabilités pour les entretiens",
+  "description": "Quatre réflexes qui résolvent la plupart des questions de probabilités posées à l'oral : bien compter, conditionner, passer par l'espérance, raisonner par états.",
+  "level": "fondamental",
+  "collection": "mathematiques",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": [
+      "calcul-mental"
+    ]
+  },
+  "competences": {
+    "targets": [
+      "qf.proba.conditionnelle",
+      "qf.proba.lois-esperance",
+      "qf.proba.etats-markov"
+    ],
+    "assesses": [
+      "qf.proba.conditionnelle",
+      "qf.proba.lois-esperance",
+      "qf.proba.etats-markov"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "bases",
+      "title": "Bases"
+    },
+    {
+      "id": "methodes",
+      "title": "Méthodes"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "compter-et-conditionner",
+      "category": "bases",
+      "order": 1,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Compter et conditionner",
+      "summary": "Cas équiprobables, événement contraire, probabilité conditionnelle",
+      "kind": "markdown"
+    },
+    {
+      "id": "bayes",
+      "category": "bases",
+      "order": 2,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Bayes sans se tromper",
+      "summary": "Raisonner en effectifs, et le piège du taux de base",
+      "kind": "markdown"
+    },
+    {
+      "id": "esperance",
+      "category": "methodes",
+      "order": 3,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Espérance et indicatrices",
+      "summary": "La linéarité, même sans indépendance",
+      "kind": "markdown"
+    },
+    {
+      "id": "raisonner-par-etats",
+      "category": "methodes",
+      "order": 4,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Raisonner par états",
+      "summary": "Temps d'attente, motifs et ruine du joueur",
+      "kind": "markdown"
+    }
+  ]
+}
