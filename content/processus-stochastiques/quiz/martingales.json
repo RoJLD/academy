@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Définition d'une martingale ?",
+      "back": "E[M(t) | information en s] = M(s), pour s < t."
+    },
+    {
+      "level": "Recall",
+      "front": "Trois martingales tirées du brownien ?",
+      "back": "W, W² − t et exp(σW − σ²t/2)."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi μ n'apparaît-il pas dans Black-Scholes ?",
+      "back": "On peut couvrir l'option : l'exposition à la tendance disparaît, et l'action dérive au taux r sous la probabilité risque-neutre."
+    },
+    {
+      "level": "Recall",
+      "front": "Que change Girsanov ?",
+      "back": "La dérive, pas la volatilité."
+    },
+    {
+      "level": "Apply",
+      "front": "Prix d'un paiement de 1 si S(T) > K ?",
+      "back": "exp(−rT) N(d₂)."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quel processus est une martingale ?",
+      "options": [
+        "W(t)²",
+        "W(t) + t",
+        "exp(W(t))",
+        "W(t)² − t"
+      ],
+      "correct": 3,
+      "concept": "martingale",
+      "explanation": "d(W² − t) = 2W dW, sans terme en dt. Les autres ont une tendance.",
+      "competence": "qf.stoch.martingales-mesures"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Pour quelle valeur de c le processus exp(2W(t) − ct) est-il une martingale ?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0,5"
+      ],
+      "correct": 0,
+      "concept": "martingale exponentielle",
+      "explanation": "σ²/2 = 4/2 = 2.",
+      "competence": "qf.stoch.martingales-mesures"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Deux investisseurs s'accordent sur la volatilité d'une action mais pas sur son rendement moyen. Dans Black-Scholes, leurs prix d'un call…",
+      "options": [
+        "diffèrent toujours",
+        "sont égaux",
+        "diffèrent seulement si le call est hors de la monnaie",
+        "dépendent de leur richesse"
+      ],
+      "correct": 1,
+      "concept": "probabilité risque-neutre",
+      "explanation": "Le prix vient de la couverture et ne dépend que de S, K, r, σ et T.",
+      "competence": "qf.stoch.martingales-mesures"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "On passe de la probabilité réelle à la probabilité risque-neutre. Qu'est-ce qui reste identique ?",
+      "options": [
+        "Le rendement moyen de l'action",
+        "La probabilité de finir dans la monnaie",
+        "La volatilité",
+        "L'espérance du paiement"
+      ],
+      "correct": 2,
+      "concept": "Girsanov",
+      "explanation": "Le changement de probabilité modifie la dérive seulement. Les deux autres quantités en dépendent.",
+      "competence": "qf.stoch.martingales-mesures"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Contango ?",
+      "back": "La courbe monte : les échéances lointaines sont plus chères."
+    },
+    {
+      "level": "Recall",
+      "front": "Backwardation ?",
+      "back": "La courbe descend : le prompt est plus cher, signe de tension."
+    },
+    {
+      "level": "Recall",
+      "front": "Qu'est-ce que le rendement de commodité ?",
+      "back": "L'avantage de disposer physiquement du produit, déduit de la courbe."
+    },
+    {
+      "level": "Apply",
+      "front": "Rouler une position acheteuse en contango, à courbe inchangée ?",
+      "back": "On perd : on achète plus cher un contrat qui descend vers le comptant."
+    },
+    {
+      "level": "Recall",
+      "front": "Effet Samuelson ?",
+      "back": "La volatilité d'un future augmente quand son échéance approche."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "S = 100, r = 3 %, stockage 2 %, rendement de commodité 10 %. Le future à 1 an vaut environ…",
+      "options": [
+        "105",
+        "95",
+        "115",
+        "100"
+      ],
+      "correct": 1,
+      "concept": "coût de portage",
+      "explanation": "100 × exp(0,03 + 0,02 − 0,10) = 100 × exp(−0,05) ≈ 95,1.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Mois proche à 50, mois suivant à 49, courbe inchangée. Rendement de roulement mensuel d'un acheteur ?",
+      "options": [
+        "−2,0 %",
+        "0 %",
+        "−1,0 %",
+        "+2,0 %"
+      ],
+      "correct": 3,
+      "concept": "roulement",
+      "explanation": "(50 − 49)/49 ≈ +2,0 % : la backwardation paie l'acheteur.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Les réservoirs sont presque pleins. Quelle forme de courbe attends-tu ?",
+      "options": [
+        "Un fort contango",
+        "Une forte backwardation",
+        "Une courbe plate",
+        "Aucun lien avec les stocks"
+      ],
+      "correct": 0,
+      "concept": "stocks et courbe",
+      "explanation": "Le surplus pèse sur le prix immédiat, et le stockage restant devient cher.",
+      "competence": "qf.cmdty.courbes-carry"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi la backwardation peut-elle durer sans être arbitrée ?",
+      "options": [
+        "Parce que les taux sont bas",
+        "Parce que les futures sont illiquides",
+        "Parce qu'il est difficile d'emprunter la marchandise pour la vendre",
+        "Parce que la loi l'interdit"
+      ],
+      "correct": 2,
+      "concept": "arbitrage asymétrique",
+      "explanation": "Il faudrait vendre le produit aujourd'hui et le racheter à terme. Ceux qui le détiennent en ont besoin.",
+      "competence": "qf.cmdty.courbes-carry"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Formule d'Itô pour f(W) ?",
+      "back": "df = f'(W) dW + ½ f''(W) dt."
+    },
+    {
+      "level": "Apply",
+      "front": "d(W²) ?",
+      "back": "2W dW + dt."
+    },
+    {
+      "level": "Apply",
+      "front": "∫ W dW de 0 à T ?",
+      "back": "(W(T)² − T)/2."
+    },
+    {
+      "level": "Apply",
+      "front": "E[exp(σW(t))] ?",
+      "back": "exp(σ²t/2)."
+    },
+    {
+      "level": "Recall",
+      "front": "Isométrie d'Itô ?",
+      "back": "Var(∫ f dW) = E[∫ f² dt]."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quelle est la partie en dt de d(W³) ?",
+      "options": [
+        "3W² dt",
+        "3W dt",
+        "W dt",
+        "0"
+      ],
+      "correct": 1,
+      "concept": "formule d'Itô",
+      "explanation": "½ × f''(W) = ½ × 6W = 3W.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Variance de ∫ 2 dW entre 0 et 3 ?",
+      "options": [
+        "6",
+        "36",
+        "12",
+        "4"
+      ],
+      "correct": 2,
+      "concept": "isométrie d'Itô",
+      "explanation": "∫ 4 dt de 0 à 3 = 12.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Apply",
+      "prompt": "dX = 3 dt + 2 dW. Quelle est la partie en dt de d(X²) ?",
+      "options": [
+        "(6X + 4) dt",
+        "6X dt",
+        "(6X + 2) dt",
+        "(3X + 4) dt"
+      ],
+      "correct": 0,
+      "concept": "formule d'Itô",
+      "explanation": "2X × 3 + ½ × 4 × 2 = 6X + 4.",
+      "competence": "qf.stoch.brownien-ito"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi l'espérance de ∫ f dW est-elle nulle, sous des conditions d'intégrabilité ?",
+      "options": [
+        "Parce que W est continu",
+        "Parce que f est positive",
+        "Parce que la variance est nulle",
+        "Parce que f est fixée avant chaque accroissement, de moyenne nulle"
+      ],
+      "correct": 3,
+      "concept": "intégrale d'Itô",
+      "explanation": "Chaque terme est une valeur connue fois un accroissement indépendant et centré.",
+      "competence": "qf.stoch.brownien-ito"
+    }
+  ]
+}

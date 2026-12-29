@@ -1,0 +1,83 @@
+{
+  "id": "processus-stochastiques",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "Processus stochastiques pour les entretiens",
+  "description": "Le mouvement brownien, la formule d'Itô, les deux modèles à savoir résoudre et l'idée de martingale : le socle des questions de pricing.",
+  "level": "intermediaire",
+  "collection": "mathematiques",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": [
+      "probabilites"
+    ]
+  },
+  "competences": {
+    "targets": [
+      "qf.stoch.brownien-ito",
+      "qf.stoch.martingales-mesures"
+    ],
+    "assesses": [
+      "qf.stoch.brownien-ito",
+      "qf.stoch.martingales-mesures"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "brownien",
+      "title": "Brownien et Itô"
+    },
+    {
+      "id": "usages",
+      "title": "Usages"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "brownien",
+      "category": "brownien",
+      "order": 1,
+      "minutes": 15,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Le mouvement brownien",
+      "summary": "Définition, variance, temps de sortie et maximum",
+      "kind": "markdown"
+    },
+    {
+      "id": "ito",
+      "category": "brownien",
+      "order": 2,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "La formule d'Itô",
+      "summary": "Pourquoi un terme en plus, et comment s'en servir",
+      "kind": "markdown"
+    },
+    {
+      "id": "deux-modeles",
+      "category": "usages",
+      "order": 3,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Deux modèles à savoir résoudre",
+      "summary": "Brownien géométrique et retour à la moyenne",
+      "kind": "markdown"
+    },
+    {
+      "id": "martingales",
+      "category": "usages",
+      "order": 4,
+      "minutes": 20,
+      "difficulty": "Advanced",
+      "status": "published",
+      "title": "Martingales et prix",
+      "summary": "Jeu équitable, arrêt et probabilité risque-neutre",
+      "kind": "markdown"
+    }
+  ]
+}
