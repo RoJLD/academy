@@ -86,7 +86,7 @@ export function BaumWelchAnimation() {
 
   return (
     <div className="border border-slate-200 rounded-md p-4 bg-white">
-      <div className="flex items-center gap-2 mb-3">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
         <button
           onClick={() => {
             if (iter >= TRACE.length - 1) setIter(0);
@@ -110,10 +110,10 @@ export function BaumWelchAnimation() {
         </span>
       </div>
 
-      <div className="flex gap-4 items-start">
-        <div className="flex-1">
+      <div className="flex flex-col md:flex-row gap-4 items-start">
+        <div className="w-full min-w-0 md:flex-1">
           <p className="text-xs text-slate-500 mb-1">Log-likelihood over EM iterations</p>
-          <svg width={W} height={H} className="block">
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block max-w-full h-auto">
             <line x1={padL} y1={padT} x2={padL} y2={padT + innerH} stroke="#cbd5e1" />
             <line x1={padL} y1={padT + innerH} x2={padL + innerW} y2={padT + innerH} stroke="#cbd5e1" />
             <polyline fill="none" stroke="#4f46e5" strokeWidth={2} points={points.join(" ")} />

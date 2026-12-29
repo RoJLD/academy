@@ -29,7 +29,7 @@ export default function LessonPage() {
     return (
       <div className="max-w-2xl">
         <h2 className="text-2xl font-semibold text-slate-900 mb-2">{UI.notFound[lang]}</h2>
-        <Link to={course ? `/${course.manifest.id}` : "/"} className="text-brand-700 hover:underline">
+        <Link to={course ? `/${course.manifest.id}` : "/"} className="tap inline-flex items-center text-brand-700 hover:underline">
           {course ? UI.backToCourse[lang] : UI.allCourses[lang]}
         </Link>
       </div>
@@ -39,7 +39,7 @@ export default function LessonPage() {
   const m = course.manifest;
   const base = m.lang;
   const title = tx(lesson.title, lang, base);
-  const back = <Link to={`/${m.id}`} className="text-brand-700 hover:underline text-sm">{UI.backToCourse[lang]}</Link>;
+  const back = <Link to={`/${m.id}`} className="tap inline-flex items-center text-brand-700 hover:underline text-sm">{UI.backToCourse[lang]}</Link>;
 
   if (lesson.status === "planned") {
     return (
@@ -94,7 +94,7 @@ export default function LessonPage() {
                           quiz={resolveQuiz(quizFile, lang, base)} />
       )}
 
-      <div className="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between gap-4">
+      <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
         <button
           type="button"
           onClick={() => (isDone ? unmarkCompleted(m.id, lesson.id) : markCompleted(m.id, lesson.id))}
@@ -103,9 +103,9 @@ export default function LessonPage() {
         >
           {isDone ? UI.done[lang] : UI.markDone[lang]}
         </button>
-        <div className="flex items-center gap-3 text-sm">
-          {prev && <Link to={`/${m.id}/${prev.id}`} className="text-brand-700 hover:underline">← {tx(prev.title, lang, base)}</Link>}
-          {next && <Link to={`/${m.id}/${next.id}`} className="text-brand-700 hover:underline">{tx(next.title, lang, base)} →</Link>}
+        <div className="flex flex-col items-start gap-3 text-sm md:flex-row md:items-center">
+          {prev && <Link to={`/${m.id}/${prev.id}`} className="tap inline-flex items-center text-brand-700 hover:underline">← {tx(prev.title, lang, base)}</Link>}
+          {next && <Link to={`/${m.id}/${next.id}`} className="tap inline-flex items-center text-brand-700 hover:underline">{tx(next.title, lang, base)} →</Link>}
         </div>
       </div>
     </div>

@@ -74,13 +74,13 @@ export function Trellis({ mode }: TrellisProps) {
   const padL = 60;
   const padT = 40;
   const W = padL + T * cellW + 20;
-  const H = padT + 2 * cellH + 60;
+  const H = padT + 2 * cellH + 10;
 
   const fmt = (v: number) => (v < 0.0001 ? "0" : v.toFixed(4));
 
   return (
     <div className="border border-slate-200 rounded-md p-4 bg-white">
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex flex-wrap items-center gap-3 mb-3">
         <button
           onClick={() => setStep((s) => Math.max(0, s - 1))}
           disabled={step === 0}
@@ -106,6 +106,8 @@ export function Trellis({ mode }: TrellisProps) {
         </span>
       </div>
 
+      {/* Plus large qu'un téléphone : le treillis défile dans son cadre, ses chiffres restent lisibles. */}
+      <div className="overflow-x-auto">
       <svg width={W} height={H} className="block mx-auto">
         {/* Observation row */}
         <text x={padL - 8} y={padT - 18} textAnchor="end" className="text-xs fill-slate-500 font-mono">
@@ -166,20 +168,20 @@ export function Trellis({ mode }: TrellisProps) {
             );
           }),
         )}
-
-        {/* Footer label */}
-        <text x={padL} y={H - 8} className="text-xs fill-slate-500">
-          {mode === "forward"
-            ? "alpha_t(k) = P(o_1..o_t, z_t=k) — sum over predecessor states"
-            : "delta_t(k) = max P(z_1..z_t, o_1..o_t) — max over predecessor; green = backtrace"}
-        </text>
       </svg>
+      </div>
+
+      <p className="text-xs text-slate-500">
+        {mode === "forward"
+          ? "alpha_t(k) = P(o_1..o_t, z_t=k) — sum over predecessor states"
+          : "delta_t(k) = max P(z_1..z_t, o_1..o_t) — max over predecessor; green = backtrace"}
+      </p>
 
       <p className="text-xs text-slate-600 mt-3 font-mono">
         Final P(O | model) = {fmt(values[T - 1][0] + values[T - 1][1])}{" "}
         {mode === "viterbi" && (
           <>
-            · Most likely path: {path?.map((k) => STATES[k]).join(" -&gt; ")}
+            · Most likely path: {path?.map((k) => STATES[k]).join(" → ")}
           </>
         )}
       </p>

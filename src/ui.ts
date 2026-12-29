@@ -4,6 +4,7 @@ type Libelle = Record<Lang, string>;
 
 /** Libellés de l'interface. Le contenu des cours garde ses langues. */
 export const UI = {
+  menu: { fr: "Menu", en: "Menu" },
   allCourses: { fr: "Tous les cours", en: "All courses" },
   otherCourses: { fr: "Autres cours", en: "Other courses" },
   privateCourse: { fr: "Privé", en: "Private" },

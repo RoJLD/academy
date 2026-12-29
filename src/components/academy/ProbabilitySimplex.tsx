@@ -98,7 +98,7 @@ export function ProbabilitySimplex() {
 
   return (
     <div className="border border-slate-200 rounded-md p-4 bg-white">
-      <svg ref={svgRef} width={W} height={H} className="block mx-auto" />
+      <svg ref={svgRef} width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block mx-auto max-w-full h-auto" />
       <div className="mt-3 text-xs font-mono text-slate-700 text-center">
         Row probs: [s0={pos[0].toFixed(3)}, s1={pos[1].toFixed(3)}, s2={pos[2].toFixed(3)}] · sum ={" "}
         <span className={Math.abs(pos[0] + pos[1] + pos[2] - 1) < 1e-6 ? "text-green-700" : "text-red-700"}>
