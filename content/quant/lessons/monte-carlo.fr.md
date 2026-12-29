@@ -2,6 +2,16 @@ Pour connaître le prix d'une option, on peut simuler un grand nombre de futurs 
 
 On prend un **call européen** : le droit d'acheter une action au prix K à une date T. S'il vaut mieux l'acheter ailleurs, on ne fait rien. Son gain est donc **max(S − K, 0)**, où S est le prix de l'action à la date T.
 
+```video monte-carlo
+Le prix d'une option en 44 secondes
+On peut trouver le prix d'une option en tirant des nombres au hasard. Voici comment.
+Chaque ligne est un futur possible de l'action. En bleu, ceux où l'option rapporte. On fait la moyenne des gains, ramenée à aujourd'hui.
+Quand la volatilité monte, l'éventail s'ouvre. Les hausses rapportent plus, les baisses ne coûtent rien de plus : le prix augmente.
+Avec cent fois plus de tirages, la marge d'erreur est divisée par dix. Donne toujours cette marge avec le prix.
+Le piège classique : oublier le terme moins sigma carré sur deux. Ici, le prix serait trop haut de plus d'un euro.
+À toi : écris le calcul en Python, directement dans la leçon.
+```
+
 ## La méthode en quatre étapes
 
 ::widget[MonteCarloSteps]

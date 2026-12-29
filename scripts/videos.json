@@ -1,0 +1,10 @@
+{
+  "monte-carlo": {
+    "filme": [
+      "src/scenes/monteCarlo.ts",
+      "src/scenes/monteCarloSettings.ts",
+      "src/components/scenes/MonteCarloScene.tsx"
+    ],
+    "empreinte": "8472592a23f9594f"
+  }
+}

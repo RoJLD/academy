@@ -131,6 +131,25 @@ test.describe("leçon Monte-Carlo", () => {
     expect(ailleurs).toEqual([]);
   });
 
+  test("la vidéo ne se charge qu'au clic, et son texte se lit", async ({ page }) => {
+    const demandes: string[] = [];
+    page.on("request", (r) => { if (r.url().endsWith(".mp4")) demandes.push(r.url()); });
+    await page.goto("/academy/quant/monte-carlo");
+    const video = page.locator("video");
+    await expect(video).toBeVisible();
+    expect(demandes).toEqual([]);
+    const affiche = await video.getAttribute("poster");
+    expect((await page.request.get(affiche!)).headers()["content-type"]).toBe("image/jpeg");
+    await page.getByText("Lire le texte de la vidéo").click();
+    await expect(page.getByText("Avec cent fois plus de tirages, la marge d'erreur est divisée par dix.")).toBeVisible();
+    // Chromium de Playwright ne lit pas le H.264 : on vérifie que lancer la lecture demande bien le fichier.
+    await video.evaluate((v: HTMLVideoElement) => { v.play().catch(() => {}); });
+    await expect.poll(() => demandes.length).toBeGreaterThan(0);
+    const film = await page.request.get(demandes[0]);
+    expect(film.headers()["content-type"]).toBe("video/mp4");
+    expect((await film.body()).length).toBeGreaterThan(1_000_000);
+  });
+
   test("Entrée garde l'indentation, Échap puis Tab sort de la zone", async ({ page }) => {
     await page.goto("/academy/quant/monte-carlo");
     const zone = page.getByRole("textbox", { name: "Ton code Python" });

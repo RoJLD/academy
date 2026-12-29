@@ -68,6 +68,10 @@ Dans une leçon en markdown, une ligne `::widget[Nom]` insère une démo ou un s
 Il tourne dans la page avec [Pyodide](https://pyodide.org), sans serveur, et seule la bibliothèque standard de Python
 est là. `npm test` joue chaque exercice : la solution doit passer tous les tests, le code de départ en rater au moins un.
 
+Une vidéo s'écrit en un bloc ` ```video nom ` : son titre sur la première ligne, puis le texte dit. Ses fichiers sont
+`public/videos/<nom>.mp4` et `<nom>.jpg`, l'image d'attente. `npm run videos` dit lesquelles sont à refaire parce que la
+démo filmée a changé (`scripts/videos.json`).
+
 Une démo peut aussi s'ouvrir en grand, avec son code : c'est un studio, une page sous `/studio/` dont les réglages
 sont dans l'adresse (`src/pages/MonteCarloStudioPage.tsx`).
 
