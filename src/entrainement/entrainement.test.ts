@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import { CATALOGUE, COURSES } from "../content/load";
+import python from "./banque/python.json";
+import sql from "./banque/sql.json";
+import { tirerCalcul } from "./calcul";
+import { graine } from "./hasard";
+import { ecrire, fraction, lire } from "./nombres";
+import { combinaisons, tirerProbabilite } from "./probabilites";
+import { ajouter, bilan, corriger, GARDEES } from "./seance";
+import { questionsDeCours, SERIES, suite, titres } from "./series";
+import type { Question, Reponse } from "./types";
+
+const tirer = (f: (h: () => number) => Question, combien = 3000) => {
+  const h = graine(7);
+  return Array.from({ length: combien }, () => f(h));
+};
+const nombre = (q: Question) => {
+  if (q.reponse.genre !== "nombre") throw new Error("nombre attendu");
+  return q.reponse;
+};
+const reponse = (type: string, issue: Reponse["issue"], ms = 1000): Reponse =>
+  ({ at: "2026-12-29T10:00:00.000Z", serie: "calcul", type, issue, ms, cible: 5000 });
+
+/** Le calcul posé dans l'énoncé, refait à part. */
+function refaire(enonce: string): number {
+  const s = enonce.replace(/ = \?|, à .*$| en nombre.*$/g, "").replace(/(\d) (?=\d)/g, "$1");
+  const [a, b] = (s.match(/\d+/g) ?? []).map(Number);
+  if (s.startsWith("√")) return Math.sqrt(a);
+  if (s.includes("²")) return a ** 2;
+  if (s.includes("% de")) return (a / 100) * b;
+  if (s.includes("+")) return a + b;
+  if (s.includes("−")) return a - b;
+  if (s.includes("×")) return a * b;
+  return a / b;
+}
+
+describe("lire et écrire un nombre", () => {
+  it.each([["1 200", 1200], ["1\u202f200", 1200], ["0,5", 0.5], [".5", 0.5], ["1/6", 1 / 6], ["12 %", 0.12], ["−3", -3], ["3.", 3]])(
+    "lit %s", (s, x) => expect(lire(s)).toBeCloseTo(x, 12));
+  it.each(["", "abc", "1/0", "1/2/3", "1e3", "/2", "--1", "%"])("refuse %j", (s) => expect(lire(s)).toBeNull());
+  it("écrit à la française et réduit les fractions", () => {
+    expect([ecrire(2496), ecrire(-0.5), ecrire(1234567.25), fraction(6, 36), fraction(6, 3)])
+      .toEqual(["2 496", "−0,5", "1 234 567,25", "1/6", "2"]);
+  });
+});
+
+describe("les questions tirées", () => {
+  it("le calcul posé donne bien la réponse attendue", () => {
+    const vus = new Set<string>();
+    for (const q of tirer(tirerCalcul)) {
+      vus.add(q.type);
+      expect(nombre(q).valeur, q.enonce).toBeCloseTo(refaire(q.enonce), 9);
+    }
+    expect(vus.size).toBe(7);
+  });
+
+  it("la réponse affichée est toujours acceptée, une autre non", () => {
+    for (const q of [...tirer(tirerCalcul), ...tirer(tirerProbabilite)]) {
+      const r = nombre(q);
+      for (const ecrite of r.texte.split("≈").filter((t) => t.trim())) expect(corriger(q, ecrite), `${q.enonce} ${ecrite}`).toBe("juste");
+      expect(corriger(q, String(r.valeur + 1)), q.enonce).toBe("faux");
+    }
+  });
+
+  it("les probabilités restent entre 0 et 1", () => {
+    for (const q of tirer(tirerProbabilite).filter((x) => x.enonce.includes("Probabilité"))) {
+      expect(nombre(q).valeur).toBeGreaterThan(0);
+      expect(nombre(q).valeur).toBeLessThan(1);
+    }
+  });
+
+  it("dés, pièces et urnes : les formules valent l'énumération", () => {
+    const vus = new Set<string>();
+    const des = [1, 2, 3, 4, 5, 6];
+    for (const q of tirer(tirerProbabilite)) {
+      const [a, b, c, d] = (q.enonce.match(/\d+/g) ?? []).map(Number);
+      let attendu: number | undefined;
+      if (q.type === "proba.des") attendu = des.flatMap((x) => des.map((y) => x + y)).filter((s) => s === a).length / 36;
+      if (q.type === "proba.esperance") attendu = des.filter((x) => x >= a).reduce((s, x) => s + x, 0) / 6;
+      if (q.type === "proba.binomiale") {
+        attendu = Array.from({ length: 2 ** a }, (_, m) => m.toString(2).replace(/0/g, "").length).filter((x) => x === b).length / 2 ** a;
+      }
+      if (q.type === "proba.sans-remise") {
+        const urne = Array.from({ length: a + b }, (_, i) => i < a);
+        const paires = urne.flatMap((x, i) => urne.flatMap((y, j) => (i === j ? [] : [x && y])));
+        attendu = paires.filter(Boolean).length / paires.length;
+      }
+      if (q.type === "proba.bayes") attendu = a / b / (a / b + c / d);
+      if (attendu === undefined) continue;
+      vus.add(q.type);
+      expect(nombre(q).valeur, q.enonce).toBeCloseTo(attendu, 12);
+    }
+    expect(vus.size).toBe(5);
+    expect(combinaisons(6, 3)).toBe(20);
+  });
+});
+
+describe("les séries", () => {
+  const cours = questionsDeCours(COURSES, CATALOGUE.competences);
+  const noms = titres(CATALOGUE.competences);
+
+  it("chaque fiche a quatre options différentes et une bonne réponse", () => {
+    for (const f of [...python, ...sql.questions]) {
+      expect(new Set(f.options).size, f.code).toBe(4);
+      expect(f.options[f.correct], f.code).toBeTruthy();
+    }
+  });
+
+  it("chaque question porte un libellé connu, une leçon et une compétence qui existent", () => {
+    for (const s of SERIES) {
+      const suivante = suite([s], graine(3), cours);
+      for (let i = 0; i < 200; i++) {
+        const q = suivante();
+        expect(q.serie).toBe(s);
+        expect(noms[q.type], q.type).toBe(q.titre);
+        if (q.competence) expect(CATALOGUE.competences.some((c) => c.id === q.competence), q.competence).toBe(true);
+        if (q.lecon) {
+          const [c, l] = q.lecon.split("/");
+          expect(COURSES.find((p) => p.manifest.id === c)?.manifest.lessons.some((x) => x.id === l), q.lecon).toBe(true);
+        }
+        if (q.reponse.genre === "choix") expect(corriger(q, q.reponse.correct)).toBe("juste");
+      }
+    }
+  });
+
+  it("une banque ne se répète pas avant d'avoir été vue en entier", () => {
+    const suivante = suite(["python"], graine(1), cours);
+    expect(new Set(python.map(() => suivante().code)).size).toBe(python.length);
+  });
+});
+
+describe("la séance", () => {
+  it("une saisie illisible n'est pas une faute", () => {
+    expect(corriger(tirer(tirerCalcul, 1)[0], "abc")).toBeNull();
+  });
+
+  it("le bilan met le plus fragile d'abord, une réponse juste mais lente comptant pour moitié", () => {
+    const b = bilan([reponse("sur", "juste"), reponse("lent", "juste", 9000), reponse("rate", "faux"), reponse("rate", "passee", 3000)]);
+    expect(b.map((l) => l.type)).toEqual(["rate", "lent", "sur"]);
+    expect(b[0]).toEqual({ type: "rate", total: 2, justes: 0, lentes: 0, mediane: 2000 });
+    expect(b[1].lentes).toBe(1);
+  });
+
+  it("l'historique reste borné et garde les plus récentes", () => {
+    const plein = Array.from({ length: GARDEES }, () => reponse("vieux", "juste"));
+    const apres = ajouter(plein, reponse("neuf", "faux"));
+    expect([apres.length, apres[GARDEES - 1].type]).toEqual([GARDEES, "neuf"]);
+  });
+});

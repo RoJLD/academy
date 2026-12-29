@@ -1,0 +1,18 @@
+{
+  "schema": "CREATE TABLE ordres (id INTEGER, client TEXT, montant INTEGER);\nINSERT INTO ordres VALUES (1, 'Ana', 10), (2, 'Ana', 30), (3, 'Bo', 20), (4, 'Cy', NULL);\nCREATE TABLE clients (nom TEXT, pays TEXT);\nINSERT INTO clients VALUES ('Ana', 'FR'), ('Bo', 'UK'), ('Di', 'FR');",
+  "tables": "ordres (id, client, montant)\n  1  Ana  10\n  2  Ana  30\n  3  Bo   20\n  4  Cy   NULL\n\nclients (nom, pays)\n  Ana  FR\n  Bo   UK\n  Di   FR",
+  "questions": [
+    { "type": "sql.null", "titre": "Valeurs NULL", "code": "SELECT COUNT(*) - COUNT(montant) FROM ordres;", "options": ["0", "4", "1", "NULL"], "correct": 2, "explication": "COUNT(*) compte les lignes, COUNT(montant) ignore les NULL : 4 − 3." },
+    { "type": "sql.null", "titre": "Valeurs NULL", "code": "SELECT COUNT(*) FROM ordres WHERE montant <> 10;", "options": ["2", "3", "1", "4"], "correct": 0, "explication": "NULL <> 10 n'est pas vrai mais inconnu : la ligne de Cy est écartée." },
+    { "type": "sql.null", "titre": "Valeurs NULL", "code": "SELECT AVG(montant) FROM ordres;", "options": ["15.0", "NULL", "60.0", "20.0"], "correct": 3, "explication": "AVG ignore les NULL : 60 / 3, et non 60 / 4." },
+    { "type": "sql.jointure", "titre": "Jointures", "code": "SELECT COUNT(*)\nFROM ordres o JOIN clients c ON c.nom = o.client;", "options": ["2", "3", "4", "12"], "correct": 1, "explication": "Deux ordres d'Ana et un de Bo ont un client ; Cy et Di n'ont pas de correspondance." },
+    { "type": "sql.jointure", "titre": "Jointures", "code": "SELECT COUNT(*)\nFROM clients c LEFT JOIN ordres o ON o.client = c.nom;", "options": ["3", "5", "4", "2"], "correct": 2, "explication": "Trois lignes appariées, plus Di gardée avec des NULL." },
+    { "type": "sql.jointure", "titre": "Jointures", "code": "SELECT c.nom\nFROM clients c LEFT JOIN ordres o ON o.client = c.nom\nWHERE o.id IS NULL;", "options": ["Cy", "Di", "Ana", "aucune ligne"], "correct": 1, "explication": "La façon classique de trouver les clients sans ordre." },
+    { "type": "sql.jointure", "titre": "Jointures", "code": "SELECT COUNT(*) FROM ordres, clients;", "options": ["7", "3", "4", "12"], "correct": 3, "explication": "Sans condition, chaque ordre est croisé avec chaque client : 4 × 3." },
+    { "type": "sql.groupe", "titre": "Regroupements", "code": "SELECT client FROM ordres\nGROUP BY client HAVING COUNT(*) > 1;", "options": ["Ana", "Bo", "Ana, Bo, Cy", "aucune ligne"], "correct": 0, "explication": "HAVING filtre les groupes, après le regroupement ; WHERE filtre les lignes, avant." },
+    { "type": "sql.groupe", "titre": "Regroupements", "code": "SELECT COUNT(DISTINCT client) FROM ordres;", "options": ["4", "2", "3", "1"], "correct": 2, "explication": "Ana, Bo et Cy : Ana n'est comptée qu'une fois." },
+    { "type": "sql.fenetre", "titre": "Fenêtres et sous-requêtes", "code": "SELECT SUM(montant) OVER (ORDER BY id)\nFROM ordres WHERE id <= 3 ORDER BY id;", "options": ["60, 60, 60", "10, 30, 20", "10, 40, 60", "60"], "correct": 2, "explication": "Avec ORDER BY, la fenêtre va du début à la ligne courante : un cumul." },
+    { "type": "sql.fenetre", "titre": "Fenêtres et sous-requêtes", "code": "SELECT RANK() OVER (ORDER BY m DESC)\nFROM (SELECT 5 AS m UNION ALL SELECT 5 UNION ALL SELECT 3) AS t;", "options": ["1, 2, 3", "1, 1, 2", "1, 1, 3", "2, 2, 3"], "correct": 2, "explication": "RANK saute les places après une égalité ; DENSE_RANK donnerait 1, 1, 2." },
+    { "type": "sql.fenetre", "titre": "Fenêtres et sous-requêtes", "code": "SELECT client FROM ordres\nWHERE montant = (SELECT MAX(montant) FROM ordres);", "options": ["Ana", "Bo", "Cy", "une erreur"], "correct": 0, "explication": "Le plus grand montant est 30, l'ordre 2 d'Ana ; MAX ignore NULL." }
+  ]
+}
