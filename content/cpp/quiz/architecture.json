@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Les quatre rôles d'un pricer ?",
+      "back": "Instrument, données de marché, modèle, moteur."
+    },
+    {
+      "level": "Recall",
+      "front": "Taux juste d'un swap qui commence aujourd'hui ?",
+      "back": "(1 − DF(n)) / annuité."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi la jambe variable vaut-elle 1 − DF(n) ?",
+      "back": "1 € placé au taux variable vaut 1 €. On en retire le remboursement final, qui vaut DF(n)."
+    },
+    {
+      "level": "Recall",
+      "front": "Que contient l'annuité ?",
+      "back": "La somme des facteurs d'actualisation aux dates de paiement, multipliés par la durée de chaque période."
+    },
+    {
+      "level": "Apply",
+      "front": "Pourquoi deux courbes de taux depuis 2008 ?",
+      "back": "Une pour projeter l'indice, une sans risque pour actualiser."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "DF(1) = 0,97, DF(2) = 0,94. Taux juste d'un swap annuel de 2 ans ?",
+      "options": [
+        "3,00 %",
+        "3,14 %",
+        "6,00 %",
+        "3,09 %"
+      ],
+      "correct": 1,
+      "concept": "taux juste",
+      "explanation": "(1 − 0,94) / (0,97 + 0,94) = 0,06 / 1,91 = 3,14 %.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Tu paies 2 % fixe et le taux juste est de 3 %. La valeur du swap pour toi est…",
+      "options": [
+        "Négative",
+        "Nulle",
+        "Positive",
+        "Impossible à dire"
+      ],
+      "correct": 2,
+      "concept": "signe",
+      "explanation": "Tu paies moins que le marché : le swap a de la valeur pour toi.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "On ajoute un moteur par arbre pour les caps. Que faut-il modifier dans une bonne architecture ?",
+      "options": [
+        "Rien d'existant : on ajoute une classe",
+        "La classe Cap",
+        "La courbe",
+        "Tous les instruments"
+      ],
+      "correct": 0,
+      "concept": "découpage",
+      "explanation": "Le contrat ne dépend pas de la méthode de calcul : le nouveau moteur s'ajoute à côté.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi un swap simple n'a-t-il pas besoin de modèle ?",
+      "options": [
+        "Il est trop court",
+        "Son taux fixe est connu",
+        "Les banques l'interdisent",
+        "Sa valeur se lit sur la courbe d'aujourd'hui"
+      ],
+      "correct": 3,
+      "concept": "modèle",
+      "explanation": "Ses flux se reproduisent avec des placements d'aujourd'hui : aucune hypothèse sur la volatilité n'entre.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}

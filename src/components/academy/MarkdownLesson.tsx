@@ -10,7 +10,8 @@ import { PythonExercise } from "./PythonExercise";
 const PROSE =
   "lesson-content text-slate-800 leading-relaxed [&_p]:mb-4 [&_a]:text-brand-700 [&_a]:underline " +
   "[&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 " +
-  "[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_code]:font-mono [&_code]:text-sm";
+  "[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_code]:font-mono [&_code]:text-sm " +
+  "[&_pre]:mb-4 [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-slate-700 [&_pre]:bg-slate-900 [&_pre]:p-3 [&_pre]:text-slate-100";
 
 /** Corps d'une leçon markdown. Sans HTML brut (pas de rehype-raw) ; react-markdown neutralise les
  *  liens javascript:. Les widgets du registre s'insèrent à leur ligne `::widget[Nom]`, les exercices

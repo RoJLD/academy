@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Que signifie = 0 après une méthode virtuelle ?",
+      "back": "Elle est à fournir par les classes dérivées. La classe devient abstraite."
+    },
+    {
+      "level": "Recall",
+      "front": "À quoi sert override ?",
+      "back": "Le compilateur vérifie qu'on remplace bien une méthode virtuelle existante."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi un destructeur virtuel ?",
+      "back": "Sans lui, détruire un objet dérivé par un pointeur vers sa base est un comportement indéfini."
+    },
+    {
+      "level": "Recall",
+      "front": "Qu'est-ce que la vtable ?",
+      "back": "La table des fonctions virtuelles d'une classe, que chaque objet désigne par un pointeur."
+    },
+    {
+      "level": "Apply",
+      "front": "Qu'est-ce que le slicing ?",
+      "back": "Copier un objet dérivé dans une variable de type base : seule la partie base est gardée."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Analyze",
+      "prompt": "Instrument n'a pas de destructeur virtuel. Que fait delete p, où p est un Instrument* vers un Swap ?",
+      "options": [
+        "Il détruit correctement le Swap",
+        "Il ne compile pas",
+        "Il ne fait rien",
+        "C'est un comportement indéfini"
+      ],
+      "correct": 3,
+      "concept": "destructeur virtuel",
+      "explanation": "Le langage ne prévoit rien pour ce cas. Souvent, la partie Swap n'est pas nettoyée.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Une méthode valeur() sans const peut-elle être appelée sur un const Swap& ?",
+      "options": [
+        "Non, le compilateur refuse",
+        "Oui, toujours",
+        "Oui, avec une alerte",
+        "Seulement si elle est virtuelle"
+      ],
+      "correct": 0,
+      "concept": "const",
+      "explanation": "Sans const, la méthode a le droit de modifier l'objet : la référence constante l'interdit.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Swap écrit double valeur(const Courbe&) override, mais la base déclare la méthode const. Que se passe-t-il ?",
+      "options": [
+        "La méthode de Swap est appelée",
+        "Celle de la base est appelée sans rien dire",
+        "La compilation échoue",
+        "Une exception est lancée"
+      ],
+      "correct": 2,
+      "concept": "override",
+      "explanation": "Les signatures diffèrent par const. Grâce à override, l'oubli devient une erreur de compilation.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Où éviter un appel virtuel, dans un Monte-Carlo ?",
+      "options": [
+        "Pour choisir le produit au départ",
+        "À chaque pas de chaque trajectoire",
+        "Pour lire la courbe une fois",
+        "Nulle part : il ne coûte rien"
+      ],
+      "correct": 1,
+      "concept": "coût du virtuel",
+      "explanation": "Répété des milliards de fois, il empêche surtout le compilateur de recopier la fonction sur place.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}

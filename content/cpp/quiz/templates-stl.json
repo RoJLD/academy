@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Quel conteneur par défaut ?",
+      "back": "std::vector : mémoire continue, rapide à parcourir."
+    },
+    {
+      "level": "Apply",
+      "front": "Que fait std::lower_bound sur une liste triée ?",
+      "back": "Il trouve en O(log n) le premier élément qui n'est pas avant la valeur cherchée."
+    },
+    {
+      "level": "Analyze",
+      "front": "Quand une référence vers un élément de vector devient-elle fausse ?",
+      "back": "Quand le vector déménage, par exemple après un push_back."
+    },
+    {
+      "level": "Recall",
+      "front": "map ou unordered_map ?",
+      "back": "map : triée, O(log n). unordered_map : sans ordre, O(1) en moyenne."
+    },
+    {
+      "level": "Analyze",
+      "front": "Template ou virtuel ?",
+      "back": "Template : choix à la compilation, rapide. Virtuel : choix à l'exécution, types mélangés dans une liste."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "std::accumulate(v.begin(), v.end(), 0) sur {0.5, 0.5, 0.5} rend…",
+      "options": [
+        "1,5",
+        "2",
+        "0",
+        "Une erreur de compilation"
+      ],
+      "correct": 2,
+      "concept": "accumulate",
+      "explanation": "La somme part de l'entier 0 : elle est tronquée à chaque pas. Il faut 0.0.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Quelle structure pour retrouver un prix par identifiant, sans besoin d'ordre ?",
+      "options": [
+        "unordered_map",
+        "vector trié à chaque ajout",
+        "list",
+        "map"
+      ],
+      "correct": 0,
+      "concept": "conteneurs",
+      "explanation": "La table de hachage répond en temps constant en moyenne.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "lower_bound rend v.end(). Qu'est-ce que cela veut dire ?",
+      "options": [
+        "La liste est vide, forcément",
+        "Tous les éléments sont avant la valeur cherchée",
+        "La valeur est le dernier élément",
+        "La liste n'est pas triée"
+      ],
+      "correct": 1,
+      "concept": "intervalles",
+      "explanation": "Aucun élément ne convient. end() est après le dernier : il ne faut pas le lire.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi un template peut-il être plus rapide qu'un appel virtuel ?",
+      "options": [
+        "Il utilise moins de mémoire",
+        "Il tourne sur plusieurs fils",
+        "Il évite la compilation",
+        "Le compilateur connaît la fonction et peut la recopier sur place"
+      ],
+      "correct": 3,
+      "concept": "templates",
+      "explanation": "Le type est connu à la compilation, donc l'appel peut disparaître.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}

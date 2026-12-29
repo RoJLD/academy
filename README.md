@@ -12,6 +12,7 @@ Le site : <https://robin-denis.com/academy/>
 | Mathématiques | Statistiques pour les entretiens, 4 leçons | français |
 | Mathématiques | Algèbre linéaire pour les entretiens, 3 leçons | français |
 | Mathématiques | Processus stochastiques pour les entretiens, 4 leçons | français |
+| Programmation | C++ pour quant développeur, 7 leçons | français |
 | Modèles statistiques | Modèles de Markov cachés, 16 leçons | anglais |
 
 La progression reste dans le navigateur : ni compte, ni envoi de données.
@@ -68,6 +69,10 @@ Dans une leçon en markdown, une ligne `::widget[Nom]` insère une démo ou un s
 Il tourne dans la page avec [Pyodide](https://pyodide.org), sans serveur, et seule la bibliothèque standard de Python
 est là. `npm test` joue chaque exercice : la solution doit passer tous les tests, le code de départ en rater au moins un.
 
+Un exercice de C++ se fait hors de la page, avec un vrai compilateur. Le code de départ et ses tests sont dans
+`public/exercices/<nom>/`, que le site sert tels quels ; une solution est dans `exercices/<nom>/`, et la leçon n'y mène
+pas. `npm test` compile les deux avec `g++` (ou `CXX`) quand il est là, et toujours sur la CI.
+
 Une vidéo s'écrit en un bloc ` ```video nom ` : son titre sur la première ligne, puis le texte dit. Ses fichiers sont
 `public/videos/<nom>.mp4` et `<nom>.jpg`, l'image d'attente. `npm run videos` dit lesquelles sont à refaire parce que la
 démo filmée a changé (`scripts/videos.json`).
@@ -119,7 +124,7 @@ le fichier de lacunes est personnel et reste hors de ce dépôt.
 ## English
 
 Interactive courses (lessons, flashcards, graded quizzes): quantitative finance in French and English, probability,
-mental arithmetic, statistics, linear algebra, stochastic processes and commodities in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
+mental arithmetic, statistics, linear algebra, stochastic processes, commodities and C++ for quant developers in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
 
 ## Licence
 

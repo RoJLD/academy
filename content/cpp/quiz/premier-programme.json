@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Comment passer un gros objet à une fonction qui le lit seulement ?",
+      "back": "Par référence constante : const T&."
+    },
+    {
+      "level": "Apply",
+      "front": "Que vaut 1 / 2 en C++ ?",
+      "back": "0 : les deux nombres sont entiers. Écris 1.0 / 2.0."
+    },
+    {
+      "level": "Recall",
+      "front": "Quelles options d'alerte garder toujours ?",
+      "back": "-Wall -Wextra."
+    },
+    {
+      "level": "Analyze",
+      "front": "« undefined reference » : quelle étape a échoué ?",
+      "back": "L'édition de liens : la fonction est annoncée, mais son code n'a pas été trouvé."
+    },
+    {
+      "level": "Apply",
+      "front": "Pourquoi ne pas écrire a == b avec deux double calculés ?",
+      "back": "Les arrondis diffèrent. On compare leur écart à une petite marge."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quelle signature convient pour calculer la moyenne d'une longue liste de prix ?",
+      "options": [
+        "double moyenne(std::vector<double> p)",
+        "double moyenne(std::vector<double>& p)",
+        "double moyenne(const std::vector<double>& p)",
+        "double moyenne(double p)"
+      ],
+      "correct": 2,
+      "concept": "passage",
+      "explanation": "Rien n'est copié, et la signature promet de ne rien modifier.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Apply",
+      "prompt": "int jours = 90; double t = jours / 360; Que vaut t ?",
+      "options": [
+        "0",
+        "0,25",
+        "4",
+        "Erreur de compilation"
+      ],
+      "correct": 0,
+      "concept": "division entière",
+      "explanation": "90 / 360 est une division d'entiers, donc 0. Il faut écrire jours / 360.0.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Recall",
+      "prompt": "À quoi sert #pragma once ?",
+      "options": [
+        "À accélérer le programme",
+        "À n'inclure un en-tête qu'une fois par fichier compilé",
+        "À lancer une fonction une seule fois",
+        "À interdire les copies"
+      ],
+      "correct": 1,
+      "concept": "en-têtes",
+      "explanation": "Sans cela, une classe incluse deux fois serait définie deux fois, et la compilation échouerait.",
+      "competence": "qf.prog.cpp"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "std::vector<double> v; Que vaut v.size() - 1 ?",
+      "options": [
+        "−1",
+        "0",
+        "Une erreur est lancée",
+        "Un très grand nombre"
+      ],
+      "correct": 3,
+      "concept": "entiers sans signe",
+      "explanation": "size() rend un entier sans signe : 0 − 1 repart du plus grand nombre possible.",
+      "competence": "qf.prog.cpp"
+    }
+  ]
+}
