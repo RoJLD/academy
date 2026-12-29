@@ -32,8 +32,9 @@ const SQL = sql.questions.map(poser("sql", "qf.prog.sql", "Que renvoie cette req
 
 const typeDeCours = (cours: string, competence?: string) => `cours.${competence ?? cours}`;
 
-export function questionsDeCours(packs: CoursePack[], competences: Competences): Tirage[] {
-  return packs.filter((p) => COURS.includes(p.manifest.id)).flatMap(({ manifest: m, quizzes }) =>
+/** Les questions des quiz : celles des cours de maths d'entretien ou, avec `tous`, de chaque cours. */
+export function questionsDeCours(packs: CoursePack[], competences: Competences, tous = false): Tirage[] {
+  return packs.filter((p) => tous || COURS.includes(p.manifest.id)).flatMap(({ manifest: m, quizzes }) =>
     m.lessons.filter((l) => l.status === "published").flatMap((l) =>
       (quizzes[l.id]?.questions ?? []).map((q): Tirage => (h) => ({
         serie: "cours", type: typeDeCours(m.id, q.competence),
@@ -44,8 +45,9 @@ export function questionsDeCours(packs: CoursePack[], competences: Competences):
 }
 
 /** Le libellé de chaque type, pour relire un historique. */
-export function titres(competences: Competences): Record<string, string> {
+export function titres(competences: Competences, packs: CoursePack[]): Record<string, string> {
   return Object.fromEntries([
+    ...packs.map(({ manifest: m }) => [typeDeCours(m.id), tx(m.title, "fr")]),
     ...[...CALCUL, ...PROBABILITES, ...python, ...sql.questions].map((x) => [x.type, x.titre]),
     ...competences.map((c) => [typeDeCours("", c.id), tx(c.title, "fr")]),
   ]);
@@ -70,4 +72,20 @@ export function suite(series: SerieId[], h: Hasard, cours: Tirage[]): () => Ques
     sql: paquet(h, SQL),
   };
   return () => sources[parmi(h, series)]();
+}
+
+/** Nombre de questions d'une séance surprise. */
+export const SURPRISES = 5;
+
+/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Chaque domaine a la même
+ *  chance, qu'il ait 4 questions ou 50, et ne revient qu'une fois tous les autres passés. */
+export function surprise(h: Hasard, cours: Tirage[]): () => Question {
+  const domaines = new Map<string, Tirage[]>([
+    ["calcul", [tirerCalcul]], ["probabilites", [tirerProbabilite]], ["python", PYTHON], ["sql", SQL],
+  ]);
+  for (const t of cours) {
+    const { type } = t(() => 0);
+    domaines.set(type, [...(domaines.get(type) ?? []), t]);
+  }
+  return paquet(h, [...domaines.values()].map((banque): Tirage => (x) => parmi(x, banque)(x)));
 }

@@ -61,6 +61,25 @@ test("les réponses s'enregistrent dans un fichier", async ({ page }) => {
   expect(fichier.reponses[0]).toMatchObject({ serie: "python", issue: "passee" });
 });
 
+test("cinq questions surprises, sans chrono, et un oubli montré après quelques jours", async ({ page }) => {
+  await page.evaluate(() => {
+    const r = { serie: "calcul", type: "calcul.carre", ms: 5000, cible: 12000 };
+    const reponses = [{ ...r, at: "2027-01-04T10:00:00.000Z", issue: "juste" }, { ...r, at: "2027-01-12T10:00:00.000Z", issue: "faux" }];
+    localStorage.setItem("academia-entrainement", JSON.stringify({ state: { reponses }, version: 1 }));
+  });
+  await page.reload();
+  await expect(page.getByText("Carrés : juste le 4 janvier, raté le 12 janvier")).toBeVisible();
+  await page.getByRole("button", { name: "Surprends-moi" }).click();
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`Question ${i} / 5`)).toBeVisible();
+    await expect(page.getByRole("timer")).toHaveCount(0);
+    await page.getByRole("button", { name: "Passer" }).click();
+  }
+  await expect(page.getByText("0 / 5 justes")).toBeVisible();
+  const gardees = await page.evaluate(() => JSON.parse(localStorage.getItem("academia-entrainement")!).state.reponses);
+  expect(gardees.slice(2).map((r: { surprise?: boolean }) => r.surprise)).toEqual([true, true, true, true, true]);
+});
+
 test.describe("sur un téléphone de 360 px", () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 

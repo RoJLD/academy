@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
-import { CATALOGUE } from "../../content/load";
+import { CATALOGUE, COURSES } from "../../content/load";
 import type { Lang } from "../../content/types";
 import { ecrire } from "../../entrainement/nombres";
-import { bilan, type Ligne } from "../../entrainement/seance";
+import { bilan, oublis, type Ligne } from "../../entrainement/seance";
 import { titres } from "../../entrainement/series";
 import { useEntrainement } from "../../store/entrainementStore";
 import { Code, type Faite } from "./Seance";
 import { bouton, discret, TEXTE } from "./textes";
 
-const NOMS_DES_TYPES = titres(CATALOGUE.competences);
+const NOMS_DES_TYPES = titres(CATALOGUE.competences, COURSES);
+const jour = (at: string, lang: Lang) => new Date(at).toLocaleDateString(lang, { day: "numeric", month: "long" });
 
 function Tableau({ lignes, lang }: { lignes: Ligne[]; lang: Lang }) {
   return (
@@ -74,6 +75,7 @@ export function Historique({ lang }: { lang: Lang }) {
   const reponses = useEntrainement((s) => s.reponses);
   const effacer = useEntrainement((s) => s.effacer);
   if (!reponses.length) return null;
+  const oublies = oublis(reponses);
   const exporter = () => {
     const texte = JSON.stringify({ format: "academy.reponses/v1", reponses }, null, 1);
     const url = URL.createObjectURL(new Blob([texte], { type: "application/json" }));
@@ -86,6 +88,19 @@ export function Historique({ lang }: { lang: Lang }) {
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
       <h3 className="text-lg font-semibold mb-2">{TEXTE.historique[lang]}</h3>
+      {oublies.length > 0 && (
+        <>
+          <h4 className="font-semibold mb-1">{TEXTE.oublis[lang]}</h4>
+          <ul className="text-sm mb-4 list-disc pl-5">
+            {oublies.map((o) => (
+              <li key={o.type}>
+                {NOMS_DES_TYPES[o.type] ?? o.type}{lang === "fr" ? " : " : ": "}
+                {TEXTE.juste[lang]} {jour(o.juste, lang)}, {TEXTE.rate[lang]} {jour(o.rate, lang)}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <Tableau lignes={bilan(reponses)} lang={lang} />
       <p className="text-sm text-slate-600 my-3">{TEXTE.prive[lang]}</p>
       <div className="flex flex-wrap gap-2">
