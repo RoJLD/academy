@@ -72,11 +72,17 @@ for (const viewport of TAILLES) {
       expect(await defauts(page)).toEqual([]);
     });
 
+    test("l'essai et l'avis tiennent dans l'écran", async ({ page }) => {
+      await page.goto("/academy/essai");
+      await expect(page.locator("main h2")).toBeVisible();
+      expect(await defauts(page)).toEqual([]);
+    });
+
     test("en texte plus grand, rien ne sort de l'écran", async ({ page }) => {
       test.setTimeout(120_000);
       await page.addInitScript(() => localStorage.setItem("academia-besoins", '{"state":{"coches":["texte-aere"]},"version":1}'));
       const lecons = COURS.flatMap((c) => [c.id, ...c.lessons.filter((l) => l.status === "published").map((l) => `${c.id}/${l.id}`)]);
-      for (const adresse of ["", "besoins", "entrainement", ...STUDIOS.map((s) => `studio/${s}`), ...lecons]) {
+      for (const adresse of ["", "besoins", "essai", "entrainement", ...STUDIOS.map((s) => `studio/${s}`), ...lecons]) {
         await page.goto(`/academy/${adresse}`);
         await expect(page.locator("main :is(h1, h2)").first()).toBeVisible();
         await expect(page.locator("html")).toHaveClass(/aere/);

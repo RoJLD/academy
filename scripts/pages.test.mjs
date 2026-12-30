@@ -9,7 +9,7 @@ const liste = pages(fileURLToPath(new URL("../content/", import.meta.url)));
 describe("une page par adresse", () => {
   it("couvre l'accueil, les cours et les leçons, chacun avec un titre et un résumé", () => {
     const chemins = liste.map((p) => p.chemin);
-    for (const c of ["", "entrainement", "besoins", "studio/monte-carlo", "quant", "quant/bs-pricing", "hmm/lesson-1-what-is-an-hmm"]) expect(chemins).toContain(c);
+    for (const c of ["", "entrainement", "besoins", "essai", "studio/monte-carlo", "quant", "quant/bs-pricing", "hmm/lesson-1-what-is-an-hmm"]) expect(chemins).toContain(c);
     expect(new Set(chemins).size).toBe(chemins.length);
     for (const p of liste) {
       expect(p.titre.replace(" · Academy", "").length, p.chemin).toBeGreaterThan(2);
