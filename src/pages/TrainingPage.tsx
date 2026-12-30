@@ -3,13 +3,15 @@ import { Correction, Historique } from "../components/entrainement/Bilan";
 import { Fraicheur } from "../components/entrainement/Fraicheur";
 import { Grades, Verdict } from "../components/entrainement/Grades";
 import { Seance, type Faite } from "../components/entrainement/Seance";
+import { Travail } from "../components/entrainement/Travail";
 import { bouton, NOMS, TEXTE } from "../components/entrainement/textes";
 import { CATALOGUE, COURSES } from "../content/load";
 import { memoires, poids } from "../entrainement/fraicheur";
 import { preparer, QUESTIONS } from "../entrainement/grades";
 import { graine } from "../entrainement/hasard";
 import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
-import type { Epreuve, ExpertiseId, Palier, Question, SerieId } from "../entrainement/types";
+import type { Programme } from "../entrainement/methode";
+import type { Epreuve, ExpertiseId, Methode, Palier, Question, SerieId } from "../entrainement/types";
 import { useTitre } from "../hooks/useTitre";
 import { useEntrainement } from "../store/entrainementStore";
 import { useLang } from "../store/langStore";
@@ -19,7 +21,7 @@ const DUREES = [2, 5, 10];
 const auHasard = () => graine(Math.floor(Math.random() * 2 ** 32));
 
 type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[]; epreuve?: Epreuve }
-  | { nom: "test"; fin: number; suivante: () => Question; total?: number; surprise?: true; epreuve?: { expertise: ExpertiseId; palier: Palier } };
+  | { nom: "test"; fin: number; suivante: () => Question; total?: number; surprise?: true; methode?: Methode; exemple?: Question; epreuve?: { expertise: ExpertiseId; palier: Palier } };
 
 export default function TrainingPage() {
   const lang = useLang((s) => s.lang);
@@ -51,6 +53,10 @@ export default function TrainingPage() {
     suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true),
                        poids(memoires(useEntrainement.getState().reponses), Date.now())),
   });
+  const travailler = (methode: Methode, { exemple, questions }: Programme) => {
+    let i = 0;
+    setEtape({ nom: "test", fin: Infinity, total: questions.length, methode, exemple, suivante: () => questions[i++ % questions.length] });
+  };
   const passer = (expertise: ExpertiseId, palier: Palier) => {
     const p = preparer(expertise, palier, auHasard());
     let i = 0;
@@ -91,12 +97,14 @@ export default function TrainingPage() {
             <button type="button" className={bouton} onClick={surprendre}>{TEXTE.surprendre[lang]}</button>
           </section>
           <Fraicheur lang={lang} />
+          <Travail lang={lang} travailler={travailler} />
           <Grades lang={lang} passer={passer} />
           <Historique lang={lang} />
         </>
       )}
       {etape.nom === "test" && (
-        <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} total={etape.total} surprise={etape.surprise} />
+        <Seance fin={etape.fin} suivante={etape.suivante} lang={lang} finir={finir} total={etape.total} surprise={etape.surprise}
+                methode={etape.methode} exemple={etape.exemple} />
       )}
       {etape.nom === "bilan" && (
         <>

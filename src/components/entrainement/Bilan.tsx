@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { CATALOGUE, COURSES } from "../../content/load";
 import type { Lang } from "../../content/types";
 import { ecrire } from "../../entrainement/nombres";
@@ -6,7 +5,7 @@ import { bilan, oublis, type Ligne } from "../../entrainement/seance";
 import { titres } from "../../entrainement/series";
 import { useEntrainement } from "../../store/entrainementStore";
 import { telecharger } from "../../telecharger";
-import { Code, type Faite } from "./Seance";
+import { Code, Solution, type Faite } from "./Seance";
 import { bouton, discret, TEXTE } from "./textes";
 
 const NOMS_DES_TYPES = titres(CATALOGUE.competences, COURSES);
@@ -58,9 +57,7 @@ export function Correction({ faites, lang, encore }: { faites: Faite[]; lang: La
                 <p className="font-medium mb-2">{q.enonce}</p>
                 {q.code && <Code texte={q.code} />}
                 <p>{TEXTE.taReponse[lang]}{issue === "passee" ? TEXTE.passee[lang] : donnee}</p>
-                <p>{TEXTE.bonne[lang]}<strong>{q.reponse.genre === "choix" ? q.reponse.options[q.reponse.correct] : q.reponse.texte}</strong></p>
-                <p className="text-sm text-slate-600 mt-1">{q.explication}</p>
-                {q.lecon && <Link to={`/${q.lecon}`} className="text-sm text-brand-700 dark:text-indigo-300 underline">{TEXTE.lecon[lang]}</Link>}
+                <Solution question={q} lang={lang} />
               </li>
             ))}
           </ul>

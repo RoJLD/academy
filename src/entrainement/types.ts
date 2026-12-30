@@ -62,4 +62,9 @@ export interface Reponse {
   cible: number;
   /** Question tirée au hasard dans tous les domaines, sans l'avoir choisie : elle dit ce qui reste. */
   surprise?: true;
+  /** Séance sur une notion : la méthode suivie. */
+  methode?: Methode;
 }
+
+/** Un exemple corrigé puis des questions, des questions seules, ou des questions mêlées à d'autres notions. */
+export type Methode = "exemple" | "questions" | "melange";

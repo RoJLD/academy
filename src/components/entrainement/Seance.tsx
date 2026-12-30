@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import type { Lang } from "../../content/types";
 import { corriger } from "../../entrainement/seance";
-import type { Issue, Question, Reponse } from "../../entrainement/types";
+import type { Issue, Methode, Question, Reponse } from "../../entrainement/types";
 import { useEntrainement } from "../../store/entrainementStore";
 import { bouton, discret, TEXTE } from "./textes";
 
@@ -17,18 +18,32 @@ export const Code = ({ texte }: { texte: string }) => (
   <pre className="text-sm bg-slate-100 text-slate-800 rounded p-3 mb-3 overflow-x-auto"><code>{texte}</code></pre>
 );
 
+/** La bonne réponse, pourquoi, et la leçon. */
+export const Solution = ({ question: q, lang }: { question: Question; lang: Lang }) => (
+  <>
+    <p>{TEXTE.bonne[lang]}<strong>{q.reponse.genre === "choix" ? q.reponse.options[q.reponse.correct] : q.reponse.texte}</strong></p>
+    <p className="text-sm text-slate-600 mt-1">{q.explication}</p>
+    {q.lecon && <Link to={`/${q.lecon}`} className="text-sm text-brand-700 dark:text-indigo-300 underline">{TEXTE.lecon[lang]}</Link>}
+  </>
+);
+
 /** Le test : une question à la fois jusqu'à l'heure `fin`. Rien n'est corrigé avant la fin.
+ *  Avec `methode`, chaque réponse est corrigée aussitôt, après l'`exemple` s'il y en a un.
  *  Avec `total`, la séance s'arrête après ce nombre de questions. Une `fin` infinie ne montre pas de temps. */
-export function Seance({ fin, suivante, lang, finir, total, surprise }: {
+export function Seance({ fin, suivante, lang, finir, total, surprise, methode, exemple }: {
   fin: number; suivante: () => Question; lang: Lang; finir: (f: Faite[]) => void; total?: number; surprise?: true;
+  methode?: Methode; exemple?: Question;
 }) {
   const [question, setQuestion] = useState(suivante);
   const [saisie, setSaisie] = useState("");
   const [illisible, setIllisible] = useState(false);
   const [reste, setReste] = useState(fin - Date.now());
+  const [montre, setMontre] = useState(exemple);
+  const [corrigee, setCorrigee] = useState<Faite | null>(null);
   const debut = useRef(Date.now());
   const faites = useRef<Faite[]>([]);
   const champ = useRef<HTMLInputElement>(null);
+  const suite = useRef<HTMLButtonElement>(null);
   const noter = useEntrainement((s) => s.noter);
 
   // La question en cours quand le temps s'arrête n'est pas comptée.
@@ -39,23 +54,30 @@ export function Seance({ fin, suivante, lang, finir, total, surprise }: {
     }, 200);
     return () => window.clearInterval(t);
   }, [fin, finir]);
-  useEffect(() => { champ.current?.focus(); }, [question]);
+  useEffect(() => { champ.current?.focus(); }, [question, montre]);
+  useEffect(() => { suite.current?.focus(); }, [corrigee, montre]);
 
+  const avancer = () => {
+    if (faites.current.length === total) return finir(faites.current);
+    debut.current = Date.now();
+    setSaisie("");
+    setIllisible(false);
+    setCorrigee(null);
+    setQuestion(suivante());
+  };
   const repondre = (donnee: string, issue: Issue) => {
     const maintenant = Date.now();
     if (maintenant >= fin) return finir(faites.current);
     const { serie, type, competence, cible } = question;
     const reponse: Reponse = {
       at: new Date(maintenant).toISOString(), serie, type, competence, issue, ms: maintenant - debut.current, cible: cible * 1000,
-      ...(surprise ? { surprise } : {}),
+      ...(surprise ? { surprise } : {}), ...(methode ? { methode } : {}),
     };
     noter(reponse);
-    faites.current = [...faites.current, { question, donnee, issue, reponse }];
-    if (faites.current.length === total) return finir(faites.current);
-    debut.current = maintenant;
-    setSaisie("");
-    setIllisible(false);
-    setQuestion(suivante());
+    const faite = { question, donnee, issue, reponse };
+    faites.current = [...faites.current, faite];
+    if (methode) setCorrigee(faite);
+    else avancer();
   };
   const envoyer = (e: FormEvent) => {
     e.preventDefault();
@@ -64,17 +86,38 @@ export function Seance({ fin, suivante, lang, finir, total, surprise }: {
     else repondre(saisie.trim(), issue);
   };
 
+  if (montre) {
+    return (
+      <div className="border border-slate-200 rounded-md p-4 bg-white my-4">
+        <h3 className="font-semibold mb-2">{TEXTE.exemple[lang]}</h3>
+        <p className="text-lg mb-3">{montre.enonce}</p>
+        {montre.code && <Code texte={montre.code} />}
+        <Solution question={montre} lang={lang} />
+        <button ref={suite} type="button" className={`${bouton} block mt-4`} onClick={() => { debut.current = Date.now(); setMontre(undefined); }}>
+          {TEXTE.aMoi[lang]}
+        </button>
+      </div>
+    );
+  }
+
   const r = question.reponse;
   return (
     <div>
       <div className="flex justify-between text-sm text-slate-600 my-4">
-        <span>{TEXTE.question[lang]} {faites.current.length + 1}{total && ` / ${total}`}</span>
+        <span>{TEXTE.question[lang]} {faites.current.length + (corrigee ? 0 : 1)}{total && ` / ${total}`}</span>
         {Number.isFinite(fin) && <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>}
       </div>
       <div className="border border-slate-200 rounded-md p-4 bg-white">
         <p className="text-lg mb-3" aria-live="polite">{question.enonce}</p>
         {question.code && <Code texte={question.code} />}
-        {r.genre === "nombre" ? (
+        {corrigee ? (
+          <div role="status">
+            <p className="font-semibold">{(corrigee.issue === "juste" ? TEXTE.cestJuste : TEXTE.pasEncore)[lang]}</p>
+            {corrigee.issue !== "juste" && <p>{TEXTE.taReponse[lang]}{corrigee.issue === "passee" ? TEXTE.passee[lang] : corrigee.donnee}</p>}
+            <Solution question={question} lang={lang} />
+            <button ref={suite} type="button" className={`${bouton} block mt-4`} onClick={avancer}>{TEXTE.suivante[lang]}</button>
+          </div>
+        ) : r.genre === "nombre" ? (
           <form onSubmit={envoyer} className="flex flex-wrap items-center gap-2">
             <input ref={champ} value={saisie} onChange={(e) => { setSaisie(e.target.value); setIllisible(false); }}
                    aria-label={TEXTE.reponse[lang]} aria-invalid={illisible} autoComplete="off"
@@ -96,7 +139,7 @@ export function Seance({ fin, suivante, lang, finir, total, surprise }: {
         )}
       </div>
       <div className="flex justify-between mt-4">
-        <button type="button" className={discret} onClick={() => repondre("", "passee")}>{TEXTE.passer[lang]}</button>
+        {corrigee ? <span /> : <button type="button" className={discret} onClick={() => repondre("", "passee")}>{TEXTE.passer[lang]}</button>}
         <button type="button" className={discret} onClick={() => finir(faites.current)}>{TEXTE.arreter[lang]}</button>
       </div>
     </div>
