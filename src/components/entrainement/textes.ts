@@ -1,4 +1,5 @@
 import type { Lang } from "../../content/types";
+import type { Etat } from "../../entrainement/fraicheur";
 import type { Palier, SerieId } from "../../entrainement/types";
 
 /** Libellés de l'entraîneur. Les questions, elles, sont en français. */
@@ -50,6 +51,17 @@ export const TEXTE = {
   exporter: { fr: "Enregistrer mes réponses", en: "Save my answers" },
   effacer: { fr: "Effacer mes réponses", en: "Erase my answers" },
   confirmer: { fr: "Effacer toutes tes réponses et tes grades ? C'est définitif.", en: "Erase all your answers and your grades? This cannot be undone." },
+  fraicheur: { fr: "Ce qui te reste aujourd'hui", en: "What you still know today" },
+  fraicheurIntro: {
+    fr: "La fraîcheur estime ta chance de répondre juste maintenant. Elle baisse avec le temps et remonte quand tu révises. C'est une estimation.",
+    en: "Freshness estimates your chance of answering right now. It drops over time and comes back when you revise. It is an estimate.",
+  },
+  rienMesure: { fr: "Rien n'est encore mesuré. « Surprends-moi » donne un premier état.", en: "Nothing is measured yet. \"Surprise me\" gives a first picture." },
+  domaine: { fr: "Domaine", en: "Field" },
+  fraicheurMot: { fr: "Fraîcheur", en: "Freshness" },
+  mesurees: { fr: "Notions mesurées", en: "Notions measured" },
+  aMesurer: { fr: "À mesurer : ", en: "Not measured yet: " },
+  aRafraichir: { fr: "À rafraîchir d'abord", en: "Refresh first" },
   grades: { fr: "Tes grades", en: "Your grades" },
   gradesIntro: {
     fr: "Une épreuve : vingt questions, seize justes, dans le temps donné. Réussis-la deux jours différents, et le grade est acquis pour de bon.",
@@ -68,6 +80,12 @@ export const TEXTE = {
   acquis: { fr: "Ce grade est acquis pour de bon.", en: "This grade is yours for good." },
   revenir: { fr: "Réussis-la encore un autre jour, et le grade est acquis.", en: "Pass it again on another day and the grade is yours." },
 } satisfies Record<string, Record<Lang, string>>;
+
+export const ETATS: Record<Etat, Record<Lang, string>> = {
+  fraiche: { fr: "fraîche", en: "fresh" },
+  tiede: { fr: "tiède", en: "fading" },
+  rafraichir: { fr: "à rafraîchir", en: "to refresh" },
+};
 
 export const GRADES: Record<Palier, Record<Lang, string>> = {
   1: { fr: "Apprenti", en: "Apprentice" },

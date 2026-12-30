@@ -2,10 +2,10 @@ import { tx } from "../content/text";
 import type { CoursePack, Txt } from "../content/types";
 import python from "./banque/python.json";
 import sql from "./banque/sql.json";
-import { MODELES as CALCUL, tirerCalcul } from "./calcul";
+import { MODELES as CALCUL, questionCalcul, tirerCalcul } from "./calcul";
 import { CALCUL_CONFIRME, CALCUL_SENIOR, PROBA_CONFIRME, PROBA_SENIOR } from "./difficiles";
-import { melanger, parmi, type Hasard } from "./hasard";
-import { MODELES as PROBABILITES, tirerProbabilite } from "./probabilites";
+import { melanger, parmi, pese, type Hasard } from "./hasard";
+import { MODELES as PROBABILITES, questionProba, tirerProbabilite } from "./probabilites";
 import type { Question, SerieId } from "./types";
 
 export type Tirage = (h: Hasard) => Question;
@@ -78,15 +78,54 @@ export function suite(series: SerieId[], h: Hasard, cours: Tirage[]): () => Ques
 /** Nombre de questions d'une séance surprise. */
 export const SURPRISES = 5;
 
-/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Chaque domaine a la même
- *  chance, qu'il ait 4 questions ou 50, et ne revient qu'une fois tous les autres passés. */
-export function surprise(h: Hasard, cours: Tirage[]): () => Question {
-  const domaines = new Map<string, Tirage[]>([
-    ["calcul", [tirerCalcul]], ["probabilites", [tirerProbabilite]], ["python", PYTHON], ["sql", SQL],
+/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Un domaine ne revient qu'une
+ *  fois tous les autres passés, qu'il ait 4 questions ou 50. `poids` fait venir plus tôt les types qui en ont le plus. */
+export function surprise(h: Hasard, cours: Tirage[], poids: (type: string) => number = () => 1): () => Question {
+  type Source = { type: string; tirer: Tirage };
+  const parDomaine = new Map<string, Source[]>([
+    ["calcul", CALCUL.map((m) => ({ type: m.type, tirer: (x) => questionCalcul(m, x) }))],
+    ["probabilites", PROBABILITES.map((m) => ({ type: m.type, tirer: (x) => questionProba(m, x) }))],
   ]);
-  for (const t of cours) {
-    const { type } = t(() => 0);
-    domaines.set(type, [...(domaines.get(type) ?? []), t]);
+  for (const tirer of [...PYTHON, ...SQL, ...cours]) {
+    const { serie, type } = tirer(() => 0), id = serie === "cours" ? type : serie;
+    parDomaine.set(id, [...(parDomaine.get(id) ?? []), { type, tirer }]);
   }
-  return paquet(h, [...domaines.values()].map((banque): Tirage => (x) => parmi(x, banque)(x)));
+  const moyenne = (l: Source[]) => l.reduce((s, x) => s + poids(x.type), 0) / l.length;
+  let reste: Source[][] = [];
+  return () => {
+    if (!reste.length) reste = [...parDomaine.values()];
+    const domaine = pese(h, reste, moyenne);
+    reste = reste.filter((d) => d !== domaine);
+    return pese(h, domaine, (x) => poids(x.type)).tirer(h);
+  };
+}
+
+/** Une notion suivie : un type de question, son domaine, et la leçon à revoir s'il y en a une. */
+export interface Notion {
+  type: string;
+  titre: string;
+  /** « calcul », « python »…, ou l'identifiant du cours. */
+  domaine: string;
+  lecon?: string;
+  /** Posée seulement dans les épreuves des grades. */
+  epreuve?: true;
+}
+
+/** Les cours qui parlent du même sujet qu'une série de questions tirées au hasard. */
+const MEME_SUJET: Record<string, string> = { "calcul-mental": "calcul" };
+
+/** Toutes les notions que l'entraîneur sait mesurer, chacune une fois. */
+export function notions(packs: CoursePack[], competences: Competences): Notion[] {
+  const tirees = (domaine: string, cours: string, l: { type: string; titre: string; lecon: string }[], epreuve?: true): Notion[] =>
+    l.map((m) => ({ type: m.type, titre: m.titre, domaine, lecon: `${cours}/${m.lecon}`, ...(epreuve ? { epreuve } : {}) }));
+  const posees = [...PYTHON, ...SQL, ...questionsDeCours(packs, competences, true)].map((t): Notion => {
+    const { type, titre, serie, lecon } = t(() => 0), cours = lecon?.split("/")[0] ?? "";
+    return { type, titre, domaine: serie === "cours" ? MEME_SUJET[cours] ?? cours : serie, lecon };
+  });
+  const toutes = [
+    ...tirees("calcul", "calcul-mental", CALCUL), ...tirees("calcul", "calcul-mental", [...CALCUL_CONFIRME, ...CALCUL_SENIOR], true),
+    ...tirees("probabilites", "probabilites", PROBABILITES), ...tirees("probabilites", "probabilites", [...PROBA_CONFIRME, ...PROBA_SENIOR], true),
+    ...posees,
+  ];
+  return [...new Map([...toutes].reverse().map((n) => [n.type, n])).values()].reverse();
 }

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Correction, Historique } from "../components/entrainement/Bilan";
+import { Fraicheur } from "../components/entrainement/Fraicheur";
 import { Grades, Verdict } from "../components/entrainement/Grades";
 import { Seance, type Faite } from "../components/entrainement/Seance";
 import { bouton, NOMS, TEXTE } from "../components/entrainement/textes";
 import { CATALOGUE, COURSES } from "../content/load";
+import { memoires, poids } from "../entrainement/fraicheur";
 import { preparer, QUESTIONS } from "../entrainement/grades";
 import { graine } from "../entrainement/hasard";
 import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
@@ -44,7 +46,8 @@ export default function TrainingPage() {
   });
   const surprendre = () => setEtape({
     nom: "test", fin: Infinity, total: SURPRISES, surprise: true,
-    suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true)),
+    suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true),
+                       poids(memoires(useEntrainement.getState().reponses), Date.now())),
   });
   const passer = (expertise: ExpertiseId, palier: Palier) => {
     const p = preparer(expertise, palier, auHasard());
@@ -85,6 +88,7 @@ export default function TrainingPage() {
             <p className="text-slate-600 mb-4">{TEXTE.surpriseIntro[lang]}</p>
             <button type="button" className={bouton} onClick={surprendre}>{TEXTE.surprendre[lang]}</button>
           </section>
+          <Fraicheur lang={lang} />
           <Grades lang={lang} passer={passer} />
           <Historique lang={lang} />
         </>

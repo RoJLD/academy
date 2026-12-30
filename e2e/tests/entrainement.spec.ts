@@ -85,6 +85,24 @@ test("cinq questions surprises, sans chrono, et un oubli montré après quelques
   expect(gardees.slice(2).map((r: { surprise?: boolean }) => r.surprise)).toEqual([true, true, true, true, true]);
 });
 
+test("la fraîcheur part de rien, baisse avec le temps et propose quoi rafraîchir", async ({ page }) => {
+  await expect(page.getByText("Rien n'est encore mesuré.", { exact: false })).toBeVisible();
+  await page.evaluate(() => {
+    const r = { serie: "calcul", issue: "juste", ms: 5000, cible: 12000 };
+    const ilYa = (jours: number) => new Date(Date.now() - jours * 86_400_000).toISOString();
+    const reponses = [{ ...r, type: "calcul.carre", at: ilYa(30) }, { ...r, serie: "python", type: "python.liste", at: ilYa(0) }];
+    localStorage.setItem("academia-entrainement", JSON.stringify({ state: { reponses, epreuves: [] }, version: 1 }));
+  });
+  await page.reload();
+  // Réussie une fois, il y a 30 jours : 1 / (1 + 30 / 18) = 37,5 %.
+  await expect(page.getByRole("row", { name: /^Calcul mental 3[78]\s%, à rafraîchir 1\/8$/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /^Python 100\s%, fraîche 1\/5$/ })).toBeVisible();
+  await expect(page.getByText(/À mesurer : .*Finance quantitative/)).toBeVisible();
+  await expect(page.getByText(/Calcul mental · pas encore de grade · fraîcheur 3[78]\s%/)).toBeVisible();
+  await page.getByRole("listitem").filter({ hasText: "Carrés" }).getByRole("link", { name: "Revoir la leçon" }).click();
+  await expect(page).toHaveURL(/\/academy\/calcul-mental\/produits-et-carres$/);
+});
+
 test("un grade acquis reste après une épreuve manquée", async ({ page }) => {
   await page.evaluate(() => {
     const e = { expertise: "calcul", palier: 2, justes: 17, total: 20 };
