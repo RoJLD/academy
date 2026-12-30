@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { blackScholesCall, simulate, STEPS } from "../../scenes/monteCarlo";
 import { COUNTS, DEFAULTS, RANGES, writeSettings, type Settings } from "../../scenes/monteCarloSettings";
 import { useLang } from "../../store/langStore";
+import { Figure, format, Slider } from "./parts";
 
 const S0 = 100;
 /** Échelles fixes : l'éventail s'élargit à l'écran quand la volatilité ou la durée monte. */
@@ -49,12 +50,7 @@ export function MonteCarloPanel({ settings, set, studio = false }: {
     () => simulate({ s0: S0, k: K, r: r / 100, sigma: sigma / 100, t: months / 12, n, seed }),
     [sigma, months, n, K, r, seed],
   );
-  const percent = (v: number) => (lang === "fr" ? `${v} %` : `${v}%`);
-  const locale = lang === "fr" ? "fr-FR" : "en-GB";
-  const num = (x: number, d = 2) => x.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
-  const years = (m: number) => (m % 12 === 0
-    ? `${m / 12} ${lang === "fr" ? (m > 12 ? "ans" : "an") : (m > 12 ? "years" : "year")}`
-    : `${m} ${lang === "fr" ? "mois" : "months"}`);
+  const { count, num, percent, years } = format(lang);
 
   const x = (j: number) => (j / STEPS) * (params.t / MAX_T) * W;
   const y = (s: number) => H - (s / MAX_S) * H;
@@ -93,7 +89,7 @@ export function MonteCarloPanel({ settings, set, studio = false }: {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <Slider label={TEXT.sigma[lang]} value={percent(sigma)} range={RANGES.sigma} at={sigma} set={(v) => set({ ...settings, sigma: v })} />
         <Slider label={TEXT.t[lang]} value={years(months)} range={RANGES.months} at={months} set={(v) => set({ ...settings, months: v })} />
-        <Slider label={TEXT.n[lang]} value={n.toLocaleString(locale)} range={{ name: "trajectoires", min: 0, max: COUNTS.length - 1, step: 1 }}
+        <Slider label={TEXT.n[lang]} value={count(n)} range={{ name: "trajectoires", min: 0, max: COUNTS.length - 1, step: 1 }}
                 at={COUNTS.indexOf(n)} set={(v) => set({ ...settings, n: COUNTS[v] })} />
         {studio && (
           <>
@@ -122,26 +118,5 @@ export function MonteCarloPanel({ settings, set, studio = false }: {
       </div>
       <p className="!mb-0 mt-3 text-xs text-slate-600">{TEXT.note[lang]}</p>
     </figure>
-  );
-}
-
-function Slider({ label, value, range: { name, min, max, step }, at, set }: {
-  label: string; value: string; range: { name: string; min: number; max: number; step: number }; at: number; set: (v: number) => void;
-}) {
-  return (
-    <label className="block text-sm text-slate-700">
-      <span className="flex justify-between gap-2"><span>{label}</span><span className="font-medium tabular-nums">{value}</span></span>
-      <input type="range" name={name} min={min} max={max} step={step} value={at} aria-valuetext={value} onChange={(e) => set(Number(e.target.value))}
-             className="mt-1 h-8 w-full accent-brand-600" />
-    </label>
-  );
-}
-
-function Figure({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-xs text-slate-600">{label}</dt>
-      <dd className="text-lg font-semibold tabular-nums text-slate-900">{value}</dd>
-    </div>
   );
 }

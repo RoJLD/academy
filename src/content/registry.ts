@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { BlackScholesScene } from "../components/scenes/BlackScholesScene";
 import { MonteCarloScene } from "../components/scenes/MonteCarloScene";
 import { MonteCarloSteps } from "../components/scenes/MonteCarloSteps";
 import { Lesson1WhatIsAnHmm } from "../lessons/hmm/lesson-1-what-is-an-hmm";
@@ -41,6 +42,7 @@ export const COMPONENT_LESSONS: Record<string, ComponentType> = {
 /** Visualisations insérables dans une leçon markdown par `::widget[Nom]`. Un widget se rend sans
  *  prop requise, et suit la langue de la page. */
 export const WIDGETS: Record<string, ComponentType> = {
+  BlackScholesScene,
   MonteCarloScene,
   MonteCarloSteps,
 };
