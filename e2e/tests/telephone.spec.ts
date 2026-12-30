@@ -81,6 +81,8 @@ for (const viewport of TAILLES) {
         for (const l of c.lessons.filter((x) => x.status === "published")) {
           await page.goto(`/academy/${c.id}/${l.id}`);
           await expect(page.locator("main h1")).toBeInViewport();
+          // Sans cette attente, une leçon chargée à part serait mesurée vide.
+          await expect(page.getByText("Chargement de la leçon…")).toHaveCount(0);
           expect.soft(await defauts(page), `${c.id}/${l.id}`).toEqual([]);
           const quiz = page.getByRole("button", { name: /^Quiz \(/ });
           if (await quiz.count()) {
