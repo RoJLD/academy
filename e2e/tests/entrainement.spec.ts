@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const SERIES = ["Calcul mental", "Probabilités", "Maths d'entretien (quiz des cours)", "Python", "SQL"];
+const SERIES = ["Calcul mental", "Probabilités", "Maths d'entretien (quiz des cours)", "Python", "SQL", "C++", "Produits de taux", "Valorisation d'options", "Mesure du risque"];
 
 /** Ne garde que la série nommée, puis commence. */
 async function commencer(page: Page, serie: string) {
@@ -112,7 +112,8 @@ test("un grade acquis reste après une épreuve manquée", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("Calcul mental · Junior")).toBeVisible();
   await expect(page.getByText("Probabilités · pas encore de grade")).toBeVisible();
-  await expect(page.getByText(/Pas encore d'épreuve pour : C\+\+/)).toBeVisible();
+  await expect(page.getByText("Quant développeur, pricing et risque · pas encore de grade")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Passer l'épreuve/ })).toHaveCount(6);
   // Le palier suivant est proposé.
   await expect(page.getByLabel("Grade visé, Calcul mental")).toHaveValue("3");
   await page.getByRole("button", { name: "Passer l'épreuve, Calcul mental" }).click();

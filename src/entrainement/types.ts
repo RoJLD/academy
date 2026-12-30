@@ -1,6 +1,8 @@
 // L'entraîneur de tests chronométrés : des questions courtes, une réponse, un temps.
 
-export type SerieId = "calcul" | "probabilites" | "cours" | "python" | "sql";
+/** Les expertises du quant développeur, dont les questions sont tirées sans fin (metier.ts). */
+export type MetierId = "cpp" | "taux" | "valorisation" | "risque";
+export type SerieId = "calcul" | "probabilites" | "cours" | "python" | "sql" | MetierId;
 
 /** Une question prête à poser. Les textes sont en français ; l'interface existe dans les deux langues. */
 export interface Question {
@@ -40,7 +42,7 @@ export interface Choix {
 
 /** 1 apprenti, 2 junior, 3 confirmé, 4 senior. */
 export type Palier = 1 | 2 | 3 | 4;
-export type ExpertiseId = "calcul" | "probabilites";
+export type ExpertiseId = "calcul" | "probabilites" | MetierId;
 
 /** Une épreuve passée, réussie ou non. Gardée à part des réponses : un grade acquis ne s'efface pas avec les anciennes. */
 export interface Epreuve { at: string; expertise: ExpertiseId; palier: Palier; justes: number; total: number }
