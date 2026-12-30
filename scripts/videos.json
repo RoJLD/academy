@@ -5,7 +5,7 @@
       "src/scenes/monteCarloSettings.ts",
       "src/components/scenes/MonteCarloScene.tsx"
     ],
-    "empreinte": "8604c48dc475c6df"
+    "empreinte": "6fc37e84b4a72918"
   },
   "black-scholes": {
     "filme": [

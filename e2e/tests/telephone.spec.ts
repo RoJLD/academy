@@ -64,7 +64,7 @@ for (const viewport of TAILLES) {
       expect(await defauts(page)).toEqual([]);
     });
 
-    for (const studio of ["monte-carlo", "black-scholes"]) {
+    for (const studio of ["monte-carlo", "black-scholes", "couverture"]) {
       test(`le studio ${studio} tient dans l'écran`, async ({ page }) => {
         await page.goto(`/academy/studio/${studio}`);
         await expect(page.locator("main h1")).toBeVisible();
