@@ -190,6 +190,38 @@ test.describe("studio Monte-Carlo", () => {
   });
 });
 
+test.describe("leçon et studio Black-Scholes", () => {
+  test("la démo suit l'action, le temps et le choix call ou put", async ({ page }) => {
+    await page.goto("/academy/quant/bs-pricing");
+    const demo = page.locator('[data-scene="black-scholes"]');
+    const chiffre = (nom: RegExp) => demo.locator("div").filter({ has: page.locator("dt", { hasText: nom }) }).last().locator("dd");
+    await expect(chiffre(/^Prix de l'option$/)).toHaveText("9,41");
+    await expect(chiffre(/^Delta/)).toHaveText("0,599");
+    await demo.getByRole("slider", { name: /Temps restant/ }).fill("1");
+    await expect(chiffre(/^Prix de l'option$/)).toHaveText("2,43");
+    await demo.getByRole("slider", { name: /Temps restant/ }).fill("12");
+    const courbe = demo.locator('[data-curve="price"]');
+    const avant = await courbe.getAttribute("d");
+    await demo.getByRole("button", { name: "Put" }).click();
+    await expect(chiffre(/^Prix de l'option$/)).toHaveText("6,46");
+    await expect(chiffre(/^Delta/)).toHaveText("-0,401");
+    expect(await courbe.getAttribute("d")).not.toBe(avant);
+  });
+
+  test("le studio s'ouvre dans le même état, et son code donne le même prix", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto("/academy/quant/bs-pricing");
+    const demo = page.locator('[data-scene="black-scholes"]');
+    await demo.getByRole("button", { name: "Put" }).click();
+    await demo.getByRole("slider", { name: /Volatilité/ }).fill("40");
+    await demo.getByRole("link", { name: "Ouvrir en grand, avec le code" }).click();
+    await expect(page).toHaveURL(/\/academy\/studio\/black-scholes\?option=put&volatilite=40$/);
+    await expect(page.getByRole("button", { name: "Put" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.locator("pre").filter({ hasText: "Prix du put : 14.18" })).toBeVisible({ timeout: 90_000 });
+  });
+});
+
 test("un lien profond se recharge", async ({ page }) => {
   await page.goto("/academy/quant/monte-carlo");
   await page.reload();
