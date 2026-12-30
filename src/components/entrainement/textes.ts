@@ -10,6 +10,15 @@ export const TEXTE = {
     fr: "Des questions courtes contre la montre, comme dans un test d'entretien. La correction vient à la fin.",
     en: "Short questions against the clock, as in an interview test. Answers come at the end. The questions are in French.",
   },
+  titreSansChrono: { fr: "Entraînement", en: "Practice" },
+  introSansChrono: {
+    fr: "Des questions courtes, à ton rythme. La correction vient à la fin.",
+    en: "Short questions, at your own pace. Answers come at the end. The questions are in French.",
+  },
+  selonBesoins: { fr: "Sans chronomètre, comme coché dans", en: "No clock, as ticked in" },
+  epreuveChrono: { fr: "L'épreuve garde sa limite de temps : le grade en dépend.", en: "The test keeps its time limit: the grade depends on it." },
+  exempleDabord: { fr: "Un exemple corrigé ouvre la séance, selon tes besoins.", en: "A worked example opens the session, as you asked." },
+  nombre: { fr: "Nombre de questions", en: "Number of questions" },
   series: { fr: "Séries", en: "Topics" },
   calculatrice: {
     fr: "Papier et calculatrice bienvenus pour les taux, les options et le risque.",

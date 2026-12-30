@@ -6,6 +6,7 @@ type Libelle = Record<Lang, string>;
 export const UI = {
   menu: { fr: "Menu", en: "Menu" },
   allCourses: { fr: "Tous les cours", en: "All courses" },
+  needs: { fr: "Mes besoins", en: "My needs" },
   otherCourses: { fr: "Autres cours", en: "Other courses" },
   privateCourse: { fr: "Privé", en: "Private" },
   coursesIntro: {

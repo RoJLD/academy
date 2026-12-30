@@ -68,6 +68,12 @@ Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer me
 Le code est dans `src/entrainement/`, les questions Python et SQL dans `src/entrainement/banque/`. Après y avoir
 touché, `python scripts/verifier-banque.py` exécute chaque question et compare avec la réponse annoncée.
 
+## Mes besoins
+
+La page `/academy/besoins` laisse cocher ce qui aide : pas de chronomètre, un exemple d'abord, un texte plus grand et aéré. Le site
+suit aussitôt. Aucun trouble n'est demandé. Les choix restent dans le navigateur (`academia-besoins`) et la sauvegarde de la
+progression ne les emporte pas. Un besoin s'ajoute dans `src/store/besoinsStore.ts`, sous le nom que lui donne Vitalité.
+
 ## Ajouter un cours
 
 Un cours est un dossier de `content/` ; le moteur (`src/`) ne change pas.

@@ -28,6 +28,17 @@ body {
   }
 }
 
+/* « Texte plus grand et aéré », coché dans Mes besoins : les tailles sont en rem, tout suit. */
+html.aere {
+  font-size: 118.75%; /* 19 px au lieu de 16 */
+}
+
+html.aere main :is(p, li, dd, button, label, label span, input, select) {
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+}
+
 html.dark body {
   background-color: rgb(15 23 42); /* slate-900 */
   color: rgb(226 232 240); /* slate-200 */

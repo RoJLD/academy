@@ -7,6 +7,7 @@ import { COURSES } from "./content/load";
 import { tx } from "./content/text";
 import type { Lang } from "./content/types";
 import { getTitle } from "./runtimeConfig";
+import { useBesoin } from "./store/besoinsStore";
 import { useLang } from "./store/langStore";
 import { UI } from "./ui";
 
@@ -18,6 +19,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const lang = useLang((s) => s.lang);
   const setLang = useLang((s) => s.setLang);
+  const aere = useBesoin("texte-aere");
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   // pathname est relatif au basename (/academy) : "/quant/bs-pricing" -> "quant".
@@ -35,6 +37,8 @@ export default function Layout() {
   }, [open]);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  useEffect(() => { document.documentElement.classList.toggle("aere", aere); }, [aere]);
 
   const close = () => setOpen(false);
 
@@ -71,6 +75,10 @@ export default function Layout() {
                   {l.toUpperCase()}
                 </button>
               ))}
+              <Link to="/besoins" onClick={close} aria-current={current === "besoins" ? "page" : undefined}
+                    className={"tap ml-auto inline-flex items-center px-2 py-1 rounded text-xs " + (current === "besoins" ? "bg-brand-600 text-white" : "bg-slate-800 text-slate-300")}>
+                {UI.needs[lang]}
+              </Link>
             </div>
             <ThemeToggle />
             <div className="text-xs text-slate-400">v{__APP_VERSION__}</div>
