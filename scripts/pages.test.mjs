@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { habiller, pages, plan } from "./pages.mjs";
@@ -14,6 +15,13 @@ describe("une page par adresse", () => {
       expect(p.titre.replace(" · Academy", "").length, p.chemin).toBeGreaterThan(2);
       expect(p.description.length, p.chemin).toBeGreaterThan(10);
     }
+  });
+
+  it("chaque studio du site a sa page", () => {
+    const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf-8");
+    const studios = [...app.matchAll(/path="(studio\/[^"]+)"/g)].map((m) => m[1]);
+    expect(studios.length).toBeGreaterThan(0);
+    expect(liste.map((p) => p.chemin)).toEqual(expect.arrayContaining(studios));
   });
 
   it("un titre avec des signes du HTML reste du texte", () => {
