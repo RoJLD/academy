@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { stockage } from "../store/stockage";
 
 export type Theme = "light" | "dark" | "system";
 
@@ -24,13 +25,13 @@ function applyTheme(resolved: "light" | "dark") {
 
 export function useTheme(): [Theme, (t: Theme) => void] {
   const [theme, setThemeState] = useState<Theme>(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+    const stored = stockage.getItem(STORAGE_KEY) as Theme | null;
     return stored ?? "system";
   });
 
   useEffect(() => {
     applyTheme(resolveTheme(theme));
-    localStorage.setItem(STORAGE_KEY, theme);
+    stockage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   // Follow system changes when theme = "system"

@@ -10,6 +10,7 @@ import { preparer, QUESTIONS } from "../entrainement/grades";
 import { graine } from "../entrainement/hasard";
 import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
 import type { Epreuve, ExpertiseId, Palier, Question, SerieId } from "../entrainement/types";
+import { useTitre } from "../hooks/useTitre";
 import { useEntrainement } from "../store/entrainementStore";
 import { useLang } from "../store/langStore";
 
@@ -22,6 +23,7 @@ type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[]; epreuve?: Epreu
 
 export default function TrainingPage() {
   const lang = useLang((s) => s.lang);
+  useTitre(TEXTE.titre[lang]);
   const noterEpreuve = useEntrainement((s) => s.noterEpreuve);
   const [series, setSeries] = useState<SerieId[]>(["calcul", "probabilites", "cours"]);
   const [duree, setDuree] = useState(5);

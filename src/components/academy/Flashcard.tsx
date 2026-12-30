@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLang } from "../../store/langStore";
-import { UI } from "../../ui";
+import { NIVEAUX, UI } from "../../ui";
 import type { Flashcard as FlashcardData } from "./lessonQuiz";
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -28,10 +28,10 @@ export function Flashcard({ card, onReveal }: { card: FlashcardData; onReveal?: 
           (LEVEL_COLORS[card.level] ?? "bg-slate-100 text-slate-700")
         }
       >
-        {card.level}
+        {NIVEAUX[card.level][lang]}
       </span>
       <span className="text-slate-800">{flipped ? card.back : card.front}</span>
-      <span className="mt-auto pt-3 text-xs text-slate-400">{flipped ? UI.flipBack[lang] : UI.reveal[lang]}</span>
+      <span className="mt-auto pt-3 text-xs text-slate-500">{flipped ? UI.flipBack[lang] : UI.reveal[lang]}</span>
     </button>
   );
 }

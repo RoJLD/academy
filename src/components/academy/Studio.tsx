@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useTitre } from "../../hooks/useTitre";
 import { useLang } from "../../store/langStore";
 import { PythonRunner, QUIET } from "./PythonRunner";
 
@@ -14,6 +15,7 @@ const TEXT = {
 /** Un studio : une scène en grand (`children`), et à côté le même calcul en Python, qui suit ses réglages. */
 export function Studio({ title, lesson, code, children }: { title: string; lesson: string; code: string; children: ReactNode }) {
   const lang = useLang((s) => s.lang);
+  useTitre(title);
   const [edited, setEdited] = useState<string | null>(null);
   const id = useId();
   return (

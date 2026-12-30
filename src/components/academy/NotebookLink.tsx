@@ -37,15 +37,15 @@ export function NotebookLink({ notebook }: NotebookLinkProps) {
   const rawUrl = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/notebooks/${filename}`;
 
   return (
-    <section className="mt-10 rounded-lg border border-indigo-200 bg-indigo-50/60 p-5">
+    <section className="mt-10 rounded-lg border border-indigo-200 bg-indigo-50/60 dark:bg-slate-800 p-5">
       <div className="flex items-start gap-3 mb-3">
         <span className="text-2xl leading-none" aria-hidden>
           📓
         </span>
         <div className="flex-1">
-          <h3 className="font-semibold text-indigo-900">{title}</h3>
+          <h3 className="font-semibold text-indigo-900 dark:text-indigo-200">{title}</h3>
           <p className="text-sm text-slate-700 mt-1">{description}</p>
-          <p className="text-xs text-slate-500 mt-1 font-mono">
+          <p className="text-xs text-slate-600 mt-1 font-mono">
             notebooks/{filename}
           </p>
         </div>
@@ -91,7 +91,7 @@ function NotebookButton({ href, label, hint, download }: NotebookButtonProps) {
       target="_blank"
       rel="noreferrer"
       download={download}
-      className="block rounded border border-indigo-300 bg-white px-3 py-2 text-center hover:bg-indigo-50 hover:border-indigo-400 transition-colors"
+      className="block rounded border border-indigo-300 bg-white px-3 py-2 text-center hover:bg-indigo-50 dark:hover:bg-slate-700 hover:border-indigo-400 transition-colors"
       title={hint}
     >
       <span className="block text-xs font-medium text-indigo-700">{label}</span>

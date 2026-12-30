@@ -1,17 +1,19 @@
-import { useEffect, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LessonAssessment } from "../components/academy/LessonAssessment";
 import { MarkdownLesson } from "../components/academy/MarkdownLesson";
 import { NotebookLink } from "../components/academy/NotebookLink";
 import { TryInStudioLink } from "../components/TryInStudioLink";
 import { getCourse } from "../content/load";
+import { enOrdre } from "../content/ordre";
 import { COMPONENT_LESSONS } from "../content/registry";
 import { resolveQuiz } from "../content/resolve";
 import { pick, tx } from "../content/text";
+import { useTitre } from "../hooks/useTitre";
 import { useAcademyStore } from "../store/academyStore";
 import { useLang } from "../store/langStore";
 import { of } from "../store/progress";
-import { UI } from "../ui";
+import { DIFFICULTES, UI } from "../ui";
 
 export default function LessonPage() {
   const { courseId = "", lessonId = "" } = useParams<{ courseId: string; lessonId: string }>();
@@ -19,11 +21,15 @@ export default function LessonPage() {
   const lang = useLang((s) => s.lang);
   const cp = useAcademyStore((s) => of(s.progress, courseId));
   const markCompleted = useAcademyStore((s) => s.markCompleted);
+  const ouvrir = useAcademyStore((s) => s.ouvrir);
   const unmarkCompleted = useAcademyStore((s) => s.unmarkCompleted);
   const lesson = course?.manifest.lessons.find((l) => l.id === lessonId);
 
   // Le routeur garde la position de défilement : une nouvelle leçon s'ouvre en haut.
   useEffect(() => { window.scrollTo(0, 0); }, [courseId, lessonId]);
+  useTitre(course && lesson ? tx(lesson.title, lang, course.manifest.lang) : UI.notFound[lang]);
+  const publiee = lesson?.status === "published";
+  useEffect(() => { if (publiee) ouvrir(courseId, lessonId); }, [publiee, ouvrir, courseId, lessonId]);
 
   if (!course || !lesson) {
     return (
@@ -55,7 +61,7 @@ export default function LessonPage() {
   let fallback = false;
   if (lesson.kind === "component") {
     const Body = lesson.component ? COMPONENT_LESSONS[lesson.component] : undefined;
-    body = Body ? <Body /> : null;
+    body = Body ? <Suspense fallback={<p role="status">{UI.loadingLesson[lang]}</p>}><Body /></Suspense> : null;
     fallback = base !== undefined && base !== lang;
   } else {
     const picked = pick(course.lessonBodies[lesson.id] ?? {}, lang);
@@ -63,8 +69,7 @@ export default function LessonPage() {
     fallback = picked.fallback;
   }
 
-  const ordered = m.categories.flatMap((cat) =>
-    m.lessons.filter((l) => l.category === cat.id && l.status === "published").sort((a, b) => a.order - b.order));
+  const ordered = enOrdre(m).filter((l) => l.status === "published");
   const idx = ordered.findIndex((l) => l.id === lesson.id);
   const prev = idx > 0 ? ordered[idx - 1] : null;
   const next = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
@@ -77,14 +82,14 @@ export default function LessonPage() {
       <div className="mt-2 mb-6">
         <h1 className="text-3xl font-bold text-slate-900 mb-2">{title}</h1>
         <p className="text-slate-500 text-sm">
-          {UI.estimated[lang]}{lesson.minutes} min · {UI.difficulty[lang]}{lesson.difficulty}
+          {UI.estimated[lang]}{lesson.minutes} min · {UI.difficulty[lang]}{DIFFICULTES[lesson.difficulty][lang]}
         </p>
         {fallback && <p className="text-xs text-slate-500 italic mt-1">{UI.otherLang[lang]}</p>}
       </div>
 
       <TryInStudioLink yaml={lesson.presetTopologyYaml} />
 
-      <div className="text-slate-800 leading-relaxed">{body}</div>
+      <div className="text-slate-800 leading-relaxed" lang={fallback ? (lang === "fr" ? "en" : "fr") : undefined}>{body}</div>
 
       {lesson.notebookLink && <NotebookLink notebook={lesson.notebookLink} />}
 

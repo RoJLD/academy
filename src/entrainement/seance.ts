@@ -34,6 +34,9 @@ export function bilan(reponses: Reponse[]): Ligne[] {
 
 export interface Oubli { type: string; juste: string; rate: string }
 
+/** Le jour à l'heure de l'appareil : 23 h 50 et 0 h 10 sont deux jours, même quand l'heure universelle dit un seul. */
+const memeJour = (a: string, b: string) => new Date(a).toDateString() === new Date(b).toDateString();
+
 /** Les types réussis un jour, puis ratés ou passés la dernière fois, un autre jour. Le plus ancien succès d'abord. */
 export function oublis(reponses: Reponse[]): Oubli[] {
   const derniere = new Map<string, Reponse>(), reussite = new Map<string, string>();
@@ -43,7 +46,7 @@ export function oublis(reponses: Reponse[]): Oubli[] {
   }
   return [...derniere.values()].flatMap((r) => {
     const juste = reussite.get(r.type);
-    if (r.issue === "juste" || !juste || juste.slice(0, 10) === r.at.slice(0, 10)) return [];
+    if (r.issue === "juste" || !juste || memeJour(juste, r.at)) return [];
     return [{ type: r.type, juste, rate: r.at }];
   }).sort((a, b) => a.juste.localeCompare(b.juste));
 }
