@@ -1,5 +1,6 @@
 import { lazy, type ComponentType } from "react";
 import { BlackScholesScene } from "../components/scenes/BlackScholesScene";
+import { HedgingScene } from "../components/scenes/HedgingScene";
 import { MonteCarloScene } from "../components/scenes/MonteCarloScene";
 import { MonteCarloSteps } from "../components/scenes/MonteCarloSteps";
 
@@ -16,6 +17,7 @@ export const COMPONENT_LESSONS: Record<string, ComponentType> = Object.fromEntri
  *  prop requise, et suit la langue de la page. */
 export const WIDGETS: Record<string, ComponentType> = {
   BlackScholesScene,
+  HedgingScene,
   MonteCarloScene,
   MonteCarloSteps,
 };

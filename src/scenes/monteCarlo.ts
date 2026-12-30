@@ -3,6 +3,7 @@
  *  réglage et pas celui d'un nouveau tirage. */
 
 import { value } from "./blackScholes";
+import { normal } from "./random";
 
 export interface Params {
   s0: number;
@@ -30,23 +31,6 @@ export interface Simulation {
 
 export const STEPS = 60;
 export const DRAWN = 100;
-
-/** mulberry32 : petit générateur uniforme à graine. */
-function uniform(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let x = Math.imul(a ^ (a >>> 15), 1 | a);
-    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Loi normale centrée réduite (Box-Muller). 1 − u évite log(0). */
-function normal(seed: number): () => number {
-  const u = uniform(seed);
-  return () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
-}
 
 export function simulate({ s0, k, r, sigma, t, n, seed }: Params): Simulation {
   const drift = r - (sigma * sigma) / 2;

@@ -16,9 +16,10 @@ let run: (code: string, tests: string) => RunResult;
 beforeAll(async () => { run = prepare(await loadPyodide({ indexURL: "./node_modules/pyodide/" })); }, 120_000);
 
 describe("exercices de code", () => {
-  it("les leçons Monte-Carlo et Black-Scholes en portent un par langue", () => {
+  it("les leçons Monte-Carlo, Black-Scholes et couverture en portent un par langue", () => {
     expect(ALL.filter((x) => x.name.startsWith("quant/monte-carlo"))).toHaveLength(2);
     expect(ALL.filter((x) => x.name.startsWith("quant/bs-pricing"))).toHaveLength(2);
+    expect(ALL.filter((x) => x.name.startsWith("quant/hedging"))).toHaveLength(2);
   });
   for (const x of ALL) {
     it(`${x.name} : la solution passe, le code de départ non`, () => {
