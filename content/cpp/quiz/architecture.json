@@ -60,9 +60,9 @@
       "prompt": "On ajoute un moteur par arbre pour les caps. Que faut-il modifier dans une bonne architecture ?",
       "options": [
         "Rien d'existant : on ajoute une classe",
-        "La classe Cap",
-        "La courbe",
-        "Tous les instruments"
+        "La classe Cap, qui doit choisir son moteur",
+        "La courbe, qui doit connaître l'arbre",
+        "Tous les instruments déjà écrits"
       ],
       "correct": 0,
       "concept": "découpage",
@@ -73,9 +73,9 @@
       "level": "Analyze",
       "prompt": "Pourquoi un swap simple n'a-t-il pas besoin de modèle ?",
       "options": [
-        "Il est trop court",
-        "Son taux fixe est connu",
-        "Les banques l'interdisent",
+        "Son échéance est trop courte pour un modèle",
+        "Son taux fixe est connu dès la signature",
+        "Ses deux jambes s'annulent à chaque date",
         "Sa valeur se lit sur la courbe d'aujourd'hui"
       ],
       "correct": 3,

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Difficulty } from "../../content/types";
 import { useLang } from "../../store/langStore";
-import { UI } from "../../ui";
+import { DIFFICULTES, UI } from "../../ui";
 
 /** Leçon telle qu'affichée sur une carte (textes déjà résolus dans la langue courante). */
 export interface CardLesson {
@@ -45,7 +45,7 @@ export function LessonCard({ lesson, to, completed, bookmarked, step, quizScore 
     <>
       <div className="flex items-baseline justify-between gap-3 mb-2">
         <h3 className="font-semibold text-base">
-          {step != null && <span className="text-slate-400 font-mono mr-1.5">{step}.</span>}
+          {step != null && <span className="text-slate-500 font-mono mr-1.5">{step}.</span>}
           {lesson.title}
         </h3>
         {completed && !planned && <span className="text-green-700 text-sm">✓</span>}
@@ -54,7 +54,7 @@ export function LessonCard({ lesson, to, completed, bookmarked, step, quizScore 
       <p className="text-sm leading-relaxed mb-3">{lesson.summary}</p>
       <div className="flex items-center gap-2 text-xs">
         <span className={"px-2 py-0.5 rounded font-medium " + DIFF_COLORS[lesson.difficulty]}>
-          {lesson.difficulty}
+          {DIFFICULTES[lesson.difficulty][lang]}
         </span>
         <span className="text-slate-500">{lesson.minutes} min</span>
         {quizScore && !planned && (

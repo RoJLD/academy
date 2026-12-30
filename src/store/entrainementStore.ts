@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { ajouter } from "../entrainement/seance";
+import { stockage } from "./stockage";
 import type { Epreuve, Reponse } from "../entrainement/types";
 
 interface EntrainementState {
@@ -21,6 +22,6 @@ export const useEntrainement = create<EntrainementState>()(
       noterEpreuve: (e) => set((s) => ({ epreuves: [...s.epreuves, e] })),
       effacer: () => set({ reponses: [], epreuves: [] }),
     }),
-    { name: "academia-entrainement", storage: createJSONStorage(() => localStorage), version: 1 },
+    { name: "academia-entrainement", storage: createJSONStorage(() => stockage), version: 1 },
   ),
 );

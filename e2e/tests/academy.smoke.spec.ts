@@ -266,6 +266,21 @@ test.describe("mode sombre (OS sombre, thème système)", () => {
     expect(await enonce.evaluate(contraste), "énoncé du quiz").toBeGreaterThanOrEqual(4.5);
   });
 
+  test("la correction d'un quiz et les liens restent lisibles", async ({ page }) => {
+    await page.goto("/academy/quant/bs-pricing");
+    const lien = page.getByRole("link", { name: "← Retour au cours" });
+    expect(await lien.evaluate(contraste), "lien").toBeGreaterThanOrEqual(4.5);
+    await page.getByRole("button", { name: "Quiz (3)" }).click();
+    for (let i = 1; i <= 3; i++) {
+      await page.getByText(new RegExp(`^${i}\\. `)).locator("xpath=..").getByRole("button").first().click();
+    }
+    await page.getByRole("button", { name: "Valider le quiz" }).click();
+    for (const marque of await page.getByRole("img", { name: /^(Bonne réponse|Ta réponse, fausse)$/ }).all()) {
+      expect(await marque.evaluate(contraste), "option corrigée").toBeGreaterThanOrEqual(4.5);
+    }
+    await expect(page.getByRole("img", { name: "Bonne réponse" })).toHaveCount(3);
+  });
+
   // Le thème doit être posé AVANT le premier rendu, sans attendre React : sinon un OS sombre voit
   // d'abord le thème clair, puis une transition de couleurs pendant laquelle les titres des cartes
   // sont illisibles (contraste 1,65 mesuré, 9 échecs sur 25 du test suivant, 2026-10-14). Le script
@@ -316,7 +331,7 @@ for (const [cours, titre] of [["hmm", "long"], ["quant", "court"]] as const) {
     if (cours === "hmm") expect(hauteurPage, "le cours hmm doit dépasser l'écran, sinon le test ne prouve rien").toBeGreaterThan(hauteurVue);
     await expect(page.getByRole("button", { name: "FR", exact: true })).toBeInViewport();
     await expect(page.getByRole("button", { name: "EN", exact: true })).toBeInViewport();
-    await expect(page.getByTitle("System")).toBeInViewport();
+    await expect(page.getByTitle("Système")).toBeInViewport();
   });
 }
 

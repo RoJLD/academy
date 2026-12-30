@@ -68,9 +68,9 @@
       "level": "Analyze",
       "prompt": "x(t + 1) = Ax(t), et A a pour valeurs propres 0,9 et −1,1. Que se passe-t-il pour un départ quelconque ?",
       "options": [
-        "Le système revient vers 0",
+        "Le système revient vers 0 en oscillant",
         "Le système diverge en oscillant",
-        "Il reste constant",
+        "Le système reste borné sans converger",
         "Il converge vers 0,9"
       ],
       "correct": 1,

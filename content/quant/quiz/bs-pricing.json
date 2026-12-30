@@ -43,8 +43,8 @@
       },
       "options": [
         {
-          "fr": "La volatilité σ",
-          "en": "Volatility σ"
+          "fr": "La volatilité σ du sous-jacent",
+          "en": "The underlying's volatility σ"
         },
         {
           "fr": "Le rendement espéré du sous-jacent μ",
@@ -52,7 +52,7 @@
         },
         {
           "fr": "Le taux sans risque r",
-          "en": "The risk-free rate r"
+          "en": "The risk-free interest rate r"
         },
         {
           "fr": "Le strike K",
@@ -81,16 +81,16 @@
           "en": "buy ~50 units of the underlying"
         },
         {
-          "fr": "vendre ~50 unités",
-          "en": "sell ~50 units"
+          "fr": "vendre ~50 unités du sous-jacent",
+          "en": "sell ~50 units of the underlying"
         },
         {
-          "fr": "ne rien faire",
-          "en": "do nothing"
+          "fr": "ne rien faire : le delta est nul",
+          "en": "do nothing: the delta is zero"
         },
         {
-          "fr": "acheter 100 unités",
-          "en": "buy 100 units"
+          "fr": "acheter 100 unités du sous-jacent",
+          "en": "buy 100 units of the underlying"
         }
       ],
       "correct": 0,
@@ -112,7 +112,7 @@
       "options": [
         {
           "fr": "rien d'exploitable",
-          "en": "nothing exploitable"
+          "en": "nothing that can be traded"
         },
         {
           "fr": "une opportunité d'arbitrage",
@@ -120,7 +120,7 @@
         },
         {
           "fr": "une hausse de la volatilité",
-          "en": "a rise in volatility"
+          "en": "a rise in implied volatility"
         },
         {
           "fr": "un dividende",

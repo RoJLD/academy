@@ -31,10 +31,10 @@
       "level": "Analyze",
       "prompt": "Une p-valeur de 3 % veut dire…",
       "options": [
-        "L'hypothèse nulle a 3 % de chances d'être vraie",
-        "L'effet a 97 % de chances d'être réel",
+        "L'hypothèse nulle a 3 % de chances d'être vraie, au vu de ce résultat",
+        "L'effet mesuré a 97 % de chances d'être réel et de se reproduire",
         "Si l'hypothèse nulle est vraie, un résultat au moins aussi extrême arrive 3 % du temps",
-        "On se trompe 3 % du temps en rejetant"
+        "Si on rejette l'hypothèse nulle, on a 3 % de chances de se tromper"
       ],
       "correct": 2,
       "concept": "p-valeur",
@@ -73,10 +73,10 @@
       "level": "Analyze",
       "prompt": "Avec un million d'observations, un effet est significatif mais dix fois plus petit que les coûts. Que conclure ?",
       "options": [
-        "L'effet est faux",
+        "L'effet est dû au hasard, malgré le test",
         "L'effet existe sans doute, mais il est inutilisable",
-        "Il faut encore plus de données",
-        "Le test est mal fait"
+        "Il faut plus de données pour qu'il dépasse les coûts",
+        "Le test est mal fait : un tel écart est impossible"
       ],
       "correct": 1,
       "concept": "taille de l'effet",

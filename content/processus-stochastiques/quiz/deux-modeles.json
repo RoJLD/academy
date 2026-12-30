@@ -68,10 +68,10 @@
       "level": "Analyze",
       "prompt": "Un titre suit un brownien géométrique avec μ = 4 % et σ = 40 %. Que fait sa médiane ?",
       "options": [
-        "Elle monte de 4 % par an",
+        "Elle monte d'environ 4 % par an",
         "Elle baisse d'environ 4 % par an",
-        "Elle ne bouge pas",
-        "Elle suit la moyenne"
+        "Elle baisse d'environ 8 % par an",
+        "Elle ne bouge pas : μ et σ se compensent"
       ],
       "correct": 1,
       "concept": "moyenne et médiane",

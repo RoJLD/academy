@@ -59,9 +59,9 @@
       "level": "Analyze",
       "prompt": "La courbe du gaz monte de l'été à l'hiver, puis redescend. Quelle est la meilleure lecture ?",
       "options": [
-        "Un arbitrage évident",
-        "Un contango classique",
-        "Une erreur de données",
+        "Un arbitrage : acheter l'été et livrer l'hiver sans risque",
+        "Un contango classique, égal au coût du stockage",
+        "Une prévision de hausse durable du prix du gaz",
         "Un profil saisonnier, limité par la capacité de stockage"
       ],
       "correct": 3,
@@ -73,10 +73,10 @@
       "level": "Analyze",
       "prompt": "Une centrale à gaz peut être vue comme…",
       "options": [
-        "une obligation",
+        "une obligation dont le coupon suit le prix de l'électricité",
         "une série d'options d'achat sur la marge électricité contre gaz",
-        "un future sur le gaz",
-        "une action"
+        "un future sur le gaz, livré chaque jour en électricité",
+        "une série d'options de vente sur le prix du gaz seul"
       ],
       "correct": 1,
       "concept": "option réelle",

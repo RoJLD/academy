@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "n_mix in a GMM-HMM is…",
       "options": [
-        "the number of states",
+        "the number of hidden states",
         "the number of Gaussians per state",
-        "the number of features",
-        "the iteration count"
+        "the number of features per step",
+        "the number of EM iterations"
       ],
       "correct": 1,
       "concept": "n_mix",
@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "A state's emission histogram is clearly bimodal. A single Gaussian will…",
       "options": [
-        "fit it perfectly",
+        "fit well (the mean is right)",
         "underfit (miss the two modes)",
-        "overfit",
-        "be exact"
+        "overfit (follow both modes)",
+        "split the state in two by itself"
       ],
       "correct": 1,
       "concept": "multimodal",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Going 1→3 mixtures raises log-lik but worsens BIC. You should…",
       "options": [
-        "use 3 anyway",
+        "use three — a higher log-likelihood always means a better model",
         "prefer fewer — the extra mixtures don't justify their parameters",
-        "ignore BIC",
-        "add even more"
+        "use three — BIC only applies to the number of states",
+        "add even more — BIC will improve again further on"
       ],
       "correct": 1,
       "concept": "BIC tradeoff",

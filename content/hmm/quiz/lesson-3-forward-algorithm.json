@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "The forward algorithm gives…",
       "options": [
-        "the single best path",
+        "the single most probable path",
         "the data likelihood under the model",
-        "the parameters",
-        "the number of states"
+        "the best transition parameters",
+        "the right number of states"
       ],
       "correct": 1,
       "concept": "forward = likelihood",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Forward sums over paths; Viterbi instead…",
       "options": [
-        "also sums",
+        "sums too (but backwards)",
         "takes the max (one best path)",
-        "ignores transitions",
-        "is random"
+        "averages over random paths",
+        "ignores the transitions"
       ],
       "correct": 1,
       "concept": "sum vs max",

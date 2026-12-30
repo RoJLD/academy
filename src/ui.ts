@@ -1,4 +1,4 @@
-import type { Lang } from "./content/types";
+import type { CogLevel, Difficulty, Lang } from "./content/types";
 
 type Libelle = Record<Lang, string>;
 
@@ -9,7 +9,7 @@ export const UI = {
   otherCourses: { fr: "Autres cours", en: "Other courses" },
   privateCourse: { fr: "Privé", en: "Private" },
   coursesIntro: {
-    fr: "Réviser puis s'auto-évaluer : leçons, flashcards et quiz notés. Votre progression reste dans ce navigateur.",
+    fr: "Réviser puis s'auto-évaluer : leçons, flashcards et quiz notés. Ta progression reste dans ce navigateur.",
     en: "Revise, then self-assess: lessons, flashcards and graded quizzes. Your progress stays in this browser.",
   },
   lessons: { fr: "leçons", en: "lessons" },
@@ -25,7 +25,7 @@ export const UI = {
   otherLang: { fr: "Contenu disponible en anglais seulement.", en: "Content available in French only." },
   checkTitle: { fr: "Vérifier ses acquis", en: "Check your understanding" },
   checkIntro: {
-    fr: "Révisez avec les flashcards, puis passez le quiz noté : score par niveau et concepts à revoir.",
+    fr: "Révise avec les flashcards, puis passe le quiz noté : score par niveau et concepts à revoir.",
     en: "Revise with the flashcards, then take the graded quiz for a score and a gap report.",
   },
   deck: { fr: "Flashcards", en: "Study deck" },
@@ -41,4 +41,28 @@ export const UI = {
   retry: { fr: "Recommencer", en: "Retry" },
   reviewLesson: { fr: "Revoir la leçon ↑", en: "Review lesson ↑" },
   submit: { fr: "Valider le quiz", en: "Submit quiz" },
+  resume: { fr: "Reprendre", en: "Carry on" },
+  loadingLesson: { fr: "Chargement de la leçon…", en: "Loading the lesson…" },
+  right: { fr: "Bonne réponse", en: "Right answer" },
+  wrong: { fr: "Ta réponse, fausse", en: "Your answer, wrong" },
+  crashTitle: { fr: "Cette page n'a pas pu s'afficher", en: "This page could not be displayed" },
+  crashText: {
+    fr: "Une nouvelle version du site est peut-être en ligne : recharge la page. Ta progression est gardée.",
+    en: "A new version of the site may be online: reload the page. Your progress is kept.",
+  },
+  reload: { fr: "Recharger", en: "Reload" },
 } satisfies Record<string, Libelle>;
+
+export const DIFFICULTES: Record<Difficulty, Libelle> = {
+  Beginner: { fr: "Débutant", en: "Beginner" },
+  Intermediate: { fr: "Intermédiaire", en: "Intermediate" },
+  Advanced: { fr: "Avancé", en: "Advanced" },
+  Expert: { fr: "Expert", en: "Expert" },
+};
+
+/** Ce que demande une carte ou une question. */
+export const NIVEAUX: Record<CogLevel, Libelle> = {
+  Recall: { fr: "Mémoire", en: "Recall" },
+  Apply: { fr: "Application", en: "Apply" },
+  Analyze: { fr: "Analyse", en: "Analyze" },
+};

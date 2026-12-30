@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "The M-step uses the E-step responsibilities to…",
       "options": [
-        "do nothing",
+        "choose the number of hidden states",
         "re-estimate transition & emission parameters",
-        "decode the path",
-        "compute BIC"
+        "decode the single most probable path",
+        "compute the BIC of the current model"
       ],
       "correct": 1,
       "concept": "M-step",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Across Baum-Welch iterations the data log-likelihood should…",
       "options": [
-        "decrease",
+        "decrease steadily to a minimum",
         "be non-decreasing up to convergence",
-        "oscillate randomly",
-        "stay constant"
+        "oscillate, then settle on average",
+        "stay constant after the first step"
       ],
       "correct": 1,
       "concept": "monotone LL",

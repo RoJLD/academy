@@ -15,7 +15,8 @@ Le site : <https://robin-denis.com/academy/>
 | Programmation | C++ pour quant développeur, 7 leçons | français |
 | Modèles statistiques | Modèles de Markov cachés, 16 leçons | anglais |
 
-La progression reste dans le navigateur : ni compte, ni envoi de données.
+La progression reste dans le navigateur : ni compte, ni envoi de données. En bas de l'accueil, « Sauvegarder » en fait un
+fichier `academy.sauvegarde/v1` et « Reprendre une sauvegarde » l'ajoute à un autre appareil, sans rien y effacer.
 
 ## Lancer
 
@@ -99,7 +100,7 @@ Une démo peut aussi s'ouvrir en grand, avec son code : c'est un studio, une pag
 sont dans l'adresse (`src/components/academy/Studio.tsx`, et une page par studio dans `src/pages/`).
 
 Les catégories sont dans `content/_collections.json`, les compétences dans `content/_competences.json`.
-Une leçon peut aussi être un composant (`kind: "component"`, déclaré dans `src/content/registry.ts`), comme
+Une leçon peut aussi être un composant (`kind: "component"`, un fichier de `src/lessons/<cours>/` avec un seul export), comme
 celles du cours HMM. Un cours mal formé fait échouer les tests et le build.
 
 ## Cours privés
@@ -135,6 +136,9 @@ rapproche des cours par leurs compétences, avec la table `scripts/lacunes.json`
 le fichier de lacunes est personnel et reste hors de ce dépôt.
 
 ## Publier
+
+Le build écrit une page par cours et par leçon, avec son titre et son résumé (`scripts/pages.mjs`), et un
+`sitemap.xml`. Sans elles, GitHub Pages répondrait 404 à ces adresses et Google ne garderait que l'accueil.
 
     npm run publish:site               # construit et contrôle, ne pousse rien
     npm run publish:site -- --apply    # pousse le site sur la branche gh-pages

@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "A Bayesian HMM produces…",
       "options": [
-        "a single best transmat",
+        "a single best transition matrix",
         "posterior distributions over parameters",
-        "only the Viterbi path",
-        "no parameters"
+        "the most probable state path only",
+        "point estimates without any prior"
       ],
       "correct": 1,
       "concept": "posterior",
@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "A credible interval on a transition probability tells you…",
       "options": [
-        "its exact value",
+        "its exact value once EM has converged",
         "the plausible range given data + prior",
-        "the likelihood",
-        "the decoded path"
+        "the likelihood of the whole sequence",
+        "how often the decoded path uses it"
       ],
       "correct": 1,
       "concept": "credible interval",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "The main practical cost of the Bayesian approach is…",
       "options": [
-        "none",
+        "it needs far more labeled data than EM",
         "sampling can be slow (minutes+) vs EM",
-        "it can't use priors",
-        "it lacks uncertainty"
+        "it cannot use any prior knowledge",
+        "it gives no measure of uncertainty"
       ],
       "correct": 1,
       "concept": "sampling cost",

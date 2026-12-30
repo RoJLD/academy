@@ -43,20 +43,20 @@
       },
       "options": [
         {
-          "fr": "Le prix S",
-          "en": "The price S"
+          "fr": "Le prix S_t du sous-jacent",
+          "en": "The underlying's price S_t"
         },
         {
           "fr": "Le log-rendement ln(S_t/S_0)",
           "en": "The log-return ln(S_t/S_0)"
         },
         {
-          "fr": "Le payoff",
-          "en": "The payoff"
+          "fr": "Le payoff du call à l'échéance",
+          "en": "The call's payoff at expiry"
         },
         {
-          "fr": "Le delta",
-          "en": "The delta"
+          "fr": "Le rapport des prix S_t/S_0",
+          "en": "The price ratio S_t/S_0"
         }
       ],
       "correct": 1,
@@ -111,20 +111,20 @@
       },
       "options": [
         {
-          "fr": "Monte-Carlo est faux",
-          "en": "Monte-Carlo is wrong"
+          "fr": "Monte-Carlo converge vers un prix faux pour les options vanilles",
+          "en": "Monte-Carlo converges to a wrong price for vanilla options"
         },
         {
           "fr": "La formule fermée est exacte et instantanée, sans bruit de simulation",
           "en": "The closed form is exact and instant, with no simulation noise"
         },
         {
-          "fr": "Black-Scholes gère mieux les exotiques",
-          "en": "Black-Scholes handles exotics better"
+          "fr": "La formule fermée reste juste quand la volatilité est aléatoire",
+          "en": "The closed form still holds when volatility is random"
         },
         {
-          "fr": "Monte-Carlo ignore la volatilité",
-          "en": "Monte-Carlo ignores volatility"
+          "fr": "Monte-Carlo ne tient pas compte de la volatilité du sous-jacent",
+          "en": "Monte-Carlo does not account for the underlying's volatility"
         }
       ],
       "correct": 1,

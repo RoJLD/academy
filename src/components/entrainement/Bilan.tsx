@@ -4,6 +4,7 @@ import { ecrire } from "../../entrainement/nombres";
 import { bilan, oublis, type Ligne } from "../../entrainement/seance";
 import { titres } from "../../entrainement/series";
 import { useEntrainement } from "../../store/entrainementStore";
+import { telecharger } from "../../telecharger";
 import { Code, Solution, type Faite } from "./Seance";
 import { bouton, discret, TEXTE } from "./textes";
 
@@ -74,15 +75,7 @@ export function Historique({ lang }: { lang: Lang }) {
   const effacer = useEntrainement((s) => s.effacer);
   if (!reponses.length) return null;
   const oublies = oublis(reponses);
-  const exporter = () => {
-    const texte = JSON.stringify({ format: "academy.reponses/v1", reponses, epreuves }, null, 1);
-    const url = URL.createObjectURL(new Blob([texte], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "academy-reponses.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const exporter = () => telecharger("academy-reponses.json", JSON.stringify({ format: "academy.reponses/v1", reponses, epreuves }, null, 1));
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
       <h3 className="text-lg font-semibold mb-2">{TEXTE.historique[lang]}</h3>

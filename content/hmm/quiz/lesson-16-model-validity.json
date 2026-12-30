@@ -27,9 +27,9 @@
       "prompt": "You fit a 3-state HMM; states 0 and 1 have near-identical means and the transitions look random. This suggests…",
       "options": [
         "the model is unidentifiable — merge states or add constraints",
-        "a perfect fit",
-        "the data is Gaussian",
-        "more iterations are needed"
+        "the fit is excellent — both states confirm each other",
+        "the data is Gaussian — any number of states would do",
+        "EM stopped too early — run more iterations and keep K"
       ],
       "correct": 0,
       "concept": "identifiability",
@@ -39,9 +39,9 @@
       "level": "Apply",
       "prompt": "Held-out log-likelihood is 10× worse than train. The most likely culprit is…",
       "options": [
-        "the seed",
-        "too few iterations",
-        "the transition mask",
+        "an unlucky seed in the initialisation",
+        "too few Baum-Welch iterations on train",
+        "a transition mask that is too strict",
         "overfitting or a mismatched emission family"
       ],
       "correct": 3,
@@ -52,10 +52,10 @@
       "level": "Analyze",
       "prompt": "Your data's autocorrelation is strong at lags 5–20. An HMM may fail because…",
       "options": [
-        "it needs more states",
-        "emissions must be Gaussian",
+        "it needs at least as many states as there are lags",
+        "it requires Gaussian emissions (no autocorrelation)",
         "it assumes the Markov property (only lag-1 dependence)",
-        "it cannot be fit"
+        "it cannot be fit on autocorrelated data"
       ],
       "correct": 2,
       "concept": "markov assumption",
@@ -65,10 +65,10 @@
       "level": "Apply",
       "prompt": "Which check tells you EM converged cleanly?",
       "options": [
-        "BIC is negative",
+        "the BIC is negative and lower than the previous model's",
         "the log-likelihood trace rises monotonically and plateaus",
-        "the transmat is symmetric",
-        "the seed is 42"
+        "the transition matrix is symmetric and its rows sum to 1",
+        "two runs with the same seed give the same parameters"
       ],
       "correct": 1,
       "concept": "convergence",
@@ -79,9 +79,9 @@
       "prompt": "When is a vanilla HMM the WRONG tool?",
       "options": [
         "non-stationary regimes that drift over time",
-        "small interpretable-regime data",
-        "speech/bioinformatics",
-        "teaching"
+        "small data with interpretable regimes",
+        "speech or DNA sequence labelling",
+        "regimes that persist for many steps"
       ],
       "correct": 0,
       "concept": "when not to use",
@@ -91,9 +91,9 @@
       "level": "Apply",
       "prompt": "You have no idea how many regimes exist and no domain guidance. Best first move?",
       "options": [
-        "grid-search K up to 50",
-        "pick K=10",
-        "use one state",
+        "grid-search K up to 50 and keep the best train log-likelihood",
+        "pick K=10, then let EM empty the states it does not need",
+        "use one state until the emissions are perfectly known",
         "start at K=2 and validate with BIC + held-out LL before growing"
       ],
       "correct": 3,
