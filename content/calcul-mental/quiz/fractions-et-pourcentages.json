@@ -68,9 +68,9 @@
       "level": "Analyze",
       "prompt": "Un taux passe de 4,00 % à 4,50 %. Quelle phrase est juste ?",
       "options": [
-        "Il monte de 0,5 %",
-        "Il monte de 5 points de base",
-        "Il monte de 50 % en relatif",
+        "Il monte de 0,5 %, soit 50 points de base",
+        "Il monte de 5 points de base, soit 12,5 % en relatif",
+        "Il monte de 50 points de base, soit 0,5 % en relatif",
         "Il monte de 50 points de base, soit 12,5 % en relatif"
       ],
       "correct": 3,

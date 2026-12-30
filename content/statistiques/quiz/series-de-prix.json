@@ -45,9 +45,9 @@
       "level": "Apply",
       "prompt": "L'ADF ne rejette pas, et le KPSS rejette. Que conclure ?",
       "options": [
-        "La série est stationnaire",
-        "Les tests se contredisent",
-        "On ne sait rien",
+        "La série est sans doute stationnaire",
+        "Les deux tests se contredisent",
+        "On manque de données pour conclure",
         "La série est sans doute non stationnaire"
       ],
       "correct": 3,

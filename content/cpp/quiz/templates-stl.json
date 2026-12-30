@@ -59,10 +59,10 @@
       "level": "Analyze",
       "prompt": "lower_bound rend v.end(). Qu'est-ce que cela veut dire ?",
       "options": [
-        "La liste est vide, forcément",
+        "La liste est vide, ou elle n'est pas triée",
         "Tous les éléments sont avant la valeur cherchée",
-        "La valeur est le dernier élément",
-        "La liste n'est pas triée"
+        "Le dernier élément est la valeur cherchée",
+        "La valeur cherchée est avant tous les éléments"
       ],
       "correct": 1,
       "concept": "intervalles",
@@ -73,9 +73,9 @@
       "level": "Analyze",
       "prompt": "Pourquoi un template peut-il être plus rapide qu'un appel virtuel ?",
       "options": [
-        "Il utilise moins de mémoire",
-        "Il tourne sur plusieurs fils",
-        "Il évite la compilation",
+        "Le template range ses objets sur la pile plutôt que sur le tas",
+        "Le compilateur répartit la boucle sur plusieurs fils",
+        "Le template est compilé une seule fois pour tous les types",
         "Le compilateur connaît la fonction et peut la recopier sur place"
       ],
       "correct": 3,

@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "From a cluster of 5 redundant indicators you keep…",
       "options": [
-        "all 5",
+        "all five (more data is better)",
         "one representative (the medoid)",
-        "none",
-        "the noisiest one"
+        "none of them (they are redundant)",
+        "the noisiest one (most information)"
       ],
       "correct": 1,
       "concept": "medoid",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "MI is preferred over Pearson correlation because it…",
       "options": [
-        "is faster",
+        "is faster to compute",
         "captures nonlinear dependence",
-        "needs no data",
-        "ignores noise"
+        "needs fewer observations",
+        "gives the sign of the link"
       ],
       "correct": 1,
       "concept": "nonlinear dependence",

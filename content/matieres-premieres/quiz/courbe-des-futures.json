@@ -73,10 +73,10 @@
       "level": "Analyze",
       "prompt": "Pourquoi la backwardation peut-elle durer sans être arbitrée ?",
       "options": [
-        "Parce que les taux sont bas",
-        "Parce que les futures sont illiquides",
+        "Parce que le coût de stockage dépasse la prime de la courbe",
+        "Parce que les futures lointains ne peuvent pas être achetés",
         "Parce qu'il est difficile d'emprunter la marchandise pour la vendre",
-        "Parce que la loi l'interdit"
+        "Parce que l'arbitrage demande un taux d'intérêt négatif"
       ],
       "correct": 2,
       "concept": "arbitrage asymétrique",

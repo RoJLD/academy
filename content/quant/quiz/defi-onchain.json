@@ -43,20 +43,20 @@
       },
       "options": [
         {
-          "fr": "d'un sondage",
-          "en": "from a survey"
+          "fr": "d'un sondage mené auprès des utilisateurs du protocole",
+          "en": "from a survey of the protocol's users"
         },
         {
           "fr": "directement des transactions publiques de la blockchain",
           "en": "directly from the blockchain's public transactions"
         },
         {
-          "fr": "de l'API du protocole seulement",
-          "en": "from the protocol's API only"
+          "fr": "uniquement de l'API que publie le protocole",
+          "en": "only from the API the protocol publishes"
         },
         {
-          "fr": "d'estimations",
-          "en": "from estimates"
+          "fr": "d'estimations faites par les plateformes d'échange",
+          "en": "from estimates made by the exchanges"
         }
       ],
       "correct": 1,
@@ -77,20 +77,20 @@
       },
       "options": [
         {
-          "fr": "rien",
-          "en": "nothing"
+          "fr": "une demande si forte pour le token que son prix se stabilise",
+          "en": "demand for the token so strong that its price settles"
         },
         {
           "fr": "des dépôts attirés par des récompenses en tokens qui diluent les détenteurs",
           "en": "deposits lured by token rewards that dilute holders"
         },
         {
-          "fr": "une baisse du taux r",
-          "en": "a fall in rate r"
+          "fr": "une baisse du taux sans risque, qui renchérit les dépôts",
+          "en": "a fall in the risk-free rate, making deposits dearer"
         },
         {
-          "fr": "un hard fork",
-          "en": "a hard fork"
+          "fr": "un hard fork qui double le nombre de dépôts",
+          "en": "a hard fork that doubles the deposits"
         }
       ],
       "correct": 1,
@@ -111,20 +111,20 @@
       },
       "options": [
         {
-          "fr": "est plus rapide",
-          "en": "is faster"
+          "fr": "se calcule plus vite sur peu de données",
+          "en": "is faster to compute on little data"
         },
         {
           "fr": "capture les dépendances non linéaires",
           "en": "captures nonlinear dependence"
         },
         {
-          "fr": "ignore le bruit",
-          "en": "ignores noise"
+          "fr": "élimine le bruit des observations",
+          "en": "removes the noise from the data"
         },
         {
-          "fr": "n'a pas besoin de données",
-          "en": "needs no data"
+          "fr": "donne le sens de la causalité",
+          "en": "gives the direction of causality"
         }
       ],
       "correct": 1,

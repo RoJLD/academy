@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildPacks, isContentPath } from "./load";
 import { SOURCES as PUBLIC_SOURCES } from "./sources.public";
 import { SOURCES as PRIVATE_SOURCES } from "./sources.private";
+import { tx } from "./text";
+import type { Lang } from "./types";
 import { COMPONENT_LESSONS, WIDGETS } from "./registry";
 import { validateCatalogue } from "./catalogue";
 import { validatePack, type Known } from "./validate";
@@ -53,4 +55,22 @@ describe("racine publique", () => {
     expect(tous.length).toBeGreaterThan(0);
     expect(tous.filter((p) => !isContentPath(p))).toEqual([]);
   });
+});
+
+/** Une bonne réponse nettement plus longue que les autres se devine sans rien savoir. On en tolère une sur dix. */
+it("la bonne réponse d'un quiz ne se devine pas à sa longueur", () => {
+  const longues: string[] = [];
+  let total = 0;
+  for (const { manifest: m, quizzes } of buildPacks(PUBLIC_SOURCES).packs) {
+    for (const [lecon, quiz] of Object.entries(quizzes)) quiz.questions.forEach((q, i) => {
+      total++;
+      const longueurs = (lang: Lang) => q.options.map((o) => tx(o, lang).length);
+      const devinable = (["fr", "en"] as const).some((lang) => {
+        const l = longueurs(lang), bonne = l[q.correct];
+        return bonne > 12 && bonne > 1.15 * Math.max(...l.filter((_, j) => j !== q.correct));
+      });
+      if (devinable) longues.push(`${m.id}/${lecon} n° ${i + 1}`);
+    });
+  }
+  expect(longues.length, longues.join(", ")).toBeLessThanOrEqual(total / 10);
 });

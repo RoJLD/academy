@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "In the clean re-benchmark of the regime case study, which ingredient made the biggest difference?",
       "options": [
-        "non-homogeneous transitions",
-        "the custom Skew-T extension",
+        "the transitions (non-homogeneous, driven by covariates)",
+        "the custom Skew-T extension of the emissions",
         "the emission distribution (heavy-tailed Student-T)",
-        "a larger number of states"
+        "the number of hidden states (from three to six)"
       ],
       "correct": 2,
       "concept": "simpler can win",
@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "A custom Skew-T emission *lowered* the score vs a plain Student-t. The right takeaway is…",
       "options": [
-        "add more extensions",
+        "a tuning problem — keep the extension and add more parameters",
         "a negative result — the extra complexity hurt, so drop it",
-        "ignore it",
-        "the metric must be broken"
+        "a detail — keep it, since the theory says it should help",
+        "a bug — a richer model can never score lower on held-out data"
       ],
       "correct": 1,
       "concept": "negative results",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "/compare flags NHMM and Factorial as comparable=False because…",
       "options": [
-        "they are slow to fit",
+        "their fits are too slow to be repeated on every fold",
         "their likelihoods aren't on the same scale as P(X) models",
-        "they always lose",
-        "they need a GPU"
+        "they always lose against simpler models on held-out data",
+        "they do not have a likelihood that can be computed"
       ],
       "correct": 1,
       "concept": "comparability",

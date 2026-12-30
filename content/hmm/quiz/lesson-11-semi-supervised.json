@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "Semi-supervised training uses…",
       "options": [
-        "all labels",
-        "no labels",
+        "full labels (every step known)",
+        "no labels (only the emissions)",
         "partial labels (some known)",
-        "only emissions"
+        "labels for the emissions only"
       ],
       "correct": 2,
       "concept": "partial labels",
@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "At a labeled timestep, the E-step posterior is…",
       "options": [
-        "ignored",
+        "ignored in the M-step",
         "clamped to the known state",
-        "randomized",
-        "averaged"
+        "drawn at random from the prior",
+        "averaged over all states"
       ],
       "correct": 1,
       "concept": "E-step clamp",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Partial labels help mainly by…",
       "options": [
-        "speeding up I/O",
+        "cutting the number of parameters the model has to estimate",
         "grounding states to meaning and avoiding bad local optima",
-        "removing emissions",
-        "increasing K"
+        "removing the need to choose an emission distribution",
+        "letting K grow without any risk of overfitting"
       ],
       "correct": 1,
       "concept": "anchoring",

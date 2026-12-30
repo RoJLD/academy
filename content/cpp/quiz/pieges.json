@@ -31,10 +31,10 @@
       "level": "Apply",
       "prompt": "Une fonction rend une const std::string& vers sa variable locale. C'est…",
       "options": [
-        "Plus rapide qu'une copie",
+        "Une copie évitée, donc un code plus rapide",
         "Une référence vers un objet détruit",
-        "Permis grâce à const",
-        "Une fuite de mémoire"
+        "Un usage permis, grâce au mot const",
+        "Une fuite, car la chaîne n'est jamais libérée"
       ],
       "correct": 1,
       "concept": "durée de vie",
@@ -46,9 +46,9 @@
       "prompt": "Deux fils font chacun total += gain sur le même double. Le plus propre est…",
       "options": [
         "Ne rien changer : += est une seule opération",
-        "Déclarer total const",
+        "Déclarer total volatile pour que chaque fil le relise",
         "Donner une somme à chaque fil et additionner à la fin",
-        "Lancer les fils dans un autre ordre"
+        "Lancer le second fil un peu après le premier"
       ],
       "correct": 2,
       "concept": "concurrence",
@@ -73,9 +73,9 @@
       "level": "Analyze",
       "prompt": "Un programme marche sans -O2 et donne un faux prix avec. La cause la plus probable ?",
       "options": [
-        "Un bug du compilateur",
-        "Un disque trop lent",
-        "Un manque de mémoire",
+        "Une erreur du compilateur en mode optimisé",
+        "Un arrondi de double devenu plus grossier",
+        "Une mémoire trop petite pour le code optimisé",
         "Un comportement indéfini dans ton code"
       ],
       "correct": 3,
