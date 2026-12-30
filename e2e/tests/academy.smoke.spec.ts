@@ -228,6 +228,37 @@ test("un lien profond se recharge", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Simulation Monte-Carlo (GBM)" })).toBeVisible();
 });
 
+test.describe("leçon et studio de couverture", () => {
+  test("ajuster plus souvent réduit l'erreur, une action plus agitée fait perdre", async ({ page }) => {
+    await page.goto("/academy/quant/hedging");
+    const demo = page.locator('[data-scene="hedging"]');
+    const chiffre = async (nom: string) => {
+      const texte = await demo.locator("div").filter({ has: page.locator("dt", { hasText: nom }) }).last().locator("dd").textContent();
+      return Number(texte!.replace(",", ".").replace(/[^\d.-]/g, ""));
+    };
+    await expect(demo.locator("rect")).toHaveCount(32);
+    const semaine = await chiffre("Erreur de couverture");
+    await demo.getByRole("button", { name: "chaque jour" }).click();
+    await expect.poll(() => chiffre("Erreur de couverture")).toBeLessThan(0.6 * semaine);
+    await demo.getByRole("slider", { name: /Frais/ }).fill("20");
+    await expect.poll(() => chiffre("Frais payés")).toBeGreaterThan(0.5);
+    await demo.getByRole("slider", { name: /Volatilité réalisée/ }).fill("30");
+    await expect.poll(() => chiffre("Résultat moyen")).toBeLessThan(-2);
+  });
+
+  test("le studio s'ouvre dans le même état, et son code s'exécute", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto("/academy/quant/hedging");
+    const demo = page.locator('[data-scene="hedging"]');
+    await demo.getByRole("button", { name: "chaque mois" }).click();
+    await demo.getByRole("link", { name: "Ouvrir en grand, avec le code" }).click();
+    await expect(page).toHaveURL(/\/academy\/studio\/couverture\?rythme=21$/);
+    await expect(page.getByRole("button", { name: "chaque mois" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Exécuter" }).click();
+    await expect(page.locator("pre").filter({ hasText: /Erreur de couverture : [12]\.\d\d/ })).toBeVisible({ timeout: 90_000 });
+  });
+});
+
 test("le bouton du studio HMM reste caché", async ({ page }) => {
   // lesson-2 porte un presetTopologyYaml ; sans studioUrl, le lien ne doit pas s'afficher.
   await page.goto("/academy/hmm/lesson-2-markov-chains");

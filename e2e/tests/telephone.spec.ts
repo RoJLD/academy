@@ -13,6 +13,7 @@ const COURS = readdirSync(CONTENT)
 
 /** 360 px : un petit téléphone Android ; 390 px : un iPhone, et la largeur de la sonde de hub-apps. */
 const TAILLES = [{ width: 360, height: 740 }, { width: 390, height: 844 }];
+const STUDIOS = ["monte-carlo", "black-scholes", "couverture"];
 /** Côté d'une cible tactile, le même que dans le kit des apps (`--ui-target`). */
 const CIBLE = 44;
 
@@ -75,7 +76,7 @@ for (const viewport of TAILLES) {
       test.setTimeout(120_000);
       await page.addInitScript(() => localStorage.setItem("academia-besoins", '{"state":{"coches":["texte-aere"]},"version":1}'));
       const lecons = COURS.flatMap((c) => [c.id, ...c.lessons.filter((l) => l.status === "published").map((l) => `${c.id}/${l.id}`)]);
-      for (const adresse of ["", "besoins", "entrainement", "studio/monte-carlo", "studio/black-scholes", ...lecons]) {
+      for (const adresse of ["", "besoins", "entrainement", ...STUDIOS.map((s) => `studio/${s}`), ...lecons]) {
         await page.goto(`/academy/${adresse}`);
         await expect(page.locator("main :is(h1, h2)").first()).toBeVisible();
         await expect(page.locator("html")).toHaveClass(/aere/);
@@ -83,7 +84,7 @@ for (const viewport of TAILLES) {
       }
     });
 
-    for (const studio of ["monte-carlo", "black-scholes"]) {
+    for (const studio of STUDIOS) {
       test(`le studio ${studio} tient dans l'écran`, async ({ page }) => {
         await page.goto(`/academy/studio/${studio}`);
         await expect(page.locator("main h1")).toBeVisible();
