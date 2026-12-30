@@ -24,10 +24,18 @@
         if (choix === "dark" || (systeme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }
+        // De même pour le texte plus grand (src/store/besoinsStore.ts) : la page ne doit pas grandir sous les yeux.
+        try {
+          if (JSON.parse(localStorage.getItem("academia-besoins")).state.coches.indexOf("texte-aere") >= 0) {
+            document.documentElement.classList.add("aere");
+          }
+        } catch (e) {
+          // Rien de coché, ou stockage refusé.
+        }
       })();
     </script>
-    <script type="module" crossorigin src="/academy/assets/index-BnDVa0ky.js"></script>
-    <link rel="stylesheet" crossorigin href="/academy/assets/index-Buc0kwXe.css">
+    <script type="module" crossorigin src="/academy/assets/index-UIYIUbfg.js"></script>
+    <link rel="stylesheet" crossorigin href="/academy/assets/index-7QDHbgKE.css">
   </head>
   <body class="bg-slate-50">
     <div id="root"></div>

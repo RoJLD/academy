@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio de couverture · Academy</title>
+    <meta name="description" content="Couvrir un call vendu, chaque jour, chaque semaine ou jamais : l'erreur qui reste, les frais, et le même calcul en Python." />
+    <link rel="canonical" href="https://robin-denis.com/academy/studio/couverture" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Studio de couverture · Academy" />
+    <meta property="og:description" content="Couvrir un call vendu, chaque jour, chaque semaine ou jamais : l'erreur qui reste, les frais, et le même calcul en Python." />
+    <meta property="og:url" content="https://robin-denis.com/academy/studio/couverture" />
+    <script>
+      // Thème posé avant le premier rendu, avec la clé et la règle de src/hooks/useTheme.ts : sans ce
+      // script, un OS sombre voit d'abord le thème clair, puis une transition de couleurs.
+      (function () {
+        var choix = null;
+        try {
+          choix = localStorage.getItem("hmm-studio-theme");
+        } catch (e) {
+          // Stockage refusé par le navigateur : on suit l'OS.
+        }
+        var systeme = !choix || choix === "system";
+        if (choix === "dark" || (systeme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+        // De même pour le texte plus grand (src/store/besoinsStore.ts) : la page ne doit pas grandir sous les yeux.
+        try {
+          if (JSON.parse(localStorage.getItem("academia-besoins")).state.coches.indexOf("texte-aere") >= 0) {
+            document.documentElement.classList.add("aere");
+          }
+        } catch (e) {
+          // Rien de coché, ou stockage refusé.
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/academy/assets/index-UIYIUbfg.js"></script>
+    <link rel="stylesheet" crossorigin href="/academy/assets/index-7QDHbgKE.css">
+  </head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+  </body>
+</html>

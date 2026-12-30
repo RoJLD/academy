@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://robin-denis.com/academy/</loc></url>
   <url><loc>https://robin-denis.com/academy/entrainement</loc></url>
+  <url><loc>https://robin-denis.com/academy/besoins</loc></url>
   <url><loc>https://robin-denis.com/academy/studio/black-scholes</loc></url>
+  <url><loc>https://robin-denis.com/academy/studio/couverture</loc></url>
   <url><loc>https://robin-denis.com/academy/studio/monte-carlo</loc></url>
   <url><loc>https://robin-denis.com/academy/algebre-lineaire</loc></url>
   <url><loc>https://robin-denis.com/academy/algebre-lineaire/matrices</loc></url>
