@@ -337,6 +337,9 @@ for (const [cours, titre] of [["hmm", "long"], ["quant", "court"]] as const) {
 
 test("« Suivante » ouvre la leçon suivante en haut de page", async ({ page }) => {
   await page.goto("/academy/hmm/lesson-1-what-is-an-hmm");
+  // Le corps de la leçon arrive après son titre : avant lui, la page est trop courte pour défiler.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText("Chargement de la leçon…")).toHaveCount(0);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
   await page.getByRole("link", { name: /Markov chains.* →$/i }).click();
