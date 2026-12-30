@@ -3,6 +3,8 @@ import type { Lang } from "../../content/types";
 import { ecrire } from "../../entrainement/nombres";
 import { bilan, oublis, type Ligne } from "../../entrainement/seance";
 import { titres } from "../../entrainement/series";
+import type { Reponse } from "../../entrainement/types";
+import { useBesoin } from "../../store/besoinsStore";
 import { useEntrainement } from "../../store/entrainementStore";
 import { telecharger } from "../../telecharger";
 import { Code, Solution, type Faite } from "./Seance";
@@ -11,7 +13,10 @@ import { bouton, discret, TEXTE } from "./textes";
 const NOMS_DES_TYPES = titres(CATALOGUE.competences, COURSES);
 const jour = (at: string, lang: Lang) => new Date(at).toLocaleDateString(lang, { day: "numeric", month: "long" });
 
-function Tableau({ lignes, lang }: { lignes: Ligne[]; lang: Lang }) {
+/** Sans chronomètre, le temps n'est ni montré, ni compté dans l'ordre des types fragiles. */
+function Tableau({ reponses, lang }: { reponses: Reponse[]; lang: Lang }) {
+  const sansChrono = useBesoin("sans-chrono");
+  const lignes: Ligne[] = bilan(sansChrono ? reponses.map((r) => ({ ...r, ms: 0 })) : reponses);
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left [overflow-wrap:normal]">
@@ -20,8 +25,7 @@ function Tableau({ lignes, lang }: { lignes: Ligne[]; lang: Lang }) {
           <tr className="border-b border-slate-200">
             <th className="py-1.5 pr-3">{TEXTE.type[lang]}</th>
             <th className="py-1.5 pr-3">{TEXTE.justes[lang]}</th>
-            <th className="py-1.5 pr-3">{TEXTE.lentes[lang]}</th>
-            <th className="py-1.5">{TEXTE.temps[lang]}</th>
+            {!sansChrono && <><th className="py-1.5 pr-3">{TEXTE.lentes[lang]}</th><th className="py-1.5">{TEXTE.temps[lang]}</th></>}
           </tr>
         </thead>
         <tbody>
@@ -29,8 +33,7 @@ function Tableau({ lignes, lang }: { lignes: Ligne[]; lang: Lang }) {
             <tr key={l.type} className="border-b border-slate-200">
               <td className="py-1.5 pr-3">{NOMS_DES_TYPES[l.type] ?? l.type}</td>
               <td className="py-1.5 pr-3 tabular-nums">{l.justes}/{l.total}</td>
-              <td className="py-1.5 pr-3 tabular-nums">{l.lentes}</td>
-              <td className="py-1.5 tabular-nums">{ecrire(l.mediane / 1000, 0)} s</td>
+              {!sansChrono && <><td className="py-1.5 pr-3 tabular-nums">{l.lentes}</td><td className="py-1.5 tabular-nums">{ecrire(l.mediane / 1000, 0)} s</td></>}
             </tr>
           ))}
         </tbody>
@@ -48,7 +51,7 @@ export function Correction({ faites, lang, encore }: { faites: Faite[]; lang: La
       {faites.length === 0 ? <p>{TEXTE.aucune[lang]}</p> : (
         <>
           <p className="text-xl mb-4">{faites.length - aRevoir.length} / {faites.length} {TEXTE.justes[lang]}</p>
-          <Tableau lignes={bilan(faites.map((f) => f.reponse))} lang={lang} />
+          <Tableau reponses={faites.map((f) => f.reponse)} lang={lang} />
           <h3 className="text-lg font-semibold mt-6 mb-2">{TEXTE.aRevoir[lang]}</h3>
           {aRevoir.length === 0 && <p>{TEXTE.toutJuste[lang]}</p>}
           <ul className="space-y-3">
@@ -92,7 +95,7 @@ export function Historique({ lang }: { lang: Lang }) {
           </ul>
         </>
       )}
-      <Tableau lignes={bilan(reponses)} lang={lang} />
+      <Tableau reponses={reponses} lang={lang} />
       <p className="text-sm text-slate-600 my-3">{TEXTE.prive[lang]}</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={discret} onClick={exporter}>{TEXTE.exporter[lang]}</button>

@@ -7,6 +7,7 @@ import { COURSES } from "./content/load";
 import { tx } from "./content/text";
 import type { Lang } from "./content/types";
 import { getTitle } from "./runtimeConfig";
+import { useBesoin } from "./store/besoinsStore";
 import { useLang } from "./store/langStore";
 import { UI } from "./ui";
 
@@ -18,6 +19,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const lang = useLang((s) => s.lang);
   const setLang = useLang((s) => s.setLang);
+  const aere = useBesoin("texte-aere");
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   // pathname est relatif au basename (/academy) : "/quant/bs-pricing" -> "quant".
@@ -35,6 +37,8 @@ export default function Layout() {
   }, [open]);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  useEffect(() => { document.documentElement.classList.toggle("aere", aere); }, [aere]);
 
   const close = () => setOpen(false);
 
@@ -64,6 +68,7 @@ export default function Layout() {
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-2">
+            <Link to="/besoins" onClick={close} className={navCls(current === "besoins")}>{UI.needs[lang]}</Link>
             <div className="flex gap-1">
               {(["fr", "en"] as Lang[]).map((l) => (
                 <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}

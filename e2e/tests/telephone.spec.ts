@@ -45,7 +45,8 @@ function defauts(page: Page): Promise<string[]> {
     // Les liens au fil d'une phrase gardent leur taille (WCAG 2.5.8 les excepte).
     for (const e of document.querySelectorAll("button, input, aside a, main a")) {
       if (e.matches("p a, li a")) continue;
-      const r = e.getBoundingClientRect();
+      // Une case dans son libellé se touche par tout le libellé.
+      const r = (e.closest("label") ?? e).getBoundingClientRect();
       if (r.width > 0 && (r.height < cible - 0.5 || r.width < cible - 0.5)) {
         out.push(`${nom(e)} : cible de ${Math.round(r.width)} x ${Math.round(r.height)} px`);
       }
@@ -62,6 +63,24 @@ for (const viewport of TAILLES) {
       await page.goto("/academy/");
       await expect(page.locator("main h2").first()).toBeVisible();
       expect(await defauts(page)).toEqual([]);
+    });
+
+    test("mes besoins tient dans l'écran", async ({ page }) => {
+      await page.goto("/academy/besoins");
+      await expect(page.locator("main h2")).toBeVisible();
+      expect(await defauts(page)).toEqual([]);
+    });
+
+    test("en texte plus grand, rien ne sort de l'écran", async ({ page }) => {
+      test.setTimeout(120_000);
+      await page.addInitScript(() => localStorage.setItem("academia-besoins", '{"state":{"coches":["texte-aere"]},"version":1}'));
+      const lecons = COURS.flatMap((c) => [c.id, ...c.lessons.filter((l) => l.status === "published").map((l) => `${c.id}/${l.id}`)]);
+      for (const adresse of ["", "besoins", "entrainement", "studio/monte-carlo", "studio/black-scholes", ...lecons]) {
+        await page.goto(`/academy/${adresse}`);
+        await expect(page.locator("main :is(h1, h2)").first()).toBeVisible();
+        await expect(page.locator("html")).toHaveClass(/aere/);
+        expect.soft(await defauts(page), adresse).toEqual([]);
+      }
     });
 
     for (const studio of ["monte-carlo", "black-scholes"]) {

@@ -6,6 +6,7 @@ import { graine } from "../../entrainement/hasard";
 import { conseil, programme, type Programme } from "../../entrainement/methode";
 import { parType, questionsDeCours } from "../../entrainement/series";
 import type { Methode } from "../../entrainement/types";
+import { useBesoin } from "../../store/besoinsStore";
 import { useEntrainement } from "../../store/entrainementStore";
 import { nomDuDomaine, NOTIONS } from "./Fraicheur";
 import { bouton, METHODES, RAISONS, TEXTE } from "./textes";
@@ -18,13 +19,14 @@ const DOMAINES = [...new Set(PROPOSEES.map((n) => n.domaine))];
 /** Une notion au choix, et la méthode conseillée pour elle. On peut toujours en prendre une autre. */
 export function Travail({ lang, travailler }: { lang: Lang; travailler: (m: Methode, p: Programme) => void }) {
   const reponses = useEntrainement((s) => s.reponses);
+  const exempleDabord = useBesoin("exemple-d-abord");
   const [type, setType] = useState(() => (aRafraichir(PROPOSEES, memoires(reponses), Date.now())[0] ?? PROPOSEES[0]).type);
   const [autre, setAutre] = useState<Methode | null>(null);
   const conseille = useMemo(() => conseil(reponses, type, Date.now()), [reponses, type]);
   const methode = autre ?? conseille.methode;
   const commencer = () => travailler(methode, programme(
     graine(Math.floor(Math.random() * 2 ** 32)), methode, PROPOSEES.find((n) => n.type === type)!, PROPOSEES,
-    parType(questionsDeCours(COURSES, CATALOGUE.competences, true)), reponses,
+    parType(questionsDeCours(COURSES, CATALOGUE.competences, true)), reponses, exempleDabord,
   ));
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
@@ -44,7 +46,7 @@ export function Travail({ lang, travailler }: { lang: Lang; travailler: (m: Meth
           <option key={m} value={m}>{METHODES[m][lang]}{m === conseille.methode && ` (${TEXTE.conseillee[lang]})`}</option>
         ))}
       </select>
-      <p className="text-sm text-slate-600 mb-4">{RAISONS[conseille.raison][lang]}</p>
+      <p className="text-sm text-slate-600 mb-4">{RAISONS[conseille.raison][lang]}{exempleDabord && methode !== "exemple" && ` ${TEXTE.exempleDabord[lang]}`}</p>
       <button type="button" className={bouton} onClick={commencer}>{TEXTE.travailler[lang]}</button>
     </section>
   );

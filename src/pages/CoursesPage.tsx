@@ -7,12 +7,14 @@ import { aReprendre } from "../content/ordre";
 import { tx } from "../content/text";
 import { useTitre } from "../hooks/useTitre";
 import { useAcademyStore } from "../store/academyStore";
+import { useBesoin } from "../store/besoinsStore";
 import { useLang } from "../store/langStore";
 import { of } from "../store/progress";
 import { UI } from "../ui";
 
 export default function CoursesPage() {
   const lang = useLang((s) => s.lang);
+  const sansChrono = useBesoin("sans-chrono");
   const progress = useAcademyStore((s) => s.progress);
   const derniere = useAcademyStore((s) => s.derniere);
   const cours = derniere ? getCourse(derniere.cours)?.manifest : undefined;
@@ -29,8 +31,8 @@ export default function CoursesPage() {
         </Link>
       )}
       <Link to="/entrainement" className="block p-4 mb-8 border rounded-md border-slate-200 bg-white hover:border-brand-400 hover:shadow-sm">
-        <h3 className="font-semibold text-base mb-1">{TEXTE.titre[lang]}</h3>
-        <p className="text-sm text-slate-600">{TEXTE.intro[lang]}</p>
+        <h3 className="font-semibold text-base mb-1">{(sansChrono ? TEXTE.titreSansChrono : TEXTE.titre)[lang]}</h3>
+        <p className="text-sm text-slate-600">{(sansChrono ? TEXTE.introSansChrono : TEXTE.intro)[lang]}</p>
       </Link>
       {groupByCollection(COURSES, CATALOGUE.collections).map(({ collection, courses }) => (
         <section key={collection?.id ?? "autres"} className="mb-8" aria-label={collection ? tx(collection.title, lang) : UI.otherCourses[lang]}>

@@ -47,6 +47,15 @@ describe("le programme d'une séance", () => {
     }
   });
 
+  it("« un exemple d'abord » ouvre chaque méthode, sans redemander l'exemple", () => {
+    for (const n of toutes) for (const m of ["exemple", "questions", "melange"] as const) {
+      const p = programme(graine(5), m, n, toutes, tirages, [rep(0)], true), ou = `${n.type}, ${m}`;
+      expect(p.exemple?.type, ou).toBe(n.type);
+      expect(p.questions.length, ou).toBeGreaterThan(0);
+      expect(p.questions.map(cle), ou).not.toContain(cle(p.exemple!));
+    }
+  });
+
   it("le mélange alterne avec les notions déjà réussies du domaine, sinon d'ailleurs", () => {
     const types = (reponses: Reponse[]) => programme(graine(1), "melange", notion(T), toutes, tirages, reponses).questions.map((q) => q.type);
     expect(types([rep(0), rep(0, "juste", "calcul.produit"), rep(0, "juste", "python.liste"), rep(0, "faux", "calcul.division")]))

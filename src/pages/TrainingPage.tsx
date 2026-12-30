@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Correction, Historique } from "../components/entrainement/Bilan";
 import { Fraicheur } from "../components/entrainement/Fraicheur";
 import { Grades, Verdict } from "../components/entrainement/Grades";
@@ -13,10 +14,14 @@ import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrain
 import type { Programme } from "../entrainement/methode";
 import type { Epreuve, ExpertiseId, Methode, Palier, Question, SerieId } from "../entrainement/types";
 import { useTitre } from "../hooks/useTitre";
+import { useBesoin } from "../store/besoinsStore";
 import { useEntrainement } from "../store/entrainementStore";
 import { useLang } from "../store/langStore";
+import { UI } from "../ui";
 
 const DUREES = [2, 5, 10];
+/** Sans chronomètre, une séance se compte en questions. */
+const NOMBRES = [5, 10, 20];
 
 const auHasard = () => graine(Math.floor(Math.random() * 2 ** 32));
 
@@ -25,10 +30,13 @@ type Etape = { nom: "choix" } | { nom: "bilan"; faites: Faite[]; epreuve?: Epreu
 
 export default function TrainingPage() {
   const lang = useLang((s) => s.lang);
-  useTitre(TEXTE.titre[lang]);
+  const sansChrono = useBesoin("sans-chrono");
+  const titre = (sansChrono ? TEXTE.titreSansChrono : TEXTE.titre)[lang];
+  useTitre(titre);
   const noterEpreuve = useEntrainement((s) => s.noterEpreuve);
   const [series, setSeries] = useState<SerieId[]>(["calcul", "probabilites", "cours"]);
   const [duree, setDuree] = useState(5);
+  const [nombre, setNombre] = useState(10);
   const [etape, setEtape] = useState<Etape>({ nom: "choix" });
   const cours = useMemo(() => questionsDeCours(COURSES, CATALOGUE.competences), []);
   const enCours = etape.nom === "test" ? etape.epreuve : undefined;
@@ -46,7 +54,8 @@ export default function TrainingPage() {
 
   const basculer = (s: SerieId) => setSeries((l) => (l.includes(s) ? l.filter((x) => x !== s) : [...l, s]));
   const commencer = () => setEtape({
-    nom: "test", fin: Date.now() + duree * 60_000, suivante: suite(series, auHasard(), cours),
+    nom: "test", fin: sansChrono ? Infinity : Date.now() + duree * 60_000, total: sansChrono ? nombre : undefined,
+    suivante: suite(series, auHasard(), cours),
   });
   const surprendre = () => setEtape({
     nom: "test", fin: Infinity, total: SURPRISES, surprise: true,
@@ -68,10 +77,13 @@ export default function TrainingPage() {
 
   return (
     <div className="max-w-3xl text-slate-800">
-      <h2 className="text-2xl font-semibold text-slate-900 mb-1">{TEXTE.titre[lang]}</h2>
+      <h2 className="text-2xl font-semibold text-slate-900 mb-1">{titre}</h2>
       {etape.nom === "choix" && (
         <>
-          <p className="text-slate-600 mb-6">{TEXTE.intro[lang]}</p>
+          <p className="text-slate-600 mb-6">
+            {(sansChrono ? TEXTE.introSansChrono : TEXTE.intro)[lang]}
+            {sansChrono && <>{" "}{TEXTE.selonBesoins[lang]} <Link to="/besoins" className="text-brand-700 underline">{UI.needs[lang]}</Link>.</>}
+          </p>
           <fieldset className="mb-6">
             <legend className="font-semibold mb-2">{TEXTE.series[lang]}</legend>
             {SERIES.map((s) => (
@@ -81,11 +93,12 @@ export default function TrainingPage() {
             ))}
           </fieldset>
           <fieldset className="mb-6">
-            <legend className="font-semibold mb-2">{TEXTE.duree[lang]}</legend>
+            <legend className="font-semibold mb-2">{(sansChrono ? TEXTE.nombre : TEXTE.duree)[lang]}</legend>
             <div className="flex gap-6">
-              {DUREES.map((d) => (
+              {(sansChrono ? NOMBRES : DUREES).map((d) => (
                 <label key={d} className="tap flex items-center gap-2 py-1.5">
-                  <input type="radio" name="duree" checked={duree === d} onChange={() => setDuree(d)} /> {d} min
+                  <input type="radio" name="duree" checked={(sansChrono ? nombre : duree) === d}
+                         onChange={() => (sansChrono ? setNombre : setDuree)(d)} /> {d}{!sansChrono && " min"}
                 </label>
               ))}
             </div>

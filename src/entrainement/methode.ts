@@ -52,20 +52,17 @@ function voisines(notion: Notion, toutes: Notion[], reponses: Reponse[]): Notion
   return [proches.filter((n) => reussies.has(n.type)), autres.filter((n) => reussies.has(n.type)), proches].find((l) => l.length) ?? [];
 }
 
-/** Les questions d'une séance sur une notion, selon la méthode. */
+/** Les questions d'une séance sur une notion, selon la méthode. `exempleDabord` : un exemple corrigé ouvre chaque méthode. */
 export function programme(
-  h: Hasard, methode: Methode, notion: Notion, toutes: Notion[], tirages: Map<string, Tirage[]>, reponses: Reponse[],
+  h: Hasard, methode: Methode, notion: Notion, toutes: Notion[], tirages: Map<string, Tirage[]>, reponses: Reponse[], exempleDabord = false,
 ): Programme {
   const de = (n: Notion) => tirages.get(n.type) ?? [], vues = new Set<string>(), n = LONGUEUR[methode];
-  if (methode === "exemple") {
-    const [exemple, ...questions] = distinctes(h, de(notion), n + 1, vues);
-    return { exemple, questions };
-  }
-  if (methode === "questions") return { questions: distinctes(h, de(notion), n, vues) };
+  const [exemple] = methode === "exemple" || exempleDabord ? distinctes(h, de(notion), 1, vues) : [];
+  if (methode !== "melange") return { exemple, questions: distinctes(h, de(notion), n, vues) };
   const siennes = distinctes(h, de(notion), n / 2, vues);
   // Une question par voisine d'abord, pour varier autant que possible.
   const autres: Question[] = [];
   const l = melanger(h, voisines(notion, toutes, reponses));
   for (let i = 0; i < 10 * l.length && autres.length < siennes.length; i++) autres.push(...distinctes(h, de(l[i % l.length]), 1, vues));
-  return { questions: siennes.flatMap((q, i) => (autres[i] ? [q, autres[i]] : [q])) };
+  return { exemple, questions: siennes.flatMap((q, i) => (autres[i] ? [q, autres[i]] : [q])) };
 }

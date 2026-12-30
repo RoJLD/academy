@@ -18,6 +18,14 @@
         if (choix === "dark" || (systeme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }
+        // De même pour le texte plus grand (src/store/besoinsStore.ts) : la page ne doit pas grandir sous les yeux.
+        try {
+          if (JSON.parse(localStorage.getItem("academia-besoins")).state.coches.indexOf("texte-aere") >= 0) {
+            document.documentElement.classList.add("aere");
+          }
+        } catch (e) {
+          // Rien de coché, ou stockage refusé.
+        }
       })();
     </script>
   </head>

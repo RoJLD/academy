@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Lang } from "../../content/types";
 import { EXPERTISES, grade, gradeMetier, JOURS, joursReussis, METIERS, minutes, PALIERS, SEUIL } from "../../entrainement/grades";
 import type { Epreuve, ExpertiseId, Palier } from "../../entrainement/types";
+import { useBesoin } from "../../store/besoinsStore";
 import { useEntrainement } from "../../store/entrainementStore";
 import { FraicheurDe } from "./Fraicheur";
 import { bouton, GRADES, NOMS, TEXTE } from "./textes";
@@ -11,10 +12,11 @@ const nomDe = (g: Palier | 0 | null, lang: Lang) => (g ? GRADES[g][lang] : TEXTE
 /** Le grade de chaque expertise, l'épreuve pour l'obtenir, et le grade par métier. */
 export function Grades({ lang, passer }: { lang: Lang; passer: (e: ExpertiseId, p: Palier) => void }) {
   const epreuves = useEntrainement((s) => s.epreuves);
+  const sansChrono = useBesoin("sans-chrono");
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
       <h3 className="text-lg font-semibold mb-1">{TEXTE.grades[lang]}</h3>
-      <p className="text-slate-600 mb-4">{TEXTE.gradesIntro[lang]} {TEXTE.calculatrice[lang]} {TEXTE.lireNonEcrire[lang]}</p>
+      <p className="text-slate-600 mb-4">{TEXTE.gradesIntro[lang]} {TEXTE.calculatrice[lang]} {TEXTE.lireNonEcrire[lang]}{sansChrono && ` ${TEXTE.epreuveChrono[lang]}`}</p>
       <ul className="space-y-3">
         {EXPERTISES.map((e) => <Expertise key={e} id={e} lang={lang} passer={passer} />)}
         {METIERS.map((m) => {
