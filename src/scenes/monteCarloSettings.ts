@@ -1,5 +1,6 @@
-/** Réglages de la scène Monte-Carlo, et leur écriture dans l'adresse du studio : un lien ouvre la scène
- *  dans l'état où on l'a laissée. */
+/** Réglages de la scène Monte-Carlo, et leur écriture dans l'adresse du studio. */
+import { readRange, writeQuery } from "./query";
+
 export interface Settings {
   /** Volatilité annuelle, en %. */
   sigma: number;
@@ -24,28 +25,19 @@ export const RANGES = {
   r: { name: "taux", min: 0, max: 8, step: 1 },
 } as const;
 
-/** Une valeur absente, illisible, hors bornes ou entre deux crans rend le réglage de départ. */
+const KEYS = ["sigma", "months", "k", "r"] as const;
+
 export function readSettings(query: URLSearchParams): Settings {
   const out = { ...DEFAULTS };
-  for (const key of ["sigma", "months", "k", "r"] as const) {
-    const { name, min, max, step } = RANGES[key];
-    const text = query.get(name);
-    const v = Number(text);
-    if (text?.trim() && v >= min && v <= max && (v - min) % step === 0) out[key] = v;
-  }
+  for (const key of KEYS) out[key] = readRange(query, RANGES[key], DEFAULTS[key]);
   const n = Number(query.get("trajectoires"));
   if (COUNTS.includes(n)) out.n = n;
   return out;
 }
 
-/** Seuls les réglages qui diffèrent du départ sont écrits. */
 export function writeSettings(s: Settings): string {
-  const query = new URLSearchParams();
-  for (const key of ["sigma", "months", "k", "r"] as const) {
-    if (s[key] !== DEFAULTS[key]) query.set(RANGES[key].name, String(s[key]));
-  }
-  if (s.n !== DEFAULTS.n) query.set("trajectoires", String(s.n));
-  return query.toString();
+  return writeQuery([...KEYS.map((key) => [RANGES[key].name, s[key], DEFAULTS[key]] as [string, number, number]),
+                     ["trajectoires", s.n, DEFAULTS.n]]);
 }
 
 /** Le calcul de la scène, en Python : ce que montre et exécute le studio. */

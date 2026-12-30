@@ -92,7 +92,7 @@ Une vidéo s'écrit en un bloc ` ```video nom ` : son titre sur la première lig
 démo filmée a changé (`scripts/videos.json`).
 
 Une démo peut aussi s'ouvrir en grand, avec son code : c'est un studio, une page sous `/studio/` dont les réglages
-sont dans l'adresse (`src/pages/MonteCarloStudioPage.tsx`).
+sont dans l'adresse (`src/components/academy/Studio.tsx`, et une page par studio dans `src/pages/`).
 
 Les catégories sont dans `content/_collections.json`, les compétences dans `content/_competences.json`.
 Une leçon peut aussi être un composant (`kind: "component"`, un fichier de `src/lessons/<cours>/` avec un seul export), comme
