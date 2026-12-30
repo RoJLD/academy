@@ -2,6 +2,16 @@ La formule de Black-Scholes donne le prix d'une option européenne en une ligne 
 
 Une option **européenne** s'exerce seulement à l'échéance. Le **call** donne le droit d'acheter l'action au prix K, le **put** celui de la vendre au prix K.
 
+```video black-scholes
+Black-Scholes en 44 secondes
+Que vaut une option ? Ce que coûte sa couverture. C'est toute l'idée de Black et Scholes.
+La courbe bleue donne le prix du call. Sa pente est le delta : la quantité d'action à détenir pour se couvrir. Quand l'action monte, le delta monte aussi.
+À l'approche de l'échéance, la courbe descend vers le gain final. L'acheteur perd la valeur temps, jour après jour.
+Quand la volatilité monte, la courbe monte partout. Le call et le put valent plus cher.
+Le piège en entretien : le rendement que tu attends de l'action n'entre pas dans la formule. La couverture l'élimine.
+À toi : écris la formule en Python, directement dans la leçon.
+```
+
 ## L'idée : le prix d'une couverture
 
 Tu vends un call. Si l'action monte, tu perds sur l'option. Pour compenser, tu détiens un peu d'action, juste assez pour que les deux variations s'annulent. En ajustant cette quantité sans cesse, tu supprimes le risque.
