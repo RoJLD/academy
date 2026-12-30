@@ -33,7 +33,7 @@ html.aere {
   font-size: 118.75%; /* 19 px au lieu de 16 */
 }
 
-html.aere main :is(p, li, dd, button, label, input, select) {
+html.aere main :is(p, li, dd, button, label, label span, input, select) {
   line-height: 1.8;
   letter-spacing: 0.015em;
   word-spacing: 0.06em;

@@ -68,7 +68,6 @@ export default function Layout() {
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-2">
-            <Link to="/besoins" onClick={close} className={navCls(current === "besoins")}>{UI.needs[lang]}</Link>
             <div className="flex gap-1">
               {(["fr", "en"] as Lang[]).map((l) => (
                 <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
@@ -76,6 +75,10 @@ export default function Layout() {
                   {l.toUpperCase()}
                 </button>
               ))}
+              <Link to="/besoins" onClick={close} aria-current={current === "besoins" ? "page" : undefined}
+                    className={"tap ml-auto inline-flex items-center px-2 py-1 rounded text-xs " + (current === "besoins" ? "bg-brand-600 text-white" : "bg-slate-800 text-slate-300")}>
+                {UI.needs[lang]}
+              </Link>
             </div>
             <ThemeToggle />
             <div className="text-xs text-slate-400">v{__APP_VERSION__}</div>
