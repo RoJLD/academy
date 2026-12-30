@@ -14,7 +14,7 @@ export function Grades({ lang, passer }: { lang: Lang; passer: (e: ExpertiseId, 
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
       <h3 className="text-lg font-semibold mb-1">{TEXTE.grades[lang]}</h3>
-      <p className="text-slate-600 mb-4">{TEXTE.gradesIntro[lang]}</p>
+      <p className="text-slate-600 mb-4">{TEXTE.gradesIntro[lang]} {TEXTE.calculatrice[lang]} {TEXTE.lireNonEcrire[lang]}</p>
       <ul className="space-y-3">
         {EXPERTISES.map((e) => <Expertise key={e} id={e} lang={lang} passer={passer} />)}
         {METIERS.map((m) => {

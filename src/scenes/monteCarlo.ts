@@ -2,6 +2,8 @@
  *  Le hasard vient d'une graine : bouger un réglage garde les mêmes tirages, donc on voit l'effet du
  *  réglage et pas celui d'un nouveau tirage. */
 
+import { value } from "./blackScholes";
+
 export interface Params {
   s0: number;
   k: number;
@@ -79,15 +81,6 @@ export function simulate({ s0, k, r, sigma, t, n, seed }: Params): Simulation {
   return { paths, price, margin: 1.96 * Math.sqrt(variance / n), above: above / n };
 }
 
-/** Fonction de répartition de la loi normale (Abramowitz et Stegun, 26.2.17 ; erreur < 1e-7). */
-function normalCdf(x: number): number {
-  const y = 1 / (1 + 0.2316419 * Math.abs(x));
-  const poly = y * (0.31938153 + y * (-0.356563782 + y * (1.781477937 + y * (-1.821255978 + y * 1.330274429))));
-  const tail = (Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI)) * poly;
-  return x >= 0 ? 1 - tail : tail;
-}
-
 export function blackScholesCall({ s0, k, r, sigma, t }: Omit<Params, "n" | "seed">): number {
-  const d1 = (Math.log(s0 / k) + (r + (sigma * sigma) / 2) * t) / (sigma * Math.sqrt(t));
-  return s0 * normalCdf(d1) - k * Math.exp(-r * t) * normalCdf(d1 - sigma * Math.sqrt(t));
+  return value({ kind: "call", s: s0, k, r, sigma, t }).price;
 }

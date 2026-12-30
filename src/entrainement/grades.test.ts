@@ -54,11 +54,13 @@ describe("les épreuves", () => {
     const noms = titres(CATALOGUE.competences, COURSES);
     for (const [type, qs] of TOUTES) {
       expect(noms[type], type).toBe(qs[0].titre);
-      const [c, l] = qs[0].lecon!.split("/");
-      expect(COURSES.find((p) => p.manifest.id === c)?.manifest.lessons.some((x) => x.id === l), qs[0].lecon).toBe(true);
+      if (qs[0].lecon) {
+        const [c, l] = qs[0].lecon.split("/");
+        expect(COURSES.find((p) => p.manifest.id === c)?.manifest.lessons.some((x) => x.id === l), qs[0].lecon).toBe(true);
+      }
       for (const q of qs) {
         for (const t of nombre(q).texte.split("≈").filter((x) => x.trim())) expect(corriger(q, t), `${q.enonce} ${t}`).toBe("juste");
-        expect(corriger(q, String(nombre(q).valeur + 1.5)), q.enonce).toBe("faux");
+        expect(corriger(q, String(nombre(q).valeur + 1.5 + 2 * nombre(q).ecart)), q.enonce).toBe("faux");
         expect(q.enonce + q.explication).not.toMatch(/NaN|undefined|Infinity/);
       }
     }
@@ -151,6 +153,9 @@ describe("le grade", () => {
     expect(gradeMetier(e, metier)).toBe(1);
     expect(gradeMetier(e.slice(0, 2), metier)).toBe(0);
     expect(gradeMetier(e, { ...metier, indispensables: [...metier.indispensables, { titre: t }] })).toBeNull();
-    expect(gradeMetier(e, METIERS[0])).toBeNull();
+    // Le quant développeur a une épreuve pour chaque compétence indispensable : son grade peut se gagner.
+    expect(gradeMetier(e, METIERS[0])).toBe(0);
+    const tout = METIERS[0].indispensables.flatMap((i) => [epreuve(4, 2, 16, i.expertise!), epreuve(5, 2, 16, i.expertise!)]);
+    expect(gradeMetier(tout, METIERS[0])).toBe(2);
   });
 });

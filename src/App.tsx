@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./Layout";
+import BlackScholesStudioPage from "./pages/BlackScholesStudioPage";
 import CoursePage from "./pages/CoursePage";
 import CoursesPage from "./pages/CoursesPage";
 import LessonPage from "./pages/LessonPage";
@@ -11,6 +12,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<CoursesPage />} />
+        <Route path="studio/black-scholes" element={<BlackScholesStudioPage />} />
         <Route path="studio/monte-carlo" element={<MonteCarloStudioPage />} />
         <Route path="entrainement" element={<TrainingPage />} />
         <Route path=":courseId" element={<CoursePage />} />

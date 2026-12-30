@@ -5,6 +5,7 @@ import sql from "./banque/sql.json";
 import { MODELES as CALCUL, questionCalcul, tirerCalcul } from "./calcul";
 import { CALCUL_CONFIRME, CALCUL_SENIOR, PROBA_CONFIRME, PROBA_SENIOR } from "./difficiles";
 import { melanger, parmi, pese, type Hasard } from "./hasard";
+import { courants, difficiles, METIER_IDS, questionMetier, tousLesModeles } from "./metier";
 import { MODELES as PROBABILITES, questionProba, tirerProbabilite } from "./probabilites";
 import type { Question, SerieId } from "./types";
 
@@ -12,7 +13,7 @@ export type Tirage = (h: Hasard) => Question;
 type Competences = { id: string; title: Txt }[];
 interface Fiche { type: string; titre: string; code: string; options: string[]; correct: number; explication: string }
 
-export const SERIES: SerieId[] = ["calcul", "probabilites", "cours", "python", "sql"];
+export const SERIES: SerieId[] = ["calcul", "probabilites", "cours", "python", "sql", ...METIER_IDS];
 
 /** Les cours dont les quiz nourrissent la série « cours » : ce qu'un test de maths d'entretien demande. */
 export const COURS = ["probabilites", "statistiques", "algebre-lineaire", "processus-stochastiques"];
@@ -49,7 +50,7 @@ export function questionsDeCours(packs: CoursePack[], competences: Competences, 
 export function titres(competences: Competences, packs: CoursePack[]): Record<string, string> {
   return Object.fromEntries([
     ...packs.map(({ manifest: m }) => [typeDeCours(m.id), tx(m.title, "fr")]),
-    ...[...CALCUL, ...CALCUL_CONFIRME, ...CALCUL_SENIOR, ...PROBABILITES, ...PROBA_CONFIRME, ...PROBA_SENIOR, ...python, ...sql.questions].map((x) => [x.type, x.titre]),
+    ...[...CALCUL, ...CALCUL_CONFIRME, ...CALCUL_SENIOR, ...PROBABILITES, ...PROBA_CONFIRME, ...PROBA_SENIOR, ...tousLesModeles(), ...python, ...sql.questions].map((x) => [x.type, x.titre]),
     ...competences.map((c) => [typeDeCours("", c.id), tx(c.title, "fr")]),
   ]);
 }
@@ -71,6 +72,10 @@ export function suite(series: SerieId[], h: Hasard, cours: Tirage[]): () => Ques
     cours: paquet(h, cours),
     python: paquet(h, PYTHON),
     sql: paquet(h, SQL),
+    cpp: () => questionMetier("cpp", parmi(h, courants("cpp")), h),
+    taux: () => questionMetier("taux", parmi(h, courants("taux")), h),
+    valorisation: () => questionMetier("valorisation", parmi(h, courants("valorisation")), h),
+    risque: () => questionMetier("risque", parmi(h, courants("risque")), h),
   };
   return () => sources[parmi(h, series)]();
 }
@@ -85,6 +90,7 @@ function sources(cours: Tirage[]): Map<string, Source[]> {
   const parDomaine = new Map<string, Source[]>([
     ["calcul", CALCUL.map((m) => ({ type: m.type, tirer: (x) => questionCalcul(m, x) }))],
     ["probabilites", PROBABILITES.map((m) => ({ type: m.type, tirer: (x) => questionProba(m, x) }))],
+    ...METIER_IDS.map((id): [string, Source[]] => [id, courants(id).map((m) => ({ type: m.type, tirer: (x) => questionMetier(id, m, x) }))]),
   ]);
   for (const tirer of [...PYTHON, ...SQL, ...cours]) {
     const { serie, type } = tirer(() => 0), id = serie === "cours" ? type : serie;
@@ -139,6 +145,10 @@ export function notions(packs: CoursePack[], competences: Competences): Notion[]
   const toutes = [
     ...tirees("calcul", "calcul-mental", CALCUL), ...tirees("calcul", "calcul-mental", [...CALCUL_CONFIRME, ...CALCUL_SENIOR], true),
     ...tirees("probabilites", "probabilites", PROBABILITES), ...tirees("probabilites", "probabilites", [...PROBA_CONFIRME, ...PROBA_SENIOR], true),
+    ...METIER_IDS.flatMap((id) => [
+      ...courants(id).map((m): Notion => ({ type: m.type, titre: m.titre, domaine: id, lecon: m.lecon })),
+      ...difficiles(id).map((m): Notion => ({ type: m.type, titre: m.titre, domaine: id, lecon: m.lecon, epreuve: true })),
+    ]),
     ...posees,
   ];
   return [...new Map([...toutes].reverse().map((n) => [n.type, n])).values()].reverse();
