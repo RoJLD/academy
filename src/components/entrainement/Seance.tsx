@@ -81,7 +81,7 @@ export function Seance({ fin, suivante, lang, finir, total, surprise }: {
                    inputMode={question.serie === "calcul" ? "decimal" : "text"}
                    className="border border-slate-400 rounded px-3 py-2 w-40 min-h-11 bg-white text-base" />
             <button type="submit" className={bouton} disabled={!saisie.trim()}>{TEXTE.valider[lang]}</button>
-            {question.serie !== "calcul" && <span className="text-sm text-slate-600 basis-full">{TEXTE.aide[lang]}</span>}
+            {question.serie === "probabilites" && <span className="text-sm text-slate-600 basis-full">{TEXTE.aide[lang]}</span>}
             {illisible && <span role="alert" className="text-sm text-slate-800 basis-full">{TEXTE.illisible[lang]}</span>}
           </form>
         ) : (

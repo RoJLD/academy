@@ -134,9 +134,9 @@ describe("les séries", () => {
     expect(deCours.size).toBeGreaterThan(new Set(cours.map((t) => t(() => 0).type)).size);
     const suivante = surprise(graine(5), tous);
     for (let tour = 0; tour < 3; tour++) {
-      const qs = Array.from({ length: deCours.size + 4 }, suivante);
+      const qs = Array.from({ length: deCours.size + 8 }, suivante);
       expect(new Set(qs.filter((q) => q.serie === "cours").map((q) => q.type))).toEqual(deCours);
-      expect(qs.filter((q) => q.serie !== "cours").map((q) => q.serie).sort()).toEqual(["calcul", "probabilites", "python", "sql"]);
+      expect(qs.filter((q) => q.serie !== "cours").map((q) => q.serie).sort()).toEqual(["calcul", "cpp", "probabilites", "python", "risque", "sql", "taux", "valorisation"]);
       for (const q of qs) expect(noms[q.type], q.type).toBe(q.titre);
     }
   });
