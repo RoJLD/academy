@@ -73,10 +73,10 @@
       "level": "Analyze",
       "prompt": "Les erreurs ont une variance inégale, sans lien avec X en moyenne. Quelle est la conséquence ?",
       "options": [
-        "La pente est biaisée",
-        "On ne peut plus calculer la pente",
+        "La pente est biaisée, les erreurs-types habituelles restent justes",
+        "La pente et les erreurs-types habituelles sont biaisées",
         "Les erreurs-types habituelles sont fausses, la pente reste sans biais",
-        "Aucune"
+        "Aucune, tant que l'échantillon est assez grand"
       ],
       "correct": 2,
       "concept": "hétéroscédasticité",

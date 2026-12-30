@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "A factorial HMM's hidden state is…",
       "options": [
-        "a single integer",
+        "one integer up to D",
         "a tuple over D chains",
-        "an emission",
-        "a covariate"
+        "a mixture of D emissions",
+        "a vector of covariates"
       ],
       "correct": 1,
       "concept": "factored state",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Factoring assumes the chains are…",
       "options": [
-        "identical",
+        "identical, with one shared transition matrix",
         "evolving in parallel with separate transitions",
-        "a single chain",
-        "directly observed"
+        "nested, each one inside the previous one",
+        "directly observed at every step"
       ],
       "correct": 1,
       "concept": "parallel chains",

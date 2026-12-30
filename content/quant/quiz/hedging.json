@@ -43,20 +43,20 @@
       },
       "options": [
         {
-          "fr": "le prix",
-          "en": "the price"
+          "fr": "la sensibilité du prix au sous-jacent",
+          "en": "the price's sensitivity to the underlying"
         },
         {
           "fr": "la sensibilité du delta au sous-jacent",
           "en": "the delta's sensitivity to the underlying"
         },
         {
-          "fr": "la valeur temps",
-          "en": "the time value"
+          "fr": "la perte de valeur due au temps qui passe",
+          "en": "the value lost as time goes by"
         },
         {
-          "fr": "le taux",
-          "en": "the rate"
+          "fr": "la sensibilité du prix au taux",
+          "en": "the price's sensitivity to the rate"
         }
       ],
       "correct": 1,
@@ -77,20 +77,20 @@
       },
       "options": [
         {
-          "fr": "perdre à chaque mouvement",
-          "en": "lose on every move"
+          "fr": "perdre sur les grands mouvements, mais encaisser du theta",
+          "en": "lose on large moves, but earn theta"
         },
         {
           "fr": "gagner sur les grands mouvements, mais payer du theta",
           "en": "gain on large moves, but pay theta"
         },
         {
-          "fr": "rester insensible",
-          "en": "stay insensitive"
+          "fr": "rester insensible, car le delta est couvert",
+          "en": "stay insensitive, as delta is hedged"
         },
         {
-          "fr": "doubler le delta",
-          "en": "double the delta"
+          "fr": "gagner à la hausse et perdre autant à la baisse",
+          "en": "gain on the way up and lose as much on the way down"
         }
       ],
       "correct": 1,
@@ -111,20 +111,20 @@
       },
       "options": [
         {
-          "fr": "optimal",
-          "en": "optimal"
+          "fr": "optimal — l'erreur de couverture tombe à zéro sans rien coûter",
+          "en": "optimal — the hedging error falls to zero at no extra cost"
         },
         {
-          "fr": "sous-optimal — les coûts explosent, on rebalance par bandes/seuils",
-          "en": "sub-optimal — costs blow up, so you rebalance within bands/thresholds"
+          "fr": "sous-optimal — les coûts explosent, on rebalance par seuils",
+          "en": "sub-optimal — costs blow up, so you rebalance at thresholds"
         },
         {
-          "fr": "impossible",
-          "en": "impossible"
+          "fr": "sous-optimal — le gamma change de signe à chaque transaction",
+          "en": "sub-optimal — gamma changes sign at every transaction"
         },
         {
-          "fr": "sans effet",
-          "en": "irrelevant"
+          "fr": "sans effet — les coûts se compensent d'un jour à l'autre",
+          "en": "irrelevant — costs offset each other from day to day"
         }
       ],
       "correct": 1,

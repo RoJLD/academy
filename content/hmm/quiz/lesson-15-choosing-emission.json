@@ -22,8 +22,8 @@
       "prompt": "Why can one fat-tailed fold ruin the held-out log-likelihood of a Gaussian HMM?",
       "options": [
         "The Gaussian gives near-zero density to tail observations",
-        "Baum-Welch does not converge on small folds",
-        "The transition matrix becomes singular",
+        "Baum-Welch does not converge on folds with large moves",
+        "The transition matrix becomes singular on that fold",
         "The number of states changes between folds"
       ],
       "correct": 0,
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "In the ETH case study, a Student-T HMM is stable and a non-homogeneous Student-T HMM adds essentially nothing. What follows?",
       "options": [
-        "The data has no regimes",
+        "The data has no regimes, so an HMM is the wrong model",
         "The emission drives the result, not the transition structure",
-        "Skew-T should replace Student-T",
-        "The Gaussian HMM needed more states"
+        "The covariates drive the result, not the emission",
+        "The Gaussian HMM only needed more hidden states"
       ],
       "correct": 1,
       "concept": "which ingredient pays",

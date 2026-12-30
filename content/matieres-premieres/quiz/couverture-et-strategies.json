@@ -55,9 +55,9 @@
       "prompt": "Une compagnie aérienne craint une hausse du kérosène et se couvre avec des futures sur le brut. Quel risque lui reste-t-il ?",
       "options": [
         "L'écart entre le kérosène et le brut",
-        "Aucun",
-        "Le niveau du brut seulement",
-        "Le risque de change seulement"
+        "Aucun, les deux prix sont liés",
+        "Le niveau général du prix du brut",
+        "La hausse du brut avant l'échéance"
       ],
       "correct": 0,
       "concept": "risque de base",
@@ -68,10 +68,10 @@
       "level": "Analyze",
       "prompt": "Tu achètes l'échéance proche et tu vends la lointaine. Sur quoi paries-tu ?",
       "options": [
-        "Une hausse du niveau général des prix",
-        "Une baisse de la volatilité",
+        "Une hausse du niveau général, égale sur toutes les échéances",
+        "Une détente du marché : la courbe va vers plus de contango",
         "Un resserrement du marché : la courbe va vers plus de backwardation",
-        "Une hausse des taux"
+        "Une hausse des taux, qui renchérit le stockage"
       ],
       "correct": 2,
       "concept": "écart de calendrier",

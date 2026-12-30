@@ -73,9 +73,9 @@
       "level": "Analyze",
       "prompt": "Pourquoi l'espérance de ∫ f dW est-elle nulle, sous des conditions d'intégrabilité ?",
       "options": [
-        "Parce que W est continu",
-        "Parce que f est positive",
-        "Parce que la variance est nulle",
+        "Parce que W est continu et part de zéro à l'instant initial",
+        "Parce que f change de signe aussi souvent que W",
+        "Parce que la variance de l'intégrale tend vers zéro",
         "Parce que f est fixée avant chaque accroissement, de moyenne nulle"
       ],
       "correct": 3,

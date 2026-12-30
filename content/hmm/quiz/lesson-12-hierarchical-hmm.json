@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "A hierarchical HMM models structure that is…",
       "options": [
-        "flat",
+        "flat (states with no grouping)",
         "multi-scale (states within states)",
-        "unordered",
-        "continuous"
+        "unordered (no notion of time)",
+        "continuous (no discrete states)"
       ],
       "correct": 1,
       "concept": "multi-scale",
@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "An HHMM suits data with…",
       "options": [
-        "a single regime",
+        "a single regime at a single timescale",
         "nested regimes at different timescales",
-        "no transitions",
-        "one feature"
+        "independent steps and no transitions",
+        "one feature and very few observations"
       ],
       "correct": 1,
       "concept": "nested regimes",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "A Fine-Singer-Tishby (1998) HHMM can be expressed as…",
       "options": [
-        "a linear model",
+        "a linear regression on past states",
         "an equivalent (large) flat HMM",
-        "a transformer",
-        "a single GMM"
+        "a set of unrelated flat HMMs",
+        "a single Gaussian mixture"
       ],
       "correct": 1,
       "concept": "flattening",

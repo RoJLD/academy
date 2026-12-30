@@ -54,10 +54,10 @@
       "level": "Analyze",
       "prompt": "Pourquoi tester qu'un swap au taux juste vaut zéro ?",
       "options": [
-        "C'est le cas le plus fréquent",
-        "Pour gagner du temps",
+        "C'est le swap le plus souvent traité sur le marché",
+        "Zéro se compare sans tolérance, même avec des double",
         "Cela relie deux fonctions sans chiffre recopié d'ailleurs",
-        "Le compilateur l'exige"
+        "Un swap au taux juste ne dépend pas de la courbe"
       ],
       "correct": 2,
       "concept": "tests",
@@ -69,9 +69,9 @@
       "prompt": "Pourquoi le portefeuille garde-t-il des unique_ptr<Instrument> et non des Instrument ?",
       "options": [
         "Instrument est abstraite, et une copie perdrait la partie dérivée",
-        "C'est plus rapide à parcourir",
-        "Pour partager les swaps entre portefeuilles",
-        "vector l'impose toujours"
+        "Les objets sont contigus en mémoire, donc plus rapides à lire",
+        "Plusieurs portefeuilles peuvent ainsi posséder le même swap",
+        "vector n'accepte que des pointeurs"
       ],
       "correct": 0,
       "concept": "polymorphisme",

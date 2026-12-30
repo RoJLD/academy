@@ -21,10 +21,10 @@
       "level": "Recall",
       "prompt": "Viterbi decoding finds…",
       "options": [
-        "the likelihood",
+        "the likelihood of the data",
         "the most probable state path",
-        "the emission means",
-        "the prior"
+        "the mean of each emission",
+        "the prior over the states"
       ],
       "correct": 1,
       "concept": "viterbi output",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Per-timestep posterior decoding can differ from Viterbi because it…",
       "options": [
-        "is simply wrong",
+        "uses only the past, not the future",
         "maximizes each marginal, not the joint path",
-        "ignores the data",
-        "is identical"
+        "ignores the transition probabilities",
+        "maximizes the joint path, not each step"
       ],
       "correct": 1,
       "concept": "viterbi vs posterior",

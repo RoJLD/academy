@@ -32,9 +32,9 @@
       "prompt": "Quelle signature convient pour calculer la moyenne d'une longue liste de prix ?",
       "options": [
         "double moyenne(std::vector<double> p)",
-        "double moyenne(std::vector<double>& p)",
+        "double moyenne(const std::vector<double> p)",
         "double moyenne(const std::vector<double>& p)",
-        "double moyenne(double p)"
+        "double moyenne(std::vector<double>&& p)"
       ],
       "correct": 2,
       "concept": "passage",
@@ -59,10 +59,10 @@
       "level": "Recall",
       "prompt": "À quoi sert #pragma once ?",
       "options": [
-        "À accélérer le programme",
+        "À compiler un en-tête une seule fois pour tout le projet",
         "À n'inclure un en-tête qu'une fois par fichier compilé",
-        "À lancer une fonction une seule fois",
-        "À interdire les copies"
+        "À n'exécuter une fonction qu'une fois par programme",
+        "À interdire la copie des objets de cet en-tête"
       ],
       "correct": 1,
       "concept": "en-têtes",

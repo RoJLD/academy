@@ -34,10 +34,10 @@
       "level": "Apply",
       "prompt": "An NHMM models P(X | Z). Is its log-likelihood directly BIC-comparable to a plain HMM's?",
       "options": [
-        "yes, always",
+        "yes — both are fitted by maximum likelihood",
         "no — it is conditioned on covariates",
-        "only if K matches",
-        "BIC never applies"
+        "yes — as long as K is the same in both",
+        "no — BIC does not apply to hidden states"
       ],
       "correct": 1,
       "concept": "comparability",
@@ -47,10 +47,10 @@
       "level": "Analyze",
       "prompt": "Adding a covariate to transitions is worthwhile when…",
       "options": [
-        "always",
+        "it is correlated with the observations, whatever the effect on switching",
         "it actually shifts switching probabilities enough to beat the parameter penalty",
-        "never",
-        "K is large"
+        "it raises the training log-likelihood, even by a tiny amount",
+        "K is large enough to give each covariate its own state"
       ],
       "correct": 1,
       "concept": "covariate value",
