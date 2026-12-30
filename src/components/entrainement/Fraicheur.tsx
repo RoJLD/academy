@@ -9,11 +9,11 @@ import type { SerieId } from "../../entrainement/types";
 import { useEntrainement } from "../../store/entrainementStore";
 import { ETATS, NOMS, TEXTE } from "./textes";
 
-const NOTIONS = notions(COURSES, CATALOGUE.competences);
+export const NOTIONS = notions(COURSES, CATALOGUE.competences);
 /** Nombre de notions proposées : une séance de dix minutes, pas une liste de reproches. */
 const PROPOSEES = 3;
 
-function nomDuDomaine(id: string, lang: Lang): string {
+export function nomDuDomaine(id: string, lang: Lang): string {
   const cours = id in NOMS ? undefined : getCourse(id);
   return cours ? tx(cours.manifest.title, lang, cours.manifest.lang) : NOMS[id as SerieId][lang];
 }

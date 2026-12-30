@@ -126,6 +126,40 @@ test("un grade acquis reste après une épreuve manquée", async ({ page }) => {
   await expect(page.getByText("Calcul mental · Junior")).toBeVisible();
 });
 
+test("une notion neuve part d'un exemple, et chaque réponse est corrigée aussitôt", async ({ page }) => {
+  await page.getByLabel("Notion", { exact: true }).selectOption({ label: "Carrés" });
+  const methode = page.getByRole("combobox", { name: "Méthode" });
+  await expect(methode).toHaveValue("exemple");
+  await expect(page.getByText("Tu n'as pas encore réussi cette notion", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Travailler cette notion" }).click();
+  await expect(page.getByRole("heading", { name: "Un exemple corrigé" })).toBeVisible();
+  await expect(page.getByText("Bonne réponse : ")).toBeVisible();
+  await expect(page.getByRole("button", { name: "À moi" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  const champ = page.getByLabel("Ta réponse");
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByText(`Question ${i} / 3`)).toBeVisible();
+    await expect(champ).toBeFocused();
+    const a = Number(/^(\d+)²/.exec((await page.getByText(/^\d+² = \?$/).textContent())!)![1]);
+    await champ.fill(String(i === 2 ? 1 : a * a));
+    await champ.press("Enter");
+    await expect(page.getByRole("status")).toContainText(i === 2 ? "Pas encore." : "C'est juste.");
+    await expect(page.getByRole("status")).toContainText("Bonne réponse : ");
+    await expect(page.getByRole("button", { name: "Continuer" })).toBeFocused();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByText("2 / 3 justes")).toBeVisible();
+  const gardees = await page.evaluate(() => JSON.parse(localStorage.getItem("academia-entrainement")!).state.reponses);
+  expect(gardees.map((r: { methode?: string }) => r.methode)).toEqual(["exemple", "exemple", "exemple"]);
+  // Réussie une fois : la méthode conseillée change, et on peut en prendre une autre.
+  await page.getByRole("button", { name: "Nouvelle séance" }).click();
+  await page.getByLabel("Notion", { exact: true }).selectOption({ label: "Carrés" });
+  await expect(methode).toHaveValue("questions");
+  await methode.selectOption("melange");
+  await page.getByRole("button", { name: "Travailler cette notion" }).click();
+  await expect(page.getByText("Question 1 / 6")).toBeVisible();
+});
+
 test.describe("sur un téléphone de 360 px", () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 
@@ -146,5 +180,10 @@ test.describe("sur un téléphone de 360 px", () => {
       await page.getByRole("button", { name: "Nouvelle séance" }).click();
     }
     await controler("historique");
+    await page.getByRole("button", { name: "Travailler cette notion" }).click();
+    await controler("exemple");
+    await page.getByRole("button", { name: "À moi" }).click();
+    await page.getByRole("button", { name: "Passer" }).click();
+    await controler("correction immédiate");
   });
 });

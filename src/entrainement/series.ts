@@ -78,10 +78,10 @@ export function suite(series: SerieId[], h: Hasard, cours: Tirage[]): () => Ques
 /** Nombre de questions d'une séance surprise. */
 export const SURPRISES = 5;
 
-/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Un domaine ne revient qu'une
- *  fois tous les autres passés, qu'il ait 4 questions ou 50. `poids` fait venir plus tôt les types qui en ont le plus. */
-export function surprise(h: Hasard, cours: Tirage[], poids: (type: string) => number = () => 1): () => Question {
-  type Source = { type: string; tirer: Tirage };
+export interface Source { type: string; tirer: Tirage }
+
+/** Tout ce que l'entraîneur peut tirer hors des épreuves, par domaine. */
+function sources(cours: Tirage[]): Map<string, Source[]> {
   const parDomaine = new Map<string, Source[]>([
     ["calcul", CALCUL.map((m) => ({ type: m.type, tirer: (x) => questionCalcul(m, x) }))],
     ["probabilites", PROBABILITES.map((m) => ({ type: m.type, tirer: (x) => questionProba(m, x) }))],
@@ -90,6 +90,20 @@ export function surprise(h: Hasard, cours: Tirage[], poids: (type: string) => nu
     const { serie, type } = tirer(() => 0), id = serie === "cours" ? type : serie;
     parDomaine.set(id, [...(parDomaine.get(id) ?? []), { type, tirer }]);
   }
+  return parDomaine;
+}
+
+/** Les tirages de chaque type de question. */
+export function parType(cours: Tirage[]): Map<string, Tirage[]> {
+  const m = new Map<string, Tirage[]>();
+  for (const { type, tirer } of [...sources(cours).values()].flat()) m.set(type, [...(m.get(type) ?? []), tirer]);
+  return m;
+}
+
+/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Un domaine ne revient qu'une
+ *  fois tous les autres passés, qu'il ait 4 questions ou 50. `poids` fait venir plus tôt les types qui en ont le plus. */
+export function surprise(h: Hasard, cours: Tirage[], poids: (type: string) => number = () => 1): () => Question {
+  const parDomaine = sources(cours);
   const moyenne = (l: Source[]) => l.reduce((s, x) => s + poids(x.type), 0) / l.length;
   let reste: Source[][] = [];
   return () => {

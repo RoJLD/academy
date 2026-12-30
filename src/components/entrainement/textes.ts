@@ -1,6 +1,7 @@
 import type { Lang } from "../../content/types";
 import type { Etat } from "../../entrainement/fraicheur";
-import type { Palier, SerieId } from "../../entrainement/types";
+import type { Raison } from "../../entrainement/methode";
+import type { Methode, Palier, SerieId } from "../../entrainement/types";
 
 /** Libellés de l'entraîneur. Les questions, elles, sont en français. */
 export const TEXTE = {
@@ -36,6 +37,20 @@ export const TEXTE = {
     en: "Five random questions from every field, no clock: what you still know over time. Most are in French.",
   },
   surprendre: { fr: "Surprends-moi", en: "Surprise me" },
+  travail: { fr: "Travailler une notion", en: "Work on one topic" },
+  travailIntro: {
+    fr: "La méthode change selon ce que tu as déjà répondu. Chaque réponse est corrigée aussitôt, sans chrono.",
+    en: "The method depends on your past answers. Each answer is marked at once, with no clock.",
+  },
+  notion: { fr: "Notion", en: "Topic" },
+  methode: { fr: "Méthode", en: "Method" },
+  conseillee: { fr: "conseillée", en: "suggested" },
+  travailler: { fr: "Travailler cette notion", en: "Work on this topic" },
+  exemple: { fr: "Un exemple corrigé", en: "A worked example" },
+  aMoi: { fr: "À moi", en: "My turn" },
+  cestJuste: { fr: "C'est juste.", en: "Right." },
+  pasEncore: { fr: "Pas encore.", en: "Not yet." },
+  suivante: { fr: "Continuer", en: "Continue" },
   oublis: { fr: "Su, puis raté la dernière fois", en: "Known, then missed last time" },
   juste: { fr: "juste le", en: "right on" },
   rate: { fr: "raté le", en: "missed on" },
@@ -92,6 +107,20 @@ export const GRADES: Record<Palier, Record<Lang, string>> = {
   2: { fr: "Junior", en: "Junior" },
   3: { fr: "Confirmé", en: "Experienced" },
   4: { fr: "Senior", en: "Senior" },
+};
+
+export const METHODES: Record<Methode, Record<Lang, string>> = {
+  exemple: { fr: "Un exemple, puis à toi", en: "An example, then your turn" },
+  questions: { fr: "Des questions", en: "Questions" },
+  melange: { fr: "Un mélange avec d'autres notions", en: "Mixed with other topics" },
+};
+
+/** Pourquoi cette méthode est conseillée. */
+export const RAISONS: Record<Raison, Record<Lang, string>> = {
+  "jamais-reussie": { fr: "Tu n'as pas encore réussi cette notion : on part d'un exemple.", en: "You have not got this topic right yet: start from an example." },
+  "ratee-deux-fois": { fr: "Ratée deux fois de suite : un exemple aide plus qu'une question de plus.", en: "Missed twice in a row: an example helps more than another question." },
+  fragile: { fr: "Déjà réussie, mais encore fragile : la retrouver de mémoire la consolide.", en: "Right before, but still fragile: recalling it makes it last." },
+  solide: { fr: "Réussie sur plusieurs jours : la mélanger apprend à la reconnaître.", en: "Right on several days: mixing it teaches you to recognise it." },
 };
 
 export const NOMS: Record<SerieId, Record<Lang, string>> = {

@@ -47,6 +47,11 @@ de FSRS, `1 / (1 + jours / (9 × solidité))`. Une bonne réponse un autre jour 
 par trois. Les réglages, dans `src/entrainement/fraicheur.ts`, sont une première estimation : ils restent à comparer aux
 réponses des séances surprises. « Surprends-moi » tire plus souvent ce qui n'est pas mesuré ou ce qui s'efface.
 
+« Travailler une notion » choisit la méthode d'après les réponses déjà données : un exemple corrigé tant que la notion n'a
+jamais été réussie, ou après deux échecs de suite ; des questions quand elle est fragile ; un mélange avec d'autres notions
+quand elle est solide. Chaque réponse est corrigée aussitôt, et on peut prendre une autre méthode. Les seuils sont dans
+`src/entrainement/methode.ts`. Une réponse de cette séance porte `methode` : `exemple`, `questions` ou `melange`.
+
 Une épreuve donne un grade par expertise : apprenti, junior, confirmé ou senior. Elle compte vingt questions, dont seize
 justes, en deux fois le temps visé, et se réussit deux jours différents. Un grade acquis ne baisse jamais. Le grade d'un
 métier suit sa compétence indispensable la plus faible (`METIERS`, dans `src/entrainement/grades.ts`). Seuls le calcul
