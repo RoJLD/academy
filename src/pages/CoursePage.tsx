@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { LessonCard } from "../components/academy/LessonCard";
 import { getCourse } from "../content/load";
+import { enOrdre } from "../content/ordre";
 import { tx } from "../content/text";
+import { useTitre } from "../hooks/useTitre";
 import { useAcademyStore } from "../store/academyStore";
 import { useLang } from "../store/langStore";
 import { of } from "../store/progress";
@@ -12,6 +14,7 @@ export default function CoursePage() {
   const course = getCourse(courseId);
   const lang = useLang((s) => s.lang);
   const cp = useAcademyStore((s) => of(s.progress, courseId));
+  useTitre(course ? tx(course.manifest.title, lang, course.manifest.lang) : UI.notFound[lang]);
 
   if (!course) {
     return (
@@ -25,9 +28,7 @@ export default function CoursePage() {
   const m = course.manifest;
   const published = m.lessons.filter((l) => l.status === "published");
   // Numéro d'étape global (1..N), dans l'ordre catégorie puis ordre interne.
-  const ordered = m.categories.flatMap((cat) =>
-    m.lessons.filter((l) => l.category === cat.id).sort((a, b) => a.order - b.order));
-  const stepById = new Map(ordered.map((l, i) => [l.id, i + 1] as const));
+  const stepById = new Map(enOrdre(m).map((l, i) => [l.id, i + 1] as const));
   const doneCount = published.filter((l) => cp.completed.includes(l.id)).length;
 
   return (

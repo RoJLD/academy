@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BRANCHE = "gh-pages";
-const RACINE = new Set(["README.md", ".nojekyll", "LICENSE.md", "NOTICE"]);
+const RACINE = new Set(["README.md", ".nojekyll", "LICENSE.md", "NOTICE", "sitemap.xml"]);
 const SITE = new Set([".html", ".js", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2"]);
 /** Le Python des exercices, copié par vite.config.ts : ces fichiers-là, dans ce dossier-là, et rien d'autre. */
 const PYTHON = /^pyodide-\d+\.\d+\.\d+\/(pyodide\.mjs|pyodide\.asm\.mjs|pyodide\.asm\.wasm|python_stdlib\.zip|pyodide-lock\.json)$/;

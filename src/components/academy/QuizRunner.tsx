@@ -1,15 +1,20 @@
 import { useState } from "react";
+import { melanger } from "../../entrainement/hasard";
 import type { QuizQuestion } from "./lessonQuiz";
 import { scoreQuiz, COG_LEVELS, type QuizResult } from "./scoreQuiz";
 import { useAcademyStore } from "../../store/academyStore";
 import { useLang } from "../../store/langStore";
-import { UI } from "../../ui";
+import { NIVEAUX, UI } from "../../ui";
 
 const LEVEL_COLORS: Record<string, string> = {
   Recall: "bg-green-100 text-green-800",
   Apply: "bg-yellow-100 text-yellow-800",
   Analyze: "bg-orange-100 text-orange-800",
 };
+
+/** L'ordre d'affichage des options, tiré à chaque essai : sinon on retient une place au lieu d'une réponse.
+ *  Les réponses données, elles, gardent l'indice du fichier. */
+const ordres = (questions: QuizQuestion[]) => questions.map((q) => melanger(Math.random, q.options.map((_, i) => i)));
 
 export function QuizRunner({
   courseId,
@@ -21,6 +26,7 @@ export function QuizRunner({
   questions: QuizQuestion[];
 }) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
+  const [ordre, setOrdre] = useState(() => ordres(questions));
   const [result, setResult] = useState<QuizResult | null>(null);
   const recordQuizResult = useAcademyStore((s) => s.recordQuizResult);
   const lang = useLang((s) => s.lang);
@@ -44,6 +50,7 @@ export function QuizRunner({
 
   function retry() {
     setAnswers(questions.map(() => null));
+    setOrdre(ordres(questions));
     setResult(null);
   }
 
@@ -63,11 +70,11 @@ export function QuizRunner({
                 <div key={lv} className="flex items-center gap-2 text-sm">
                   <span
                     className={
-                      "text-xs px-2 py-0.5 rounded font-medium w-20 text-center " +
+                      "text-xs px-2 py-0.5 rounded font-medium w-24 text-center " +
                       (LEVEL_COLORS[lv] ?? "")
                     }
                   >
-                    {lv}
+                    {NIVEAUX[lv][lang]}
                   </span>
                   <span
                     className={
@@ -114,7 +121,7 @@ export function QuizRunner({
               {qi + 1}. {q.prompt}
             </p>
             <div className="space-y-1">
-              {q.options.map((opt, oi) => {
+              {ordre[qi].map((oi) => {
                 const isChosen = chosen === oi;
                 const isCorrect = oi === q.correct;
                 let cls = "border-slate-200";
@@ -128,6 +135,7 @@ export function QuizRunner({
                   <button
                     key={oi}
                     type="button"
+                    aria-pressed={isChosen}
                     disabled={!!result}
                     onClick={() => choose(qi, oi)}
                     className={
@@ -136,7 +144,9 @@ export function QuizRunner({
                       (result ? " cursor-default" : " hover:border-brand-300")
                     }
                   >
-                    {opt}
+                    {result && isCorrect && <span role="img" aria-label={UI.right[lang]}>✓ </span>}
+                    {result && isChosen && !isCorrect && <span role="img" aria-label={UI.wrong[lang]}>✗ </span>}
+                    {q.options[oi]}
                   </button>
                 );
               })}

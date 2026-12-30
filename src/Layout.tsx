@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import { Garde } from "./components/Garde";
 import { PrivateBanner } from "./components/PrivateBanner";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { COURSES } from "./content/load";
@@ -32,6 +33,8 @@ export default function Layout() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const close = () => setOpen(false);
 
@@ -70,13 +73,14 @@ export default function Layout() {
               ))}
             </div>
             <ThemeToggle />
-            <div className="text-xs text-slate-500">v{__APP_VERSION__}</div>
+            <div className="text-xs text-slate-400">v{__APP_VERSION__}</div>
           </div>
         </div>
       </aside>
       <main className="flex-1 min-w-0 px-4 py-6 md:p-8 overflow-auto dark:bg-slate-900 dark:text-slate-200">
         <PrivateBanner />
-        <Outlet />
+        {/* La clé remonte la garde à chaque page : une page en panne ne bloque pas les autres. */}
+        <Garde key={pathname}><Outlet /></Garde>
       </main>
     </div>
   );

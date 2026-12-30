@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CATALOGUE, COURSES } from "../content/load";
 import python from "./banque/python.json";
 import sql from "./banque/sql.json";
@@ -171,4 +171,13 @@ describe("la séance", () => {
     const apres = ajouter(plein, reponse("neuf", "faux"));
     expect([apres.length, apres[GARDEES - 1].type]).toEqual([GARDEES, "neuf"]);
   });
+});
+
+it("un oubli juste après minuit compte pour un autre jour, à l'heure de l'appareil", () => {
+  vi.stubEnv("TZ", "Europe/Paris");
+  // 23 h 50 le 4 janvier et 0 h 10 le 5 à Paris : le même jour en heure universelle.
+  const r = (at: string, issue: Reponse["issue"]) => ({ ...reponse("calcul.carre", issue), at });
+  const o = oublis([r("2027-01-04T22:50:00.000Z", "juste"), r("2027-01-04T23:10:00.000Z", "faux")]);
+  vi.unstubAllEnvs();
+  expect(o).toHaveLength(1);
 });

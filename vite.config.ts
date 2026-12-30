@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { ecrirePages } from "./scripts/pages.mjs";
 
 // Single source of truth for the app version: package.json (sidebar footer).
 const pkg = JSON.parse(
@@ -11,14 +12,16 @@ const pkg = JSON.parse(
 ) as { version: string };
 
 /** GitHub Pages sert 404.html pour toute adresse inconnue : une copie d'index.html permet de recharger
- *  un lien profond (/academy/<cours>/<leçon>). `apply: "build"` : le serveur de dev et vitest
+ *  un lien profond. Le site public a en plus une page par cours et par leçon (scripts/pages.mjs) ; le 404
+ *  reste pour les autres adresses. `apply: "build"` : le serveur de dev et vitest
  *  appellent aussi closeBundle à leur fermeture, sans dist/ à copier. */
-function spaFallback(outDir: string): Plugin {
+function spaFallback(outDir: string, prive: boolean): Plugin {
   return {
     name: "academia-404",
     apply: "build",
     closeBundle() {
       const f = (n: string) => fileURLToPath(new URL(`./${outDir}/${n}`, import.meta.url));
+      if (!prive) ecrirePages(f(""), fileURLToPath(new URL("./content/", import.meta.url)));
       copyFileSync(f("index.html"), f("404.html"));
     },
   };
@@ -79,7 +82,7 @@ export default defineConfig(({ mode }) => {
   const outDir = prive ? "dist-private" : "dist";
   return {
     base: "/academy/",
-    plugins: [react(), academiaSources(mode), spaFallback(outDir), pyodideFiles(outDir)],
+    plugins: [react(), academiaSources(mode), spaFallback(outDir, prive), pyodideFiles(outDir)],
     define: { __APP_VERSION__: JSON.stringify(pkg.version), __PYODIDE_VERSION__: JSON.stringify(PYODIDE_VERSION) },
     worker: { format: "es" },
     server: { fs: { allow: ["."] } },

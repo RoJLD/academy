@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PythonRunner, QUIET } from "../components/academy/PythonRunner";
 import { MonteCarloPanel } from "../components/scenes/MonteCarloScene";
+import { useTitre } from "../hooks/useTitre";
 import { pythonCode, readSettings, writeSettings, type Settings } from "../scenes/monteCarloSettings";
 import { useLang } from "../store/langStore";
 
@@ -17,6 +18,7 @@ const TEXT = {
 /** La scène Monte-Carlo en grand, le code à côté. Ses réglages sont dans l'adresse. */
 export default function MonteCarloStudioPage() {
   const lang = useLang((s) => s.lang);
+  useTitre(TEXT.title[lang]);
   const [query, setQuery] = useSearchParams();
   const settings = readSettings(query);
   const set = (s: Settings) => setQuery(writeSettings(s), { replace: true });

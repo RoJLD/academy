@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
+import { Sauvegarde } from "../components/accueil/Sauvegarde";
 import { TEXTE } from "../components/entrainement/textes";
 import { groupByCollection } from "../content/group";
-import { CATALOGUE, COURSES } from "../content/load";
+import { CATALOGUE, COURSES, getCourse } from "../content/load";
+import { aReprendre } from "../content/ordre";
 import { tx } from "../content/text";
+import { useTitre } from "../hooks/useTitre";
 import { useAcademyStore } from "../store/academyStore";
 import { useLang } from "../store/langStore";
 import { of } from "../store/progress";
@@ -11,10 +14,20 @@ import { UI } from "../ui";
 export default function CoursesPage() {
   const lang = useLang((s) => s.lang);
   const progress = useAcademyStore((s) => s.progress);
+  const derniere = useAcademyStore((s) => s.derniere);
+  const cours = derniere ? getCourse(derniere.cours)?.manifest : undefined;
+  const lecon = cours && aReprendre(cours, derniere!.lecon, of(progress, cours.id).completed);
+  useTitre();
   return (
     <div className="max-w-4xl">
       <h2 className="text-2xl font-semibold text-slate-900 mb-1">Academy</h2>
       <p className="text-slate-600 mb-6">{UI.coursesIntro[lang]}</p>
+      {cours && lecon && (
+        <Link to={`/${cours.id}/${lecon.id}`} className="block p-4 mb-4 border rounded-md border-brand-400 bg-white hover:shadow-sm">
+          <h3 className="font-semibold text-base mb-1">{UI.resume[lang]}</h3>
+          <p className="text-sm text-slate-600">{tx(lecon.title, lang, cours.lang)} · {tx(cours.title, lang, cours.lang)}</p>
+        </Link>
+      )}
       <Link to="/entrainement" className="block p-4 mb-8 border rounded-md border-slate-200 bg-white hover:border-brand-400 hover:shadow-sm">
         <h3 className="font-semibold text-base mb-1">{TEXTE.titre[lang]}</h3>
         <p className="text-sm text-slate-600">{TEXTE.intro[lang]}</p>
@@ -42,6 +55,7 @@ export default function CoursesPage() {
           </div>
         </section>
       ))}
+      <Sauvegarde lang={lang} />
     </div>
   );
 }
