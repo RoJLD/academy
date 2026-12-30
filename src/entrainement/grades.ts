@@ -1,8 +1,9 @@
 import { MODELES as CALCUL, questionCalcul, type ModeleCalcul } from "./calcul";
 import { CALCUL_CONFIRME, CALCUL_SENIOR, PROBA_CONFIRME, PROBA_SENIOR } from "./difficiles";
 import { melanger, type Hasard } from "./hasard";
+import { METIER, questionMetier } from "./metier";
 import { MODELES as PROBA, questionProba, type ModeleProba } from "./probabilites";
-import type { Epreuve, ExpertiseId, Palier, Question } from "./types";
+import type { Epreuve, ExpertiseId, MetierId, Palier, Question } from "./types";
 
 export const PALIERS: Palier[] = [1, 2, 3, 4];
 
@@ -12,6 +13,11 @@ export const QUESTIONS = 20, SEUIL = 16, JOURS = 2, AISANCE = 2;
 const garder = <T extends { type: string }>(modeles: T[], ...types: string[]) => modeles.filter((m) => types.includes(m.type));
 const calcul = (l: ModeleCalcul[]) => l.map((m) => ({ cible: m.cible, tirer: (h: Hasard) => questionCalcul(m, h) }));
 const proba = (l: ModeleProba[]) => l.map((m) => ({ cible: m.cible, tirer: (h: Hasard) => questionProba(m, h) }));
+
+const metier = (id: MetierId) => {
+  const p = (n: Palier) => METIER[id].paliers[n].map((m) => ({ cible: m.cible, tirer: (h: Hasard) => questionMetier(id, m, h) }));
+  return { 1: p(1), 2: p(2), 3: p(3), 4: p(4) };
+};
 
 /** Les questions de chaque palier, sans fin : un domaine dont on finirait par retenir les réponses n'a pas d'épreuve. */
 const EPREUVES: Record<ExpertiseId, Record<Palier, { cible: number; tirer: (h: Hasard) => Question }[]>> = {
@@ -27,6 +33,10 @@ const EPREUVES: Record<ExpertiseId, Record<Palier, { cible: number; tirer: (h: H
     3: proba(PROBA_CONFIRME),
     4: proba(PROBA_SENIOR),
   },
+  cpp: metier("cpp"),
+  taux: metier("taux"),
+  valorisation: metier("valorisation"),
+  risque: metier("risque"),
 };
 
 export const EXPERTISES = Object.keys(EPREUVES) as ExpertiseId[];
@@ -63,10 +73,10 @@ export const METIERS: Metier[] = [{
   titre: { fr: "Quant développeur, pricing et risque", en: "Quant developer, pricing and risk" },
   indispensables: [
     { titre: { fr: "Probabilités", en: "Probability" }, expertise: "probabilites" },
-    { titre: { fr: "C++", en: "C++" } },
-    { titre: { fr: "Produits de taux", en: "Rates products" } },
-    { titre: { fr: "Modèles de valorisation", en: "Pricing models" } },
-    { titre: { fr: "Mesure du risque", en: "Risk measurement" } },
+    { titre: { fr: "C++", en: "C++" }, expertise: "cpp" },
+    { titre: { fr: "Produits de taux", en: "Rates products" }, expertise: "taux" },
+    { titre: { fr: "Modèles de valorisation", en: "Pricing models" }, expertise: "valorisation" },
+    { titre: { fr: "Mesure du risque", en: "Risk measurement" }, expertise: "risque" },
   ],
 }];
 

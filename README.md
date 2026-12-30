@@ -36,8 +36,8 @@ qui défile (`overflow-x-auto`).
 ## S'entraîner contre la montre
 
 La page `/academy/entrainement` pose des questions courtes pendant 2, 5 ou 10 minutes : calcul mental et probabilités
-tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python et de requêtes SQL. La correction vient
-à la fin, avec les types de questions les plus fragiles.
+tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python et C++ et de requêtes SQL, produits de taux,
+valorisation d'options et mesure du risque. La correction vient à la fin, avec les types de questions les plus fragiles.
 
 « Surprends-moi » pose cinq questions sans chrono, tirées dans tous les domaines de tous les cours. La page montre
 ensuite ce qui était su un jour et raté la dernière fois. Une réponse de cette séance porte `surprise: true`.
@@ -49,8 +49,10 @@ réponses des séances surprises. « Surprends-moi » tire plus souvent ce qui n
 
 Une épreuve donne un grade par expertise : apprenti, junior, confirmé ou senior. Elle compte vingt questions, dont seize
 justes, en deux fois le temps visé, et se réussit deux jours différents. Un grade acquis ne baisse jamais. Le grade d'un
-métier suit sa compétence indispensable la plus faible (`METIERS`, dans `src/entrainement/grades.ts`). Seuls le calcul
-mental et les probabilités ont une épreuve : leurs questions sont tirées sans fin, on ne peut pas les retenir. Le
+métier suit sa compétence indispensable la plus faible (`METIERS`, dans `src/entrainement/grades.ts`). Un domaine
+n'a d'épreuve que si ses questions sont tirées sans fin, pour qu'on ne puisse pas les retenir : calcul mental,
+probabilités, C++, taux, valorisation et risque (`src/entrainement/metier.ts`). `scripts/verifier-cpp.test.mjs` compile
+les programmes C++ avec `g++` et compare ce qu'ils affichent avec la réponse annoncée ; sans `g++`, il est sauté. Le
 fichier enregistré porte aussi `epreuves: [{at, expertise, palier, justes, total}]`.
 
 Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer mes réponses » donne un fichier au format

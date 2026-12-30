@@ -10,6 +10,14 @@ export const TEXTE = {
     en: "Short questions against the clock, as in an interview test. Answers come at the end. The questions are in French.",
   },
   series: { fr: "Séries", en: "Topics" },
+  calculatrice: {
+    fr: "Papier et calculatrice bienvenus pour les taux, les options et le risque.",
+    en: "Paper and a calculator are welcome for rates, options and risk.",
+  },
+  lireNonEcrire: {
+    fr: "L'épreuve de C++ mesure la lecture d'un programme, pas l'écriture en direct : les exercices du cours s'en chargent.",
+    en: "The C++ test measures reading a program, not live coding: the course exercises do that.",
+  },
   duree: { fr: "Durée", en: "Length" },
   commencer: { fr: "Commencer", en: "Start" },
   question: { fr: "Question", en: "Question" },
@@ -100,6 +108,10 @@ export const NOMS: Record<SerieId, Record<Lang, string>> = {
   cours: { fr: "Maths d'entretien (quiz des cours)", en: "Interview maths (course quizzes)" },
   python: { fr: "Python", en: "Python" },
   sql: { fr: "SQL", en: "SQL" },
+  cpp: { fr: "C++", en: "C++" },
+  taux: { fr: "Produits de taux", en: "Rates products" },
+  valorisation: { fr: "Valorisation d'options", en: "Option pricing" },
+  risque: { fr: "Mesure du risque", en: "Risk measurement" },
 };
 
 export const bouton = "px-4 py-2 rounded text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed";

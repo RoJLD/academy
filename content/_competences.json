@@ -150,5 +150,13 @@
       "en": "Write a pricer in C++"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "qf.taux.courbes-instruments",
+    "title": {
+      "fr": "Valoriser un produit de taux",
+      "en": "Price a rates product"
+    },
+    "kind": "savoir"
   }
 ]
