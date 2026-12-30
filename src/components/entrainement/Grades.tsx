@@ -3,6 +3,7 @@ import type { Lang } from "../../content/types";
 import { EXPERTISES, grade, gradeMetier, JOURS, joursReussis, METIERS, minutes, PALIERS, SEUIL } from "../../entrainement/grades";
 import type { Epreuve, ExpertiseId, Palier } from "../../entrainement/types";
 import { useEntrainement } from "../../store/entrainementStore";
+import { FraicheurDe } from "./Fraicheur";
 import { bouton, GRADES, NOMS, TEXTE } from "./textes";
 
 const nomDe = (g: Palier | 0 | null, lang: Lang) => (g ? GRADES[g][lang] : TEXTE.sansGrade[lang]);
@@ -39,7 +40,7 @@ function Expertise({ id, lang, passer }: { id: ExpertiseId; lang: Lang; passer: 
   const enCours = PALIERS.filter((p) => p > acquis && joursReussis(epreuves, id, p) > 0).pop();
   return (
     <li className="border border-slate-200 rounded-md p-4 bg-white">
-      <p><strong>{NOMS[id][lang]}</strong>{" · "}{nomDe(acquis, lang)}</p>
+      <p><strong>{NOMS[id][lang]}</strong>{" · "}{nomDe(acquis, lang)}<FraicheurDe domaine={id} lang={lang} /></p>
       {enCours && <p className="text-sm text-slate-600 mt-1">{GRADES[enCours][lang]}{lang === "fr" ? " : " : ": "}{TEXTE.encoreUnJour[lang]}</p>}
       <div className="flex flex-wrap items-center gap-2 mt-3">
         <select value={palier} onChange={(e) => setPalier(Number(e.target.value) as Palier)} aria-label={`${TEXTE.palier[lang]}, ${NOMS[id][lang]}`}

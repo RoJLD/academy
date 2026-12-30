@@ -42,6 +42,11 @@ tirés au hasard, maths d'entretien (les quiz des cours), lecture de code Python
 « Surprends-moi » pose cinq questions sans chrono, tirées dans tous les domaines de tous les cours. La page montre
 ensuite ce qui était su un jour et raté la dernière fois. Une réponse de cette séance porte `surprise: true`.
 
+La fraîcheur estime, pour chaque type de question, la chance de répondre juste maintenant. Elle suit la courbe d'oubli
+de FSRS, `1 / (1 + jours / (9 × solidité))`. Une bonne réponse un autre jour augmente la solidité, une erreur la divise
+par trois. Les réglages, dans `src/entrainement/fraicheur.ts`, sont une première estimation : ils restent à comparer aux
+réponses des séances surprises. « Surprends-moi » tire plus souvent ce qui n'est pas mesuré ou ce qui s'efface.
+
 Une épreuve donne un grade par expertise : apprenti, junior, confirmé ou senior. Elle compte vingt questions, dont seize
 justes, en deux fois le temps visé, et se réussit deux jours différents. Un grade acquis ne baisse jamais. Le grade d'un
 métier suit sa compétence indispensable la plus faible (`METIERS`, dans `src/entrainement/grades.ts`). Seuls le calcul
