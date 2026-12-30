@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Heures gagnées par an ?",
+      "back": "Volume annuel × part traitée avec l'outil × minutes gagnées / 60."
+    },
+    {
+      "level": "Recall",
+      "front": "Durée de remboursement ?",
+      "back": "Coût de départ / gain net mensuel."
+    },
+    {
+      "level": "Apply",
+      "front": "Écrire prend 6 minutes, relire le brouillon 2. Le gain ?",
+      "back": "4 minutes : on compte la relecture."
+    },
+    {
+      "level": "Analyze",
+      "front": "L'hypothèse la plus fragile, souvent ?",
+      "back": "L'usage : la part des tâches qui passent vraiment par l'outil."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi une heure gagnée n'est-elle pas un euro gagné ?",
+      "back": "Aucune dépense ne baisse tant que le temps libéré ne sert pas à autre chose."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "500 tâches par mois, 6 minutes gagnées, usage de 50 %. Combien d'heures par an ?",
+      "options": [
+        "150",
+        "300",
+        "600",
+        "3 000"
+      ],
+      "correct": 1,
+      "concept": "heures gagnées",
+      "explanation": "500 × 12 × 0,5 × 6 / 60 = 300 heures.",
+      "competence": "ia.valeur.chiffrer"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Départ : 6 000 €. Gain net : 12 000 € par an. Remboursé en…",
+      "options": [
+        "2 mois",
+        "5 mois",
+        "12 mois",
+        "6 mois"
+      ],
+      "correct": 3,
+      "concept": "remboursement",
+      "explanation": "Le gain net est de 1 000 € par mois : 6 000 / 1 000 = 6 mois.",
+      "competence": "ia.valeur.chiffrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Que faut-il mesurer avant le pilote ?",
+      "options": [
+        "Le temps passé aujourd'hui par tâche",
+        "Le nombre de comptes à ouvrir",
+        "Le prix des outils concurrents",
+        "La satisfaction après la formation"
+      ],
+      "correct": 0,
+      "concept": "point de départ",
+      "explanation": "Sans point de départ, aucun gain ne peut être montré ensuite.",
+      "competence": "ia.valeur.chiffrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Le calcul donne 384 heures, mais personne ne sait à quoi elles serviront. Tu présentes…",
+      "options": [
+        "Un gain en euros, arrondi",
+        "Un gain doublé par prudence",
+        "Des heures, sans les convertir",
+        "Aucun chiffre avant un an"
+      ],
+      "correct": 2,
+      "concept": "gain réel",
+      "explanation": "Convertir en euros laisserait croire à une dépense en moins.",
+      "competence": "ia.valeur.chiffrer"
+    }
+  ]
+}

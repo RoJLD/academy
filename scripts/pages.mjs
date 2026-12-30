@@ -13,7 +13,7 @@ const fr = (t) => (typeof t === "string" ? t : t?.fr || t?.en || "");
 const html = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const FIXES = [
-  { chemin: "", titre: "Academy", description: "Cours interactifs en libre accès : finance quantitative, probabilités, statistiques, calcul mental et C++, avec cartes de révision et quiz notés." },
+  { chemin: "", titre: "Academy", description: "Cours interactifs en libre accès : finance quantitative, probabilités, statistiques, calcul mental, C++ et IA en entreprise, avec cartes de révision et quiz notés." },
   { chemin: "entrainement", titre: "Entraînement chronométré · Academy", description: "Calcul mental, probabilités, Python et SQL contre la montre, comme dans un test d'entretien quant." },
   { chemin: "besoins", titre: "Mes besoins · Academy", description: "Adapter le site à sa façon d'apprendre : sans chronomètre, un exemple d'abord, texte plus grand et aéré." },
   { chemin: "studio/black-scholes", titre: "Studio Black-Scholes · Academy", description: "Le prix d'un call et ses sensibilités avec Black-Scholes : régler les paramètres et lire le même calcul en Python." },

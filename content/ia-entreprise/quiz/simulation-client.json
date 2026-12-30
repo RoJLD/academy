@@ -1,0 +1,82 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Les six points de la note d'une page ?",
+      "back": "Problème ; situation actuelle ; proposition ; ce qu'on ne fera pas ; mesure ; prochaine étape."
+    },
+    {
+      "level": "Apply",
+      "front": "Comment écrire un chiffre non vérifié ?",
+      "back": "Avec sa source et sa limite : « 40 par jour, selon le responsable, à vérifier »."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi ne rien proposer pendant quinze minutes ?",
+      "back": "Une solution trop tôt ferme la discussion : le client parle de l'outil, plus de son problème."
+    },
+    {
+      "level": "Analyze",
+      "front": "À quoi reconnaît-on une bonne mesure ?",
+      "back": "Elle peut montrer un échec."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quelle phrase décrit un problème ?",
+      "options": [
+        "Il manque un agent au service client",
+        "L'équipe n'utilise pas assez l'IA",
+        "Un suivi prend 5 minutes, 25 fois par jour",
+        "Le logiciel actuel devrait vite être remplacé"
+      ],
+      "correct": 2,
+      "concept": "énoncé du problème",
+      "explanation": "Elle dit ce qui coûte, combien et à quelle fréquence, sans nommer de solution.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Quelle mesure peut montrer un échec ?",
+      "options": [
+        "Les utilisateurs découvrent l'outil",
+        "Un dossier passe de 6 à 4 minutes",
+        "L'équipe est mieux accompagnée",
+        "Le projet avance selon le calendrier"
+      ],
+      "correct": 1,
+      "concept": "mesure",
+      "explanation": "On saura dans quatre semaines si le temps a baissé ou non.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Le client reste vague : « ça prend un temps fou ». Tu dis…",
+      "options": [
+        "« Je comprends, c'est pénible. »",
+        "« Un agent réglerait cela. »",
+        "« Tout le monde vit la même chose. »",
+        "« Le dernier, combien de minutes ? »"
+      ],
+      "correct": 3,
+      "concept": "relance",
+      "explanation": "Un cas précis transforme une plainte en ordre de grandeur.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Pourquoi écrire ce qu'on ne fera pas ?",
+      "options": [
+        "Pour éviter un malentendu plus tard",
+        "Pour montrer que le budget est limité",
+        "Pour rallonger une note trop courte",
+        "Pour préparer la facture suivante"
+      ],
+      "correct": 0,
+      "concept": "périmètre",
+      "explanation": "Le client peut réagir tout de suite, au lieu de le découvrir à la livraison.",
+      "competence": "ia.besoin.cadrer"
+    }
+  ]
+}

@@ -42,5 +42,16 @@
       "fr": "Le code qu'on écrit dans une équipe quant.",
       "en": "The code a quant team writes."
     }
+  },
+  {
+    "id": "ia",
+    "title": {
+      "fr": "IA en entreprise",
+      "en": "AI at work"
+    },
+    "description": {
+      "fr": "Choisir, mesurer et faire adopter des outils d'IA.",
+      "en": "Choosing, measuring and rolling out AI tools."
+    }
   }
 ]
