@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Correction, Historique } from "../components/entrainement/Bilan";
 import { Fraicheur } from "../components/entrainement/Fraicheur";
+import { MesQuestions } from "../components/entrainement/MesQuestions";
 import { Grades, Verdict } from "../components/entrainement/Grades";
 import { Seance, type Faite } from "../components/entrainement/Seance";
 import { Travail } from "../components/entrainement/Travail";
@@ -10,18 +11,23 @@ import { CATALOGUE, COURSES } from "../content/load";
 import { memoires, poids } from "../entrainement/fraicheur";
 import { preparer, QUESTIONS } from "../entrainement/grades";
 import { graine } from "../entrainement/hasard";
+import { seancePerso, tiragesPerso } from "../entrainement/perso";
 import { questionsDeCours, SERIES, suite, surprise, SURPRISES } from "../entrainement/series";
 import type { Programme } from "../entrainement/methode";
 import type { Epreuve, ExpertiseId, Methode, Palier, Question, SerieId } from "../entrainement/types";
 import { useTitre } from "../hooks/useTitre";
 import { useBesoin } from "../store/besoinsStore";
 import { useEntrainement } from "../store/entrainementStore";
+import { usePerso } from "../store/persoStore";
 import { useLang } from "../store/langStore";
 import { UI } from "../ui";
 
 const DUREES = [2, 5, 10];
 /** Sans chronomètre, une séance se compte en questions. */
 const NOMBRES = [5, 10, 20];
+
+/** Une séance sur ses propres questions : environ un quart d'heure à voix haute. */
+const SEANCE_PERSO = 8;
 
 const auHasard = () => graine(Math.floor(Math.random() * 2 ** 32));
 
@@ -59,9 +65,14 @@ export default function TrainingPage() {
   });
   const surprendre = () => setEtape({
     nom: "test", fin: Infinity, total: SURPRISES, surprise: true,
-    suivante: surprise(auHasard(), questionsDeCours(COURSES, CATALOGUE.competences, true),
+    suivante: surprise(auHasard(), [...questionsDeCours(COURSES, CATALOGUE.competences, true), ...tiragesPerso(usePerso.getState().questions)],
                        poids(memoires(useEntrainement.getState().reponses), Date.now())),
   });
+  const exercer = () => {
+    const l = seancePerso(usePerso.getState().questions, poids(memoires(useEntrainement.getState().reponses), Date.now()), SEANCE_PERSO);
+    let i = 0;
+    setEtape({ nom: "test", fin: Infinity, total: l.length, suivante: () => l[i++ % l.length] });
+  };
   const travailler = (methode: Methode, { exemple, questions }: Programme) => {
     let i = 0;
     setEtape({ nom: "test", fin: Infinity, total: questions.length, methode, exemple, suivante: () => questions[i++ % questions.length] });
@@ -109,6 +120,7 @@ export default function TrainingPage() {
             <p className="text-slate-600 mb-4">{TEXTE.surpriseIntro[lang]}</p>
             <button type="button" className={bouton} onClick={surprendre}>{TEXTE.surprendre[lang]}</button>
           </section>
+          <MesQuestions lang={lang} exercer={exercer} />
           <Fraicheur lang={lang} />
           <Travail lang={lang} travailler={travailler} />
           <Grades lang={lang} passer={passer} />

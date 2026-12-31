@@ -188,3 +188,31 @@ test.describe("sur un téléphone de 360 px", () => {
     await controler("correction immédiate");
   });
 });
+
+test("des questions apportées par l'élève deviennent des exercices et restent dans le navigateur", async ({ page }) => {
+  const charger = (contenu: string) => page.getByLabel("Charger un fichier de questions")
+    .setInputFiles({ name: "mes-questions.json", mimeType: "application/json", buffer: Buffer.from(contenu) });
+  await charger("{}");
+  await expect(page.getByText("Ce fichier ne contient pas de questions lisibles")).toBeVisible();
+  // Des questions inventées.
+  await charger(JSON.stringify({ format: "academy.questions/v1", questions: [
+    { id: "a", question: "Que mesure la duration ?", reponse: "La sensibilité du prix au taux." },
+    { id: "b", question: "Que mesure le gamma ?", reponse: "La variation du delta." },
+  ] }));
+  await expect(page.getByText("Questions lues : 2.")).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "M'exercer" }).click();
+  await expect(page.getByText("Que mesure la duration ?")).toBeVisible();
+  await expect(page.getByText("La sensibilité du prix au taux.")).toBeHidden();
+  await page.getByRole("button", { name: "Voir la réponse" }).click();
+  await expect(page.getByText("La sensibilité du prix au taux.")).toBeVisible();
+  await page.getByRole("button", { name: "Je savais" }).click();
+  await page.getByRole("button", { name: "Voir la réponse" }).click();
+  await page.getByRole("button", { name: "Pas encore" }).click();
+  await expect(page.getByText("1 / 2 justes")).toBeVisible();
+  await page.getByRole("button", { name: "Nouvelle séance" }).click();
+  await expect(page.getByText("Que mesure le gamma ? (Mes questions d'entretien)")).toBeVisible();
+  page.on("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Retirer mes questions" }).click();
+  await expect(page.getByRole("button", { name: "M'exercer" })).toBeHidden();
+});

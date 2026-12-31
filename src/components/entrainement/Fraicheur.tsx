@@ -4,9 +4,11 @@ import { CATALOGUE, COURSES, getCourse } from "../../content/load";
 import { tx } from "../../content/text";
 import type { Lang } from "../../content/types";
 import { aRafraichir, domaines, etat, memoires, type Domaine } from "../../entrainement/fraicheur";
+import { notionsPerso } from "../../entrainement/perso";
 import { notions } from "../../entrainement/series";
 import type { SerieId } from "../../entrainement/types";
 import { useEntrainement } from "../../store/entrainementStore";
+import { usePerso } from "../../store/persoStore";
 import { ETATS, NOMS, TEXTE } from "./textes";
 
 export const NOTIONS = notions(COURSES, CATALOGUE.competences);
@@ -26,18 +28,26 @@ export function FraicheurDe({ domaine, lang }: { domaine: string; lang: Lang }) 
   return d?.fraicheur == null ? null : <>{" · "}{TEXTE.fraicheurMot[lang].toLowerCase()} {pourcent(d.fraicheur, lang)}</>;
 }
 
+/** Toutes les notions, avec les questions apportées par l'élève. */
+function useNotions() {
+  const perso = usePerso((s) => s.questions);
+  return useMemo(() => [...NOTIONS, ...notionsPerso(perso)], [perso]);
+}
+
 function useDomaines(): Domaine[] {
+  const connues = useNotions();
   const reponses = useEntrainement((s) => s.reponses);
-  return useMemo(() => domaines(NOTIONS, memoires(reponses), Date.now()), [reponses]);
+  return useMemo(() => domaines(connues, memoires(reponses), Date.now()), [reponses, connues]);
 }
 
 /** Ce qui reste de chaque domaine, et les notions à rafraîchir. Montre, ne décide rien. */
 export function Fraicheur({ lang }: { lang: Lang }) {
   const reponses = useEntrainement((s) => s.reponses);
+  const connues = useNotions();
   const tous = useDomaines();
   const mesures = tous.filter((d) => d.fraicheur !== null);
   const autres = tous.filter((d) => d.fraicheur === null);
-  const revoir = useMemo(() => aRafraichir(NOTIONS, memoires(reponses), Date.now()).slice(0, PROPOSEES), [reponses]);
+  const revoir = useMemo(() => aRafraichir(connues, memoires(reponses), Date.now()).slice(0, PROPOSEES), [reponses, connues]);
   return (
     <section className="mt-10 pt-6 border-t border-slate-200">
       <h3 className="text-lg font-semibold mb-1">{TEXTE.fraicheur[lang]}</h3>

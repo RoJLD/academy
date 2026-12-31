@@ -37,6 +37,7 @@ export function Seance({ fin, suivante, lang, finir, total, surprise, methode, e
   const [question, setQuestion] = useState(suivante);
   const [saisie, setSaisie] = useState("");
   const [illisible, setIllisible] = useState(false);
+  const [revelee, setRevelee] = useState(false);
   const [reste, setReste] = useState(fin - Date.now());
   const [montre, setMontre] = useState(exemple);
   const [corrigee, setCorrigee] = useState<Faite | null>(null);
@@ -62,6 +63,7 @@ export function Seance({ fin, suivante, lang, finir, total, surprise, methode, e
     debut.current = Date.now();
     setSaisie("");
     setIllisible(false);
+    setRevelee(false);
     setCorrigee(null);
     setQuestion(suivante());
   };
@@ -108,7 +110,7 @@ export function Seance({ fin, suivante, lang, finir, total, surprise, methode, e
         {Number.isFinite(fin) && <span role="timer" aria-label={TEXTE.reste[lang]} className="font-semibold tabular-nums">{horloge(reste)}</span>}
       </div>
       <div className="border border-slate-200 rounded-md p-4 bg-white">
-        <p className="text-lg mb-3" aria-live="polite">{question.enonce}</p>
+        <p className="text-lg mb-3 whitespace-pre-line" aria-live="polite">{question.enonce}</p>
         {question.code && <Code texte={question.code} />}
         {corrigee ? (
           <div role="status">
@@ -127,6 +129,21 @@ export function Seance({ fin, suivante, lang, finir, total, surprise, methode, e
             {question.serie === "probabilites" && <span className="text-sm text-slate-600 basis-full">{TEXTE.aide[lang]}</span>}
             {illisible && <span role="alert" className="text-sm text-slate-800 basis-full">{TEXTE.illisible[lang]}</span>}
           </form>
+        ) : r.genre === "libre" ? (
+          revelee ? (
+            <div role="status">
+              <p className="mb-4 whitespace-pre-line">{r.texte}</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={bouton} onClick={() => repondre(TEXTE.savais[lang], "juste")}>{TEXTE.savais[lang]}</button>
+                <button type="button" className={discret} onClick={() => repondre(TEXTE.nonSue[lang], "faux")}>{TEXTE.savaisPas[lang]}</button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm text-slate-600 mb-3">{TEXTE.voixHaute[lang]}</p>
+              <button type="button" className={bouton} onClick={() => setRevelee(true)}>{TEXTE.voirReponse[lang]}</button>
+            </>
+          )
         ) : (
           <div className="space-y-2">
             {r.options.map((o, i) => (

@@ -2,20 +2,30 @@ import { CATALOGUE, COURSES } from "../../content/load";
 import type { Lang } from "../../content/types";
 import { ecrire } from "../../entrainement/nombres";
 import { bilan, oublis, type Ligne } from "../../entrainement/seance";
+import { titresPerso } from "../../entrainement/perso";
 import { titres } from "../../entrainement/series";
 import type { Reponse } from "../../entrainement/types";
 import { useBesoin } from "../../store/besoinsStore";
 import { useEntrainement } from "../../store/entrainementStore";
+import { usePerso } from "../../store/persoStore";
 import { telecharger } from "../../telecharger";
 import { Code, Solution, type Faite } from "./Seance";
 import { bouton, discret, TEXTE } from "./textes";
 
 const NOMS_DES_TYPES = titres(CATALOGUE.competences, COURSES);
+
+/** Les libellés des types, avec ceux des questions apportées par l'élève. */
+function useNoms(): Record<string, string> {
+  const perso = usePerso((s) => s.questions);
+  return { ...NOMS_DES_TYPES, ...titresPerso(perso) };
+}
+
 const jour = (at: string, lang: Lang) => new Date(at).toLocaleDateString(lang, { day: "numeric", month: "long" });
 
 /** Sans chronomètre, le temps n'est ni montré, ni compté dans l'ordre des types fragiles. */
 function Tableau({ reponses, lang }: { reponses: Reponse[]; lang: Lang }) {
   const sansChrono = useBesoin("sans-chrono");
+  const noms = useNoms();
   const lignes: Ligne[] = bilan(sansChrono ? reponses.map((r) => ({ ...r, ms: 0 })) : reponses);
   return (
     <div className="overflow-x-auto">
@@ -31,7 +41,7 @@ function Tableau({ reponses, lang }: { reponses: Reponse[]; lang: Lang }) {
         <tbody>
           {lignes.map((l) => (
             <tr key={l.type} className="border-b border-slate-200">
-              <td className="py-1.5 pr-3">{NOMS_DES_TYPES[l.type] ?? l.type}</td>
+              <td className="py-1.5 pr-3">{noms[l.type] ?? l.type}</td>
               <td className="py-1.5 pr-3 tabular-nums">{l.justes}/{l.total}</td>
               {!sansChrono && <><td className="py-1.5 pr-3 tabular-nums">{l.lentes}</td><td className="py-1.5 tabular-nums">{ecrire(l.mediane / 1000, 0)} s</td></>}
             </tr>
@@ -75,6 +85,7 @@ export function Correction({ faites, lang, encore }: { faites: Faite[]; lang: La
 export function Historique({ lang }: { lang: Lang }) {
   const reponses = useEntrainement((s) => s.reponses);
   const epreuves = useEntrainement((s) => s.epreuves);
+  const noms = useNoms();
   const effacer = useEntrainement((s) => s.effacer);
   if (!reponses.length) return null;
   const oublies = oublis(reponses);
@@ -88,7 +99,7 @@ export function Historique({ lang }: { lang: Lang }) {
           <ul className="text-sm mb-4 list-disc pl-5">
             {oublies.map((o) => (
               <li key={o.type}>
-                {NOMS_DES_TYPES[o.type] ?? o.type}{lang === "fr" ? " : " : ": "}
+                {noms[o.type] ?? o.type}{lang === "fr" ? " : " : ": "}
                 {TEXTE.juste[lang]} {jour(o.juste, lang)}, {TEXTE.rate[lang]} {jour(o.rate, lang)}
               </li>
             ))}

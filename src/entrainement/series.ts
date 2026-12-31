@@ -76,6 +76,8 @@ export function suite(series: SerieId[], h: Hasard, cours: Tirage[]): () => Ques
     taux: () => questionMetier("taux", parmi(h, courants("taux")), h),
     valorisation: () => questionMetier("valorisation", parmi(h, courants("valorisation")), h),
     risque: () => questionMetier("risque", parmi(h, courants("risque")), h),
+    // Jamais proposées contre la montre : leur réponse se juge soi-même.
+    perso: () => { throw new Error("les questions de l'élève ont leur propre séance"); },
   };
   return () => sources[parmi(h, series)]();
 }
@@ -106,7 +108,7 @@ export function parType(cours: Tirage[]): Map<string, Tirage[]> {
   return m;
 }
 
-/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours. Un domaine ne revient qu'une
+/** Des questions au hasard dans tous les domaines, `cours` portant celles de chaque cours et celles de l'élève. Un domaine ne revient qu'une
  *  fois tous les autres passés, qu'il ait 4 questions ou 50. `poids` fait venir plus tôt les types qui en ont le plus. */
 export function surprise(h: Hasard, cours: Tirage[], poids: (type: string) => number = () => 1): () => Question {
   const parDomaine = sources(cours);
