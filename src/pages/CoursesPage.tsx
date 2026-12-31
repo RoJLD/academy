@@ -58,6 +58,7 @@ export default function CoursesPage() {
         </section>
       ))}
       <Sauvegarde lang={lang} />
+      <Link to="/essai" className="tap mt-6 inline-flex items-center text-brand-700 underline">{UI.feedback[lang]}</Link>
     </div>
   );
 }

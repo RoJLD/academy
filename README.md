@@ -75,6 +75,12 @@ La page `/academy/besoins` laisse cocher ce qui aide : pas de chronomètre, un e
 suit aussitôt. Aucun trouble n'est demandé. Les choix restent dans le navigateur (`academia-besoins`) et la sauvegarde de la
 progression ne les emporte pas. Un besoin s'ajoute dans `src/store/besoinsStore.ts`, sous le nom que lui donne Vitalité.
 
+## Essayer et donner son avis
+
+La page `/academy/essai` propose un premier essai d'un quart d'heure, puis trois questions. Elle prépare un message que la
+personne copie ou partage elle-même : le site ne reçoit rien, et le message ne contient que ce qu'elle a écrit. Elle y dit
+aussi si son avis peut être cité ; sans choix de sa part, c'est non (`src/avis.ts`).
+
 ## Ajouter un cours
 
 Un cours est un dossier de `content/` ; le moteur (`src/`) ne change pas.
