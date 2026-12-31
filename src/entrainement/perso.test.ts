@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { memoires, poids } from "./fraicheur";
 import { FORMAT_QUESTIONS, lireQuestions, notionsPerso, QUESTIONS_MAX, questionPerso, reunirQuestions, seancePerso, tiragesPerso, type QuestionPerso } from "./perso";
+import { graine } from "./hasard";
 import { corriger } from "./seance";
 import { surprise } from "./series";
 import type { Reponse } from "./types";
@@ -40,7 +41,7 @@ describe("les questions apportées par l'élève", () => {
   it("forme un domaine de la fraîcheur et revient dans les surprises", () => {
     expect(notionsPerso([Q("a")])).toEqual([{ type: "perso.a", titre: "Question inventée a ?", domaine: "perso" }]);
     // Chaque domaine passe une fois avant de revenir : sans cours, il y en a neuf avec celui-ci.
-    const tirer = surprise(() => 0.5, tiragesPerso([Q("a"), Q("b")]));
+    const tirer = surprise(graine(7), tiragesPerso([Q("a"), Q("b")]));
     expect(Array.from({ length: 9 }, () => tirer().serie).filter((s) => s === "perso")).toHaveLength(1);
   });
 });
