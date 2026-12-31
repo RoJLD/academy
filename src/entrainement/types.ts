@@ -2,7 +2,7 @@
 
 /** Les expertises du quant développeur, dont les questions sont tirées sans fin (metier.ts). */
 export type MetierId = "cpp" | "taux" | "valorisation" | "risque";
-export type SerieId = "calcul" | "probabilites" | "cours" | "python" | "sql" | MetierId;
+export type SerieId = "calcul" | "probabilites" | "cours" | "python" | "sql" | "perso" | MetierId;
 
 /** Une question prête à poser. Les textes sont en français ; l'interface existe dans les deux langues. */
 export interface Question {
@@ -15,7 +15,7 @@ export interface Question {
   competence?: string;
   enonce: string;
   code?: string;
-  reponse: Nombre | Choix;
+  reponse: Nombre | Choix | Libre;
   explication: string;
   /** Temps visé, en secondes. */
   cible: number;
@@ -39,6 +39,9 @@ export interface Choix {
   options: string[];
   correct: number;
 }
+
+/** Une question ouverte : on répond à voix haute, on lit la réponse, puis on dit soi-même si on la savait. */
+export interface Libre { genre: "libre"; texte: string }
 
 /** 1 apprenti, 2 junior, 3 confirmé, 4 senior. */
 export type Palier = 1 | 2 | 3 | 4;

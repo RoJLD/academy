@@ -62,6 +62,12 @@ probabilités, C++, taux, valorisation et risque (`src/entrainement/metier.ts`).
 les programmes C++ avec `g++` et compare ce qu'ils affichent avec la réponse annoncée ; sans `g++`, il est sauté. Le
 fichier enregistré porte aussi `epreuves: [{at, expertise, palier, justes, total}]`.
 
+« Mes questions d'entretien » charge un fichier que l'élève apporte, au format `academy.questions/v1` :
+`{format, questions: [{id, question, reponse, theme}]}`. On répond à voix haute, on lit la réponse, puis on dit soi-même si
+on la savait. Ces questions entrent dans la fraîcheur et dans « Surprends-moi ». Elles restent dans le navigateur
+(`academia-mes-questions`, 300 au plus), et ni la sauvegarde de la progression ni « Enregistrer mes réponses » n'en
+emportent le texte. Aucune vraie question d'entretien ne vient dans ce dépôt : les exemples des tests sont inventés.
+
 Chaque réponse est gardée dans le navigateur, 5 000 au plus. « Enregistrer mes réponses » donne un fichier au format
 `academy.reponses/v1` : `{format, reponses: [{at, serie, type, competence, issue, ms, cible}]}`, où `issue` vaut
 `juste`, `faux` ou `passee`, et où `ms` et `cible` sont le temps passé et le temps visé, en millisecondes.

@@ -4,6 +4,8 @@ import type { Issue, Question, Reponse } from "./types";
 /** `null` : la saisie n'est pas un nombre, on ne la compte pas comme une faute. */
 export function corriger(q: Question, saisie: string | number): Issue | null {
   if (q.reponse.genre === "choix") return saisie === q.reponse.correct ? "juste" : "faux";
+  // Une question ouverte ne se corrige pas ici : c'est l'élève qui dit s'il savait.
+  if (q.reponse.genre === "libre") return null;
   const { valeur, ecart, pourcent } = q.reponse;
   const x = lire(pourcent ? String(saisie).replace("%", "") : String(saisie));
   if (x === null) return null;
