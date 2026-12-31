@@ -158,5 +158,45 @@
       "en": "Price a rates product"
     },
     "kind": "savoir"
+  },
+  {
+    "id": "ia.besoin.cadrer",
+    "title": {
+      "fr": "Cadrer un besoin",
+      "en": "Scope a need"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "ia.modele.expliquer",
+    "title": {
+      "fr": "Expliquer un modèle de langage",
+      "en": "Explain a language model"
+    },
+    "kind": "savoir"
+  },
+  {
+    "id": "ia.qualite.mesurer",
+    "title": {
+      "fr": "Mesurer la qualité d'un assistant",
+      "en": "Measure an assistant's quality"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "ia.valeur.chiffrer",
+    "title": {
+      "fr": "Chiffrer un gain",
+      "en": "Estimate a business gain"
+    },
+    "kind": "savoir-faire"
+  },
+  {
+    "id": "ia.adoption.conduire",
+    "title": {
+      "fr": "Faire adopter un outil",
+      "en": "Get a tool adopted"
+    },
+    "kind": "savoir-faire"
   }
 ]

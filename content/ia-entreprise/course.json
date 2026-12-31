@@ -1,0 +1,118 @@
+{
+  "id": "ia-entreprise",
+  "format": 2,
+  "lang": "fr",
+  "visibility": "public",
+  "title": "L'IA en entreprise",
+  "description": "Aider une équipe à choisir, essayer et adopter un outil d'IA : écouter le besoin, trier les idées, mesurer la qualité, chiffrer le gain. Avec un client simulé à interroger.",
+  "level": "fondamental",
+  "collection": "ia",
+  "prerequisites": {
+    "blocking": [],
+    "recommended": []
+  },
+  "competences": {
+    "targets": [
+      "ia.besoin.cadrer",
+      "ia.qualite.mesurer",
+      "ia.adoption.conduire"
+    ],
+    "assesses": [
+      "ia.besoin.cadrer",
+      "ia.modele.expliquer",
+      "ia.qualite.mesurer",
+      "ia.valeur.chiffrer",
+      "ia.adoption.conduire"
+    ]
+  },
+  "tags": [],
+  "categories": [
+    {
+      "id": "besoin",
+      "title": "Comprendre et choisir"
+    },
+    {
+      "id": "preuve",
+      "title": "Prouver et faire adopter"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ecouter-un-besoin",
+      "category": "besoin",
+      "order": 1,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Écouter un besoin",
+      "summary": "Remonter de la solution demandée au vrai problème",
+      "kind": "markdown"
+    },
+    {
+      "id": "simulation-client",
+      "category": "besoin",
+      "order": 2,
+      "minutes": 45,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "À toi : un client qui s'explique mal",
+      "summary": "Mener l'entretien, puis écrire une page",
+      "kind": "markdown"
+    },
+    {
+      "id": "choisir-quoi-automatiser",
+      "category": "besoin",
+      "order": 3,
+      "minutes": 15,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Choisir quoi automatiser",
+      "summary": "Quatre filtres, et la solution la plus simple d'abord",
+      "kind": "markdown"
+    },
+    {
+      "id": "expliquer-un-modele",
+      "category": "preuve",
+      "order": 4,
+      "minutes": 20,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Expliquer un modèle de langage",
+      "summary": "Tokens, contexte, RAG, agents, et leurs limites",
+      "kind": "markdown"
+    },
+    {
+      "id": "mesurer-la-qualite",
+      "category": "preuve",
+      "order": 5,
+      "minutes": 30,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Mesurer la qualité",
+      "summary": "Couverture, justesse et marge d'erreur, avec un exercice",
+      "kind": "markdown"
+    },
+    {
+      "id": "chiffrer-le-gain",
+      "category": "preuve",
+      "order": 6,
+      "minutes": 25,
+      "difficulty": "Intermediate",
+      "status": "published",
+      "title": "Chiffrer le gain",
+      "summary": "Heures, euros et remboursement, avec un exercice",
+      "kind": "markdown"
+    },
+    {
+      "id": "faire-adopter",
+      "category": "preuve",
+      "order": 7,
+      "minutes": 20,
+      "difficulty": "Beginner",
+      "status": "published",
+      "title": "Faire adopter l'outil",
+      "summary": "Former, suivre l'usage et connaître le cadre français",
+      "kind": "markdown"
+    }
+  ]
+}

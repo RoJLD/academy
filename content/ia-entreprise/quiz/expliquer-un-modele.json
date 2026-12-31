@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Que calcule un modèle de langage ?",
+      "back": "La probabilité du token suivant, à partir de tout le texte reçu."
+    },
+    {
+      "level": "Recall",
+      "front": "RAG, en une phrase ?",
+      "back": "On cherche les passages utiles, puis le modèle répond à partir d'eux."
+    },
+    {
+      "level": "Recall",
+      "front": "Un agent, en une phrase ?",
+      "back": "Un modèle qui choisit une action, lit le résultat, puis choisit la suivante."
+    },
+    {
+      "level": "Apply",
+      "front": "Un RAG répond faux. Que regardes-tu d'abord ?",
+      "back": "Les passages trouvés. Si le bon n'y est pas, changer de modèle ne sert à rien."
+    },
+    {
+      "level": "Analyze",
+      "front": "Comment limiter l'injection de consignes ?",
+      "back": "Par les droits : lire du texte inconnu et agir sur des données sensibles ne vont pas ensemble."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Un agent réussit chaque étape à 95 %. Sur dix étapes indépendantes, il réussit tout dans…",
+      "options": [
+        "95 % des cas",
+        "85 % des cas",
+        "60 % des cas",
+        "50 % des cas"
+      ],
+      "correct": 2,
+      "concept": "erreurs en chaîne",
+      "explanation": "0,95 puissance 10 vaut environ 0,60.",
+      "competence": "ia.modele.expliquer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Les tarifs changent chaque semaine. Comment les donner au modèle ?",
+      "options": [
+        "En le réentraînant tous les mois",
+        "En cherchant le tarif à chaque fois",
+        "En augmentant la température",
+        "En lui demandant d'être exact"
+      ],
+      "correct": 1,
+      "concept": "connaissances à jour",
+      "explanation": "La recherche lit la valeur du jour. Un réentraînement fige des faits déjà vieux.",
+      "competence": "ia.modele.expliquer"
+    },
+    {
+      "level": "Recall",
+      "prompt": "Pourquoi un modèle cite-t-il parfois une source fausse ?",
+      "options": [
+        "Il produit une suite plausible",
+        "Il copie une base trop vieille",
+        "Il cherche à te convaincre",
+        "Il manque de mémoire"
+      ],
+      "correct": 0,
+      "concept": "invention",
+      "explanation": "Rien, dans le calcul du token suivant, ne vérifie que la source existe.",
+      "competence": "ia.modele.expliquer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Un agent lit des mails inconnus. Quelle protection compte le plus ?",
+      "options": [
+        "Une consigne écrite en majuscules",
+        "Un modèle plus grand et plus cher",
+        "Une température réglée à zéro",
+        "Des droits limités sur les actions"
+      ],
+      "correct": 3,
+      "concept": "injection",
+      "explanation": "Une consigne peut être contournée. Un droit absent, non.",
+      "competence": "ia.modele.expliquer"
+    }
+  ]
+}

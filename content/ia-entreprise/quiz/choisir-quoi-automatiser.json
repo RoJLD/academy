@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Les quatre filtres d'un bon premier cas ?",
+      "back": "Fréquence, prix d'une erreur, facilité de vérification, données disponibles."
+    },
+    {
+      "level": "Recall",
+      "front": "L'échelle, du plus simple au plus lourd ?",
+      "back": "Supprimer ; règle ou formulaire ; script ; modèle relu par une personne ; agent."
+    },
+    {
+      "level": "Apply",
+      "front": "Quand un modèle de langage bat-il un script ?",
+      "back": "Quand il faut lire ou écrire du texte varié."
+    },
+    {
+      "level": "Recall",
+      "front": "Les quatre lignes d'un pilote ?",
+      "back": "Périmètre, durée, seuil, décision."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi fixer le seuil avant ?",
+      "back": "Sans seuil écrit d'avance, le pilote ne peut pas échouer : il ne prouve rien."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Additionner 300 factures au même format. Tu choisis…",
+      "options": [
+        "Un script",
+        "Un agent",
+        "Un modèle réentraîné",
+        "Un modèle relu"
+      ],
+      "correct": 0,
+      "concept": "outil adapté",
+      "explanation": "Mêmes entrées, même calcul : un script est exact et presque gratuit.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Quel est le meilleur premier essai ?",
+      "options": [
+        "Écrire le rapport annuel",
+        "Répondre seul aux réclamations",
+        "Valider les virements",
+        "Classer les mails par service"
+      ],
+      "correct": 3,
+      "concept": "premier cas",
+      "explanation": "C'est fréquent, vérifiable d'un coup d'œil, et une erreur se corrige en un transfert.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Vérifier la réponse prend autant de temps que faire la tâche. Tu…",
+      "options": [
+        "Demandes un modèle plus puissant",
+        "Écartes ce cas pour l'instant",
+        "Supprimes la vérification",
+        "Formes davantage l'équipe"
+      ],
+      "correct": 1,
+      "concept": "vérification",
+      "explanation": "Sans vérification rapide, il n'y a pas de gain. La supprimer déplace seulement le risque.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Réclamations : quel premier pas est prudent ?",
+      "options": [
+        "Un envoi automatique la nuit",
+        "Un envoi pour les petits montants",
+        "Un brouillon relu avant l'envoi",
+        "Un modèle plus récent"
+      ],
+      "correct": 2,
+      "concept": "relecture humaine",
+      "explanation": "La personne garde la décision pendant qu'on mesure la qualité des brouillons.",
+      "competence": "ia.besoin.cadrer"
+    }
+  ]
+}

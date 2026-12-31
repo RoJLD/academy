@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Couverture et justesse ?",
+      "back": "Couverture : part des cas où il répond. Justesse : part de bonnes réponses parmi celles qu'il donne."
+    },
+    {
+      "level": "Recall",
+      "front": "Marge d'erreur à 95 % sur une justesse p ?",
+      "back": "Environ 1,96 × √(p(1 − p)/n), où n compte les réponses."
+    },
+    {
+      "level": "Apply",
+      "front": "Justesse de 90 % sur 50 réponses : quelle marge ?",
+      "back": "Environ ± 8 points."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi garder des cas de côté ?",
+      "back": "À force de corriger sur les mêmes cas, le score monte sans que l'outil s'améliore."
+    },
+    {
+      "level": "Analyze",
+      "front": "Quand peut-on confier la note à un modèle ?",
+      "back": "Après avoir comparé ses notes à celles d'une personne sur les mêmes cas."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Sur 100 demandes, il répond à 80 et 60 réponses sont bonnes. Sa justesse est de…",
+      "options": [
+        "60 %",
+        "75 %",
+        "80 %",
+        "48 %"
+      ],
+      "correct": 1,
+      "concept": "justesse",
+      "explanation": "60 bonnes réponses sur 80 données : 75 %.",
+      "competence": "ia.qualite.mesurer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Une nouvelle consigne fait passer de 88 % à 91 % sur 50 cas. Tu conclus…",
+      "options": [
+        "Elle est meilleure de 3 points",
+        "Elle est moins bonne qu'avant",
+        "Il faut plus de cas pour savoir",
+        "Il faut changer de modèle"
+      ],
+      "correct": 2,
+      "concept": "marge d'erreur",
+      "explanation": "La marge est d'environ 8 points : l'écart de 3 points peut venir du hasard.",
+      "competence": "ia.qualite.mesurer"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Quel critère convient à une grille ?",
+      "options": [
+        "Le montant est-il exact ?",
+        "Le texte est-il agréable ?",
+        "Le résumé est-il bon ?",
+        "Le modèle est-il fiable ?"
+      ],
+      "correct": 0,
+      "concept": "grille",
+      "explanation": "Deux personnes y répondront pareil. Les autres dépendent du goût de chacun.",
+      "competence": "ia.qualite.mesurer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Une erreur coûte très cher. Quel réglage préfères-tu ?",
+      "options": [
+        "Répondre à tout, même dans le doute",
+        "Répondre plus vite, sans relire",
+        "Répondre au hasard dans le doute",
+        "Répondre moins, mais plus juste"
+      ],
+      "correct": 3,
+      "concept": "arbitrage",
+      "explanation": "On accepte une couverture plus basse, et les cas douteux vont à une personne.",
+      "competence": "ia.qualite.mesurer"
+    }
+  ]
+}

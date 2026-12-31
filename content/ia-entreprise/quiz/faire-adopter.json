@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "Quatre causes d'abandon d'un outil ?",
+      "back": "Il est à côté du travail ; il s'est trompé ; il inquiète ; personne n'a montré l'usage sur un vrai cas."
+    },
+    {
+      "level": "Recall",
+      "front": "La mesure d'usage la plus utile ?",
+      "back": "La part de l'équipe qui s'en sert chaque semaine, encore vraie après huit semaines."
+    },
+    {
+      "level": "Apply",
+      "front": "L'usage tombe de 30 à 12 personnes. Que fais-tu ?",
+      "back": "Tu vas voir trois personnes qui ont arrêté et trois qui continuent."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi annoncer les limites de l'outil ?",
+      "back": "Une limite annoncée est acceptée ; découverte, elle fait perdre la confiance."
+    },
+    {
+      "level": "Apply",
+      "front": "Avant un pilote dans une entreprise de 50 salariés ou plus, que demandes-tu ?",
+      "back": "Si le comité social et économique doit être consulté."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quelle formation fait le plus utiliser un outil ?",
+      "options": [
+        "Une vidéo sur l'histoire de l'IA",
+        "Une démonstration du fournisseur",
+        "Un guide de quarante pages",
+        "Un atelier sur leurs propres tâches"
+      ],
+      "correct": 3,
+      "concept": "formation",
+      "explanation": "Chacun repart avec une tâche de sa semaine déjà faite.",
+      "competence": "ia.adoption.conduire"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "40 comptes ouverts. Que sais-tu de l'adoption ?",
+      "options": [
+        "Presque rien",
+        "Qu'elle est de 100 %",
+        "Qu'elle est acquise",
+        "Qu'elle va monter"
+      ],
+      "correct": 0,
+      "concept": "mesure d'usage",
+      "explanation": "Un compte ouvert n'est pas un usage. Il faut l'usage par semaine.",
+      "competence": "ia.adoption.conduire"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "L'équipe demande : « on va nous remplacer ? » La direction n'a rien décidé. Tu réponds…",
+      "options": [
+        "« Non, jamais, c'est promis. »",
+        "« La question est hors sujet. »",
+        "« Rien n'est décidé, je transmets. »",
+        "« L'outil est là pour vous aider. »"
+      ],
+      "correct": 2,
+      "concept": "confiance",
+      "explanation": "C'est vrai et vérifiable. Une promesse qu'on ne maîtrise pas détruit la confiance plus tard.",
+      "competence": "ia.adoption.conduire"
+    },
+    {
+      "level": "Apply",
+      "prompt": "Quand parler des données personnelles au délégué de l'entreprise ?",
+      "options": [
+        "Après le lancement général",
+        "Avant le premier essai",
+        "Au premier incident",
+        "À la fin du contrat"
+      ],
+      "correct": 1,
+      "concept": "cadre",
+      "explanation": "Il peut encore changer le périmètre ou l'hébergement sans rien refaire.",
+      "competence": "ia.adoption.conduire"
+    }
+  ]
+}

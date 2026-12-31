@@ -14,6 +14,7 @@ Le site : <https://robin-denis.com/academy/>
 | Mathématiques | Processus stochastiques pour les entretiens, 4 leçons | français |
 | Programmation | C++ pour quant développeur, 7 leçons | français |
 | Modèles statistiques | Modèles de Markov cachés, 16 leçons | anglais |
+| IA en entreprise | L'IA en entreprise, 7 leçons | français |
 
 La progression reste dans le navigateur : ni compte, ni envoi de données. En bas de l'accueil, « Sauvegarder » en fait un
 fichier `academy.sauvegarde/v1` et « Reprendre une sauvegarde » l'ajoute à un autre appareil, sans rien y effacer.
@@ -158,7 +159,7 @@ Le build écrit une page par cours et par leçon, avec son titre et son résumé
 ## English
 
 Interactive courses (lessons, flashcards, graded quizzes): quantitative finance in French and English, probability,
-mental arithmetic, statistics, linear algebra, stochastic processes, commodities and C++ for quant developers in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
+mental arithmetic, statistics, linear algebra, stochastic processes, commodities, C++ for quant developers and AI at work in French, hidden Markov models in English, at <https://robin-denis.com/academy/>. Progress stays in your browser: no account, nothing sent.
 
 ## Licence
 

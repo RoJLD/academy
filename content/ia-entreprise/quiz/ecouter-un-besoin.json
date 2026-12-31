@@ -1,0 +1,87 @@
+{
+  "flashcards": [
+    {
+      "level": "Recall",
+      "front": "La première demande à faire à un client ?",
+      "back": "« Racontez-moi la dernière fois. » Un fait précis, pas un avis."
+    },
+    {
+      "level": "Recall",
+      "front": "Les cinq questions d'un premier entretien ?",
+      "back": "La dernière fois ; fréquence et durée ; conséquence d'une erreur ; ce qui a été essayé ; qui d'autre est touché."
+    },
+    {
+      "level": "Apply",
+      "front": "Le client demande un chatbot. Que cherches-tu ?",
+      "back": "Le problème derrière la solution : qui fait quoi, combien de fois, et ce qui bloque."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi finir par reformuler ?",
+      "back": "Le client corrige l'erreur avant le premier prototype."
+    },
+    {
+      "level": "Analyze",
+      "front": "Pourquoi regarder quelqu'un travailler ?",
+      "back": "On voit ce que personne ne pense à dire : fichiers personnels, copier-coller, vérifications."
+    }
+  ],
+  "questions": [
+    {
+      "level": "Apply",
+      "prompt": "Quelle question apprend le plus ?",
+      "options": [
+        "Un assistant vous serait-il utile ?",
+        "Combien seriez-vous prêt à payer ?",
+        "Comment avez-vous traité le dernier cas ?",
+        "Aimez-vous l'intelligence artificielle ?"
+      ],
+      "correct": 2,
+      "concept": "question factuelle",
+      "explanation": "Elle fait raconter un cas réel, avec ses étapes, ses outils et ses exceptions.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "25 demandes sur 40 cherchent une commande. Que proposes-tu d'abord ?",
+      "options": [
+        "Un lien de suivi dans le mail d'expédition",
+        "Un agent qui répond à toutes les demandes",
+        "Un modèle réentraîné sur les anciens mails",
+        "Une recherche dans les conditions de vente"
+      ],
+      "correct": 0,
+      "concept": "solution simple",
+      "explanation": "Le lien supprime la demande à la source, sans IA.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Analyze",
+      "prompt": "Le directeur et l'employé décrivent la tâche différemment. Que fais-tu ?",
+      "options": [
+        "Tu retiens la version du directeur",
+        "Tu fais la moyenne des deux durées",
+        "Tu écris la version la plus récente",
+        "Tu regardes la tâche se faire"
+      ],
+      "correct": 3,
+      "concept": "observation",
+      "explanation": "L'observation montre le processus réel, y compris ce que chacun oublie de dire.",
+      "competence": "ia.besoin.cadrer"
+    },
+    {
+      "level": "Recall",
+      "prompt": "À quoi sert « que se passe-t-il quand c'est faux ? »",
+      "options": [
+        "À trouver un responsable",
+        "À connaître le prix d'une erreur",
+        "À choisir un fournisseur",
+        "À fixer la date de lancement"
+      ],
+      "correct": 1,
+      "concept": "prix d'une erreur",
+      "explanation": "Ce prix décide s'il faut une relecture, et parfois s'il faut renoncer.",
+      "competence": "ia.besoin.cadrer"
+    }
+  ]
+}
