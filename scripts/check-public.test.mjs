@@ -30,4 +30,4 @@ it("le dépôt lui-même est propre", () => {
   const { refus, lus } = controler();
   expect(refus).toEqual([]);
   expect(lus).toBeGreaterThan(50);
-}, 60_000); // relit tout le dépôt : plus de 5 secondes sur un PC chargé
+});

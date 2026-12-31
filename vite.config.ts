@@ -87,6 +87,7 @@ export default defineConfig(({ mode }) => {
     worker: { format: "es" },
     server: { fs: { allow: ["."] } },
     build: { outDir, sourcemap: false, emptyOutDir: true },
-    test: { include: ["src/**/*.test.{ts,tsx}", "scripts/*.test.mjs"] },
+    // Des tests relisent tout le dépôt ou lancent git : plus que les 5 secondes d'usine sur un PC chargé.
+    test: { include: ["src/**/*.test.{ts,tsx}", "scripts/*.test.mjs"], testTimeout: 60_000 },
   };
 });
