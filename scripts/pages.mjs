@@ -16,6 +16,7 @@ const FIXES = [
   { chemin: "", titre: "Academy", description: "Cours interactifs en libre accès : finance quantitative, probabilités, statistiques, calcul mental et C++, avec cartes de révision et quiz notés." },
   { chemin: "entrainement", titre: "Entraînement chronométré · Academy", description: "Calcul mental, probabilités, Python et SQL contre la montre, comme dans un test d'entretien quant." },
   { chemin: "besoins", titre: "Mes besoins · Academy", description: "Adapter le site à sa façon d'apprendre : sans chronomètre, un exemple d'abord, texte plus grand et aéré." },
+  { chemin: "essai", titre: "Essayer et donner son avis · Academy", description: "Un quart d'heure pour découvrir Academy : deux minutes d'entraînement, une leçon et son quiz, puis un avis à envoyer soi-même." },
   { chemin: "studio/black-scholes", titre: "Studio Black-Scholes · Academy", description: "Le prix d'un call et ses sensibilités avec Black-Scholes : régler les paramètres et lire le même calcul en Python." },
   { chemin: "studio/couverture", titre: "Studio de couverture · Academy", description: "Couvrir un call vendu, chaque jour, chaque semaine ou jamais : l'erreur qui reste, les frais, et le même calcul en Python." },
   { chemin: "studio/monte-carlo", titre: "Studio Monte-Carlo · Academy", description: "Simuler le prix d'un call par Monte-Carlo, régler les paramètres et lire le même calcul en Python." },

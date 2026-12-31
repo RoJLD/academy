@@ -7,6 +7,7 @@ export const UI = {
   menu: { fr: "Menu", en: "Menu" },
   allCourses: { fr: "Tous les cours", en: "All courses" },
   needs: { fr: "Mes besoins", en: "My needs" },
+  feedback: { fr: "Essayer et donner son avis", en: "Try it and give feedback" },
   otherCourses: { fr: "Autres cours", en: "Other courses" },
   privateCourse: { fr: "Privé", en: "Private" },
   coursesIntro: {
